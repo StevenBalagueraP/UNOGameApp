@@ -1,4 +1,5 @@
 import express from 'express';
+import { errorHandlerMiddleware } from './interfaces/middlewares/errorHandlerMiddleware.js';
 import gameModel from './infrastructure/database/models/gameModel.js';
 import { Game } from './domain/entities/Game.js';
 import { CreateGameDTO } from './application/DTOs/CreateGameDTO.js';
@@ -20,6 +21,7 @@ const gameController = createGameController(createGameUseCase, CreateGameDTO, Ga
 const gameRoutes = createGameRoutes(gameController);
 
 app.use('/api', gameRoutes);
+app.use(errorHandlerMiddleware);
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
