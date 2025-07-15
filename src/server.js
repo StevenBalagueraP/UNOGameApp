@@ -1,24 +1,19 @@
-import { sequelize } from './infrastructure/database/sequelize.js';
-import express from 'express';
+// server.js
 import dotenv from 'dotenv';
+dotenv.config();
 
-dotenv.config({ quiet: true }); 
+import app from './app.js';
+import { connectToDatabase } from './infrastructure/database/connectDatabase.js';
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-app.get('/', (req, res) => {
-    res.send('Hello World!');
-});
-
 try {
-  await sequelize.authenticate();
-  console.log('The Database Connection was successful!');
+  await connectToDatabase();
 
   app.listen(PORT, () => {
-    console.log(`Server running in http://localhost:${PORT}`);
+    console.log(`Server running at http://localhost:${PORT}`);
   });
 } catch (error) {
-  console.error('Error while connecting the Database', error);
+  console.error('Failed to start server:', error);
+  process.exit(1); 
 }

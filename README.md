@@ -33,7 +33,8 @@
 │   │   ├── docs/
 │   │   │   └── swagger/             
 │   │   ├── middlewares/             
-│   │   └── routes/                   
+│   │   └── routes/  
+│   └── app.js                 
 │   └── server.js
 ├── tests/                           
 │   ├── unit/
