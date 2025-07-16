@@ -46,3 +46,17 @@ export function updateGameByIdController(updateGameUseCase, GameResponseDTO, Gam
         }
     };
 }
+
+export function deleteGameByIdController(deleteGameUseCase, DeleteGameDTO) {
+    return async function (req, res, next) {
+        try {
+            const {idGame} = req.params;
+            const deleteResponseDTO = new DeleteGameDTO({idGame});
+            await deleteGameUseCase.execute(deleteResponseDTO);
+            res.status(204).send();
+        } catch (error) {
+            console.error("Error deleting game:", error);
+            next(error);
+        }
+    };
+}

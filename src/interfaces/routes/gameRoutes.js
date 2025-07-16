@@ -21,3 +21,10 @@ export function updateGameRoutes(updateGameByIdController) {
 
     return router;
 }
+export function deleteGameRoutes(deleteGameByIdController) {
+    const router = express.Router();
+
+    router.delete("/game/:idGame", deleteGameByIdController);
+
+    return router;
+}

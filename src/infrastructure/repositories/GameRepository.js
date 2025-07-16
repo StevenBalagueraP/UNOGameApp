@@ -34,4 +34,10 @@ export class GameRepository extends IGameRepository {
         const updatedGame = await this.getGameById(idGame);
         return new Game(updatedGame);
     }
+    async deleteGameById(idGame) {
+        const deletedRows = await this.gameModel.destroy({
+            where: { idGame }
+        });
+        return deletedRows > 0;
+    }
 }

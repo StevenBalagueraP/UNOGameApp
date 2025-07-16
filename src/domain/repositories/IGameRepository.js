@@ -8,4 +8,7 @@ export class IGameRepository {
     async updateGameById(idGame, gameData) {
         throw new Error("Method not implemented");
     }
+    async deleteGameById(idGame) {
+        throw new Error("Method not implemented");
+    }
 }
