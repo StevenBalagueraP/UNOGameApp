@@ -28,3 +28,21 @@ export function getGameByIdController(getGameByIdUseCase, GameResponseDTO, Game)
         }
     }
 }
+
+export function updateGameByIdController(updateGameUseCase, GameResponseDTO, Game) {
+    return async function (req, res, next) {
+        try {
+            const {idGame} = req.params;
+            const gameData = req.body;
+            const gameDataWithId = {idGame, ...gameData};
+            const gameResponseDTO = new GameResponseDTO(gameDataWithId);
+            const game = new Game(gameResponseDTO);
+
+            const updatedGame = await updateGameUseCase.execute(idGame, game);
+            res.status(200).json(updatedGame);
+        } catch (error) {
+            console.error("Error updating game:", error);
+            next(error);
+        }
+    };
+}

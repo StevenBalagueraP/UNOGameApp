@@ -14,3 +14,10 @@ export function getGameRoutes(getGameByIdController) {
 
     return router;
 }
+export function updateGameRoutes(updateGameByIdController) {
+    const router = express.Router();
+
+    router.put("/game/:idGame", updateGameByIdController);
+
+    return router;
+}

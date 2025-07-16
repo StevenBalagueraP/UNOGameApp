@@ -24,4 +24,14 @@ export class GameRepository extends IGameRepository {
         }
         return new Game(game.dataValues);
     }
+    async updateGameById(idGame, gameData) {
+        const [updatedRows] = await this.gameModel.update(gameData, {
+          where: { idGame }
+        });
+      
+        if (updatedRows === 0) return null;
+      
+        const updatedGame = await this.getGameById(idGame);
+        return new Game(updatedGame);
+    }
 }
