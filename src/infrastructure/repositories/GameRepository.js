@@ -2,7 +2,7 @@ import { IGameRepository } from "../../domain/repositories/IGameRepository.js";
 import { Game } from "../../domain/entities/Game.js";
 
 export class GameRepository extends IGameRepository {
-    constructor(gameModel, Game){
+    constructor(gameModel){
         super();
         this.gameModel = gameModel;
     }
@@ -14,5 +14,14 @@ export class GameRepository extends IGameRepository {
             platform: game.platform
         });
         return new Game(addGame.dataValues);
+    }
+    async getGameById(idGame) {
+        const game = await this.gameModel.findOne({
+            where: { idGame }
+        });
+        if (!game) {
+            return null;
+        }
+        return new Game(game.dataValues);
     }
 }

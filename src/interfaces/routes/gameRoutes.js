@@ -7,3 +7,10 @@ export function createGameRoutes(gameController) {
 
     return router;
 }
+export function getGameRoutes(getGameByIdController) {
+    const router = express.Router();
+
+    router.get("/game/:idGame", getGameByIdController);
+
+    return router;
+}
