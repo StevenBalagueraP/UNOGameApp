@@ -60,3 +60,18 @@ export function deleteGameByIdController(deleteGameUseCase, DeleteGameDTO) {
         }
     };
 }
+
+export function patchGameByIdController(patchGameUseCase, PatchGameDTO) {
+    return async function (req, res, next) {
+        try {
+            const {idGame} = req.params;
+            const {description} = req.body;
+            const patchGameDTO = new PatchGameDTO({idGame, description});
+            const updatedGame = await patchGameUseCase.execute(patchGameDTO);
+            res.status(200).json(updatedGame);
+        } catch (error) {
+            console.error("Error patching game:", error);
+            next(error);
+        }
+    };
+}

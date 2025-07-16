@@ -40,4 +40,17 @@ export class GameRepository extends IGameRepository {
         });
         return deletedRows > 0;
     }
+    async patchGameById(idGame, description) {
+        const [updatedRows] = await this.gameModel.update(
+            { description },
+            {
+                where: { idGame }
+            }
+        );
+        if (updatedRows === 0) return null;
+        const updatedGame = await this.getGameById(idGame);
+        return new Game(updatedGame);
+    }
+    
+
 }
