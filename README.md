@@ -1,4 +1,4 @@
-# Capstone Project Taks
+# Capstone Project Task
 
 ## Technologies
 - JavaScript
@@ -33,7 +33,8 @@
 │   │   ├── docs/
 │   │   │   └── swagger/             
 │   │   ├── middlewares/             
-│   │   └── routes/                   
+│   │   └── routes/  
+│   └── app.js                 
 │   └── server.js
 ├── tests/                           
 │   ├── unit/
