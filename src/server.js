@@ -10,13 +10,13 @@ const PORT = process.env.PORT || 3000;
 
 const app = express();
 app.use(express.json());
-app.use(errorHandler);
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });
 
 app.use('/api', gameRoutes);
+app.use(errorHandler);
 
 
 try {

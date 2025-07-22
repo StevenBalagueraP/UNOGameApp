@@ -14,3 +14,15 @@ export async function updateGameById(id, data) {
 export async function deleteGameById(id) {
   await gameModel.destroy({ where: { idGame: id } });
 }
+
+export async function patchGameById(id, description) {
+  const [updatedRows] = await gameModel.update(
+      { description },
+      {
+          where: { idGame: id }
+      }
+  );
+  if (updatedRows === 0) return null;
+  const updatedGame = await getGameByIdDB(id);
+  return updatedGame;
+}

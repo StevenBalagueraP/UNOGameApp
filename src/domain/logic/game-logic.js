@@ -1,41 +1,54 @@
-import { createGameDB, getGameByIdDB, updateGameById, deleteGameById } from "../../infrastructure/services/game-db-service.js";
+import { createGameDB, getGameByIdDB,
+   updateGameById, deleteGameById, patchGameById } from "../../infrastructure/services/game-db-service.js";
 
-export async function createGameLogic(data) {
-  if (!data.name || !data.gender || !data.platform) {
-    throw new Error("Missing required fields: name, gender or platform");
+   export async function createGameLogic(data) {
+    if (!data.name || !data.gender || !data.platform) {
+      throw { status: 400, message: "Missing required fields: name, gender or platform" };
+    }
+    return await createGameDB(data);
   }
-  return await createGameDB(data);
-}
-
-export async function getGameByIdLogic(id) {
-  if (!id) {
-    throw new Error("Game ID is required");
+  
+  export async function getGameByIdLogic(id) {
+    if (!id) {
+      throw { status: 400, message: "Game ID is required" };
+    }
+    const game = await getGameByIdDB(id);
+    if (!game) {
+      throw { status: 404, message: "Game not found" };
+    }
+    return game;
   }
-  const game = await getGameByIdDB(id);
-  if (!game) {
-    throw new Error("Game not found");
+  
+  export async function updateGameByIdLogic(id, data) {
+    if (!id || !data) {
+      throw { status: 400, message: "Game ID and data are required" };
+    }
+    const game = await getGameByIdDB(id);
+    if (!game) {
+      throw { status: 404, message: "Game not found" };
+    }
+    return await updateGameById(id, data);
   }
-  return game;
-}
-
-export async function updateGameByIdLogic(id, data) {
-  if (!id || !data) {
-    throw new Error("Game ID and data are required");
+  
+  export async function deleteGameByIdLogic(id) {
+    if (!id) {
+      throw { status: 400, message: "Game ID is required" };
+    }
+    const game = await getGameByIdDB(id);
+    if (!game) {
+      throw { status: 404, message: "Game not found" };
+    }
+    await deleteGameById(id);
   }
-  const game = await getGameByIdDB(id);
-  if (!game) {
-    throw new Error("Game not found");
+  
+  export async function patchGameByIdLogic(id, description) {
+    if (!id || !description) {
+      throw { status: 400, message: "Game ID and description are required" };
+    }
+    const game = await getGameByIdDB(id);
+    if (!game) {
+      throw { status: 404, message: "Game not found" };
+    }
+    return await patchGameById(id, description);
   }
-  return await updateGameById(id, data);
-}
-
-export async function deleteGameByIdLogic(id) {
-  if (!id) {
-    throw new Error("Game ID is required");
-  }
-  const game = await getGameByIdDB(id);
-  if (!game) {
-    throw new Error("Game not found");
-  }
-  await deleteGameById(id);
-}
+  

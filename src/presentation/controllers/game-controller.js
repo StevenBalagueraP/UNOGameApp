@@ -1,4 +1,5 @@
-import { createGameLogic, getGameByIdLogic, updateGameByIdLogic, deleteGameByIdLogic } from "../../domain/logic/game-logic.js";
+import { createGameLogic, getGameByIdLogic,
+     updateGameByIdLogic, deleteGameByIdLogic, patchGameByIdLogic } from "../../domain/logic/game-logic.js";
 
 export async function createGameController(req, res, next) {
   try {
@@ -34,6 +35,16 @@ export async function deleteGameByIdController(req, res, next) {
         const gameId = req.params.id;
         await deleteGameByIdLogic(gameId);
         res.status(204).send(); 
+    } catch (error) {
+        next(error); 
+    }
+}
+
+export async function patchGameByIdController(req, res, next) {
+    try {
+        const gameId = req.params.id;
+        const updatedGame = await patchGameByIdLogic(gameId, req.body.description);
+        res.status(200).json(updatedGame);
     } catch (error) {
         next(error); 
     }
