@@ -1,10 +1,23 @@
+import express from 'express';
 import dotenv from 'dotenv';
+import gameRoutes from './presentation/routes/game-route.js';
+import errorHandler from './presentation/middlewares/error-handler.js';
 dotenv.config();
 
-import app from './app.js';
-import { connectToDatabase } from './infrastructure/database/connectDatabase.js';
+import { connectToDatabase } from './infrastructure/database/connect-database.js';
 
 const PORT = process.env.PORT || 3000;
+
+const app = express();
+app.use(express.json());
+app.use(errorHandler);
+
+app.get('/', (req, res) => {
+  res.send('Hello World!');
+});
+
+app.use('/api', gameRoutes);
+
 
 try {
   await connectToDatabase();
