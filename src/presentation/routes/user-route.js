@@ -5,4 +5,4 @@ const userRoutes = Router();
 userRoutes.post("/user", createUserController);
 userRoutes.post("/user/login", loginUserController);
 
-export default userRoutes;
+export default userRoutes; 
