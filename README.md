@@ -14,18 +14,37 @@
         - `git clone git@gitlab.com:StevenBalaguera/capstoneproject.git`
     - HTTPS:
         - `git clone https://gitlab.com/StevenBalaguera/capstoneproject.git`
-- Create all the tables in your DB manager
 - Open the project with an IDE like VS Code
 - Then you need to install all the dependencies that requires the project. you can use the following command to install all the dependencies quickly:
     - `npm install`
+- Other thing that you can take into account is your database. The project has a .env and that env was ignored by .gitignore you need to create a .env file located in the root
+    - you can use the following structure to create your .env file
+        ```
+        DB_NAME=CapstoneProgramming_4
+        DB_USER=your_user
+        DB_PASSWORD=your_password
+        DB_HOST=localhost
+        DB_PORT=3306
+        DB_DIALECT=mysql
+        PORT=3000
+        NODE_ENV=development
+        JWT_SECRET=your_secret_token
+        JWT_EXPIRES_IN=1h
+        ```
+- Also you need to run all the migrations, for that reason you can use the following command to make all the migrations:
+    - `npx sequelize-cli db:migrate`
 - Now, you can run the project. Use the following command to do it quickly:
     - `npm run dev`
 - Then you can test all the endpoints with tools like Postman or Insomnia 
 - Also you can test "GET" EndPoints in your browser
 
-
-`npx sequelize-cli migration:generate --name create-game-table`
-`npx sequelize-cli db:migrate`
+## How to make a Migration
+- Firstly you need to run the following command to generate the migration file 
+    - `npx sequelize-cli migration:generate --name create-nameTable-table`
+- Then sequelize will generate a file like "20250727194952-create-nameTable-table.js"
+- you must modify that file with all the fields that you puted in the model
+- when you finish that run the following command: 
+    - `npx sequelize-cli db:migrate`
 
 ## Project Structure (Layerd Architecture)
 
