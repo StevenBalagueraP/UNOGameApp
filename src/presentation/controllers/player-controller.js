@@ -1,4 +1,4 @@
-import { createPlayer, getPlayerById, updatePlayer, deletePlayer } from "../../domain/player-logic.js";
+import { createPlayer, getPlayerById, updatePlayer, deletePlayer } from "../../domain/logic/player-logic.js";
 
 export async function createPlayerController(req, res, next) {
     try {

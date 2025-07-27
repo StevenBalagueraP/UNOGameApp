@@ -1,0 +1,19 @@
+import cardModel from "../models/card-model.js";
+
+export async function createCardDB(data) {
+    return await cardModel.create(data);
+}
+
+export async function getCardByIdDB(id) {
+    return await cardModel.findByPk(id);
+}
+
+export async function updateCardById(id, data) {
+    await cardModel.update(data, { where: { idCard: id } });
+    return await getCardByIdDB(id);
+}
+
+export async function deleteCardById(id) {
+    await cardModel.destroy({ where: { idCard: id } });
+}
+
