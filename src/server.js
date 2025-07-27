@@ -1,6 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import gameRoutes from './presentation/routes/game-route.js';
+import playerRoutes from './presentation/routes/player-route.js';
+import gameManagerRoutes from './presentation/routes/game-manager-route.js';
 import errorHandler from './presentation/middlewares/error-handler.js';
 dotenv.config();
 
@@ -16,6 +18,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api', gameRoutes);
+app.use('/api', playerRoutes);
+app.use('/api', gameManagerRoutes);
 app.use(errorHandler);
 
 
