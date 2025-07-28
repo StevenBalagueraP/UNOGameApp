@@ -7,82 +7,78 @@
 - MySQL
 - Sequelize
 - Clean Architecture
-- Swagger (OpenAPI)
 
+## How to run the project?
+- Firstly you need to clone the project with the following command: 
+    - SSH:
+        - `git clone git@gitlab.com:StevenBalaguera/capstoneproject.git`
+    - HTTPS:
+        - `git clone https://gitlab.com/StevenBalaguera/capstoneproject.git`
+- Open the project with an IDE like VS Code
+- Then you need to install all the dependencies that requires the project. you can use the following command to install all the dependencies quickly:
+    - `npm install`
+- Other thing that you can take into account is your database. The project has a .env and that env was ignored by .gitignore you need to create a .env file located in the root
+    - you can use the following structure to create your .env file
+        ```
+        DB_NAME=CapstoneProgramming_4
+        DB_USER=your_user
+        DB_PASSWORD=your_password
+        DB_HOST=localhost
+        DB_PORT=3306
+        DB_DIALECT=mysql
+        PORT=3000
+        NODE_ENV=development
+        JWT_SECRET=your_secret_token
+        JWT_EXPIRES_IN=1h
+        ```
+- Also you need to run all the migrations, for that reason you can use the following command to make all the migrations:
+    - `npx sequelize-cli db:migrate`
+- Now, you can run the project. Use the following command to do it quickly:
+    - `npm run dev`
+- Then you can test all the endpoints with tools like Postman or Insomnia 
+- Also you can test "GET" EndPoints in your browser
 
-## Project Structure (Clean Architecture)
+## How to make a Migration
+- Firstly you need to run the following command to generate the migration file 
+    - `npx sequelize-cli migration:generate --name create-nameTable-table`
+- Then sequelize will generate a file like "20250727194952-create-nameTable-table.js"
+- you must modify that file with all the fields that you puted in the model
+- when you finish that run the following command: 
+    - `npx sequelize-cli db:migrate`
+
+## Project Structure (Layerd Architecture)
 
 ```
-├── config/                           
-│   └── index.js                    
-├── src/                             
-│   ├── application/                 
-│   │   ├── DTOs/                     
-│   │   ├── use-cases/                             
-│   ├── domain/                      
-│   │   ├── entities/                
-│   │   └── repositories/            
-│   ├── infrastructure/             
-│   │   ├── database/
-│   │   │   ├── models                
-│   │   │   ├── migrations/          
-│   │   │   └── seeders/                            
-│   │   └── repositories/             
-│   ├── interfaces/                  
-│   │   ├── controllers/              
-│   │   ├── docs/
-│   │   │   └── swagger/             
-│   │   ├── middlewares/             
-│   │   └── routes/  
-│   └── app.js                 
-│   └── server.js
-├── tests/                           
-│   ├── unit/
-│   └── integration/
-├── .env                         
-├── .sequelizerc 
-├── .jest.config.js                         
+/capstone-project
+│
 ├── .gitignore
-├── LICENCE
+├── package-lock.json
 ├── package.json
-├── package-lock.json  
-├── tsconfig.json                   
-├── README.md
+├── .env
+├── server.js
+│
+├── /src
+│   ├── /config
+│   │   └── db.js
+│
+│   ├── /infrastructure
+│   │   ├── /models
+│   │   │   └── user-model.js        
+│   │   └── /services
+│   │       └── user-db.js           
+│
+│   ├── /domain
+│   │   └── /logic
+│   │       └── user-logic.js         
+│
+│   ├── /presentation
+│   │   ├── /controllers
+│   │   │   └── user-controller.js     
+│   │   ├── /routes
+│   │   │   └── user-routes.js       
+│   │   └── /middlewares
+│   │       └── error-handler.js     
 ```
-
-## Installation and Setup Instructions
-1. Pending. I'm busy with another issues :)
-
-## How to make a Migration?
-
-1. Run the following command on the terminal:
-    - `npx sequelize-cli migration:generate --name name-Migration`
-    - that command will generate a file on: src/infrastructure/database/migrations
-    - change the extension .js with cjs because sequelize when you make a migration only accepts commonjs 
-    - however that file you need to modify it monually.
-    - When you modify the file with all the information about the fields keep to the step 2.
-2. Execute the Migration: execute the following command on the terminal:
-   - `npx sequelize-cli db:migrate`
-   - that command will generate the model on the database using sequelize
-3. Check if everything is Ok in your Database manager like workbench:
-   - Open you db manager
-   - check if the model was created successfully
-
-## How to Make and Run a Seed?
-
-1. Run de following command on the terminal:
-    - `npx sequelize-cli seed:generate --name demo-games`
-    - that command will generate a file on: src/infrastructure/database/seeders
-    - change the extension .js with cjs because sequelize when you make a seeder only accepts commonjs 
-    - however that file you need to modify it monually.
-    - When you modify the file with all the information about the insertions keep to the step 2.
-2. Execute the Seeders: Execute the following command on the terminal:
-    - `npx sequelize-cli db:seed:all` 
-    - that command will populate the model with all the information that you putted on that seeder
-3. Check if Everything is Ok:
-    - OPen your DB manager like MySQL Workbench
-    - Use the Database with `use database`
-    - Make a query like `Select * from table`
 
 ## License
 
