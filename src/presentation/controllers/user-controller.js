@@ -1,4 +1,5 @@
 import { createUserLogic, loginUserLogic } from "../../domain/logic/user-logic.js";
+import { addTokenToBlacklist } from '../../infrastructure/services/token-blacklist.js';
 
 export async function createUserController(req, res, next) {
     try {
@@ -16,4 +17,16 @@ export async function loginUserController(req, res, next) {
     } catch (error) {
         next(error); 
     }
+}
+
+export async function logoutController(req, res) {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) {
+    return res.status(400).json({ message: 'Token required for logout' });
+  }
+
+  addTokenToBlacklist(token);
+  return res.status(200).json({ message: 'Logout successful' });
 }

@@ -1,10 +1,4 @@
-import {
-    createCardDB,
-    getCardByIdDB,
-    updateCardById,
-    deleteCardById,
-  } from "../../infrastructure/services/card-service.js";
-  
+import { createCardDB, getCardByIdDB, updateCardById, deleteCardById, } from "../../infrastructure/services/card-service.js";
   export async function createCard(data) {
     if (!data.color || !data.value || !data.idGameManager) {
       throw {

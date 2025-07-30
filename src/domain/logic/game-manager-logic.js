@@ -1,9 +1,4 @@
-import {
-    createGameManagerDB,
-    getGameManagerByIdDB,
-    updateGameManagerById,
-    deleteGameManagerById
-  } from "../../infrastructure/services/game-manager-db-service.js";
+import { createGameManagerDB, getGameManagerByIdDB, updateGameManagerById, deleteGameManagerById } from "../../infrastructure/services/game-manager-db-service.js";
   
   export async function createGameManager(data) {
     if (!data.title || !data.status || !data.maxPlayers) {

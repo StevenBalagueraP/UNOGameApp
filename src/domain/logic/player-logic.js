@@ -1,9 +1,4 @@
-import {
-    createPlayerDB,
-    getPlayerByIdDB,
-    updatePlayerById,
-    deletePlayerById
-  } from "../../infrastructure/services/player-db-service.js";
+import { createPlayerDB, getPlayerByIdDB, updatePlayerById, deletePlayerById } from "../../infrastructure/services/player-db-service.js";
   
   export async function createPlayer(data) {
     if (!data.name || !data.age || !data.email) {

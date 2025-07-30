@@ -1,5 +1,4 @@
-import { createGameDB, getGameByIdDB,
-   updateGameById, deleteGameById, patchGameById } from "../../infrastructure/services/game-db-service.js";
+import { createGameDB, getGameByIdDB, updateGameById, deleteGameById, patchGameById } from "../../infrastructure/services/game-db-service.js";
 
    export async function createGameLogic(data) {
     if (!data.name || !data.gender || !data.platform) {

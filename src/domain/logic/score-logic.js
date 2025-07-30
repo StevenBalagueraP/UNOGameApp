@@ -1,9 +1,4 @@
-import {
-    createScoreDB,
-    getScoreByIdDB,
-    updateScoreById,
-    deleteScoreById
-  } from "../../infrastructure/services/score-service.js";
+import { createScoreDB, getScoreByIdDB, updateScoreById, deleteScoreById } from "../../infrastructure/services/score-service.js";
   
   export async function createScoreLogic(data) {
     if (!data.score || !data.idPlayer || !data.idGameManager) {
