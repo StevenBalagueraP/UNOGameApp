@@ -1,9 +1,18 @@
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
+import { randomUUID } from 'crypto'; 
+
 dotenv.config();
 
 export function generateToken(idUser, userName, email) {
-    return jwt.sign({idUser, userName, email}, process.env.JWT_SECRET, {
+    const payload = {
+        idUser,
+        userName,
+        email,
+        tokenId: randomUUID(), 
+    };
+
+    return jwt.sign(payload, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRES_IN
     });
 }
