@@ -1,47 +1,48 @@
-import { createGameManagerDB, getGameManagerByIdDB, updateGameManagerById, deleteGameManagerById } from "../../infrastructure/services/game-manager-db-service.js";
-  
-  export async function createGameManager(data) {
+export function makeCreateGameManagerLogic(createGameManagerDB) {
+  return async function createGameManagerLogic(data) {
     if (!data.title || !data.status || !data.maxPlayers) {
-      const err = new Error("Missing required game manager data");
-      err.status = 400;
-      throw err;
+      throw { status: 400, message: "Missing required fields: title, status or maxPlayers" };
     }
     return await createGameManagerDB(data);
-  }
-  
-  export async function getGameManagerById(id) {
+  };
+}
+
+export function makeGetGameManagerByIdLogic(getGameManagerByIdDB) {
+  return async function getGameManagerByIdLogic(id) {
+    if (!id) {
+      throw { status: 400, message: "Game Manager ID is required" };
+    }
     const gameManager = await getGameManagerByIdDB(id);
     if (!gameManager) {
-      const err = new Error(`Game Manager with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw { status: 404, message: "Game Manager not found" };
     }
     return gameManager;
-  }
+  };
+}
   
-  export async function updateGameManager(id, data) {
-    if (!data.title || !data.status || !data.maxPlayers) {
-      const err = new Error("No data provided to update game manager");
-      err.status = 400;
-      throw err;
+export function makeUpdateGameManagerByIdLogic(updateGameManagerById) {
+  return async function updateGameManagerByIdLogic(id, data) {
+    if (!id || !data.title || !data.status || !data.maxPlayers) {
+      throw { status: 400, message: "Game Manager ID and data are required" };
     }
     const updatedGameManager = await updateGameManagerById(id, data);
     if (!updatedGameManager) {
-      const err = new Error(`Game Manager with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw { status: 404, message: "Game Manager not found" };
     }
     return updatedGameManager;
-  }
-  
-  export async function deleteGameManager(id) {
+  };
+}
+
+export function makeDeleteGameManagerByIdLogic(deleteGameManagerById, getGameManagerByIdDB) {
+  return async function deleteGameManagerByIdLogic(id) {
+    if (!id) {
+      throw { status: 400, message: "Game Manager ID is required" };
+    }
     const gameManager = await getGameManagerByIdDB(id);
     if (!gameManager) {
-      const err = new Error(`Game Manager with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw { status: 404, message: "Game Manager not found" };
     }
     await deleteGameManagerById(id);
     return { message: `Game Manager with id ${id} deleted successfully` };
-  }
-  
+  };
+}
