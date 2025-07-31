@@ -1,47 +1,69 @@
-import { createPlayerDB, getPlayerByIdDB, updatePlayerById, deletePlayerById } from "../../infrastructure/services/player-db-service.js";
-  
-  export async function createPlayer(data) {
+export function makeCreatePlayerLogic({ createPlayerDB}){
+  return async function createPlayerLogic(data) {
     if (!data.name || !data.age || !data.email) {
-      const err = new Error("Missing required player data");
-      err.status = 400;
-      throw err;
-    }
+      throw { 
+        status: 400, 
+        message: "Missing required player data: name, age, or email"
+      };
+    };
     return await createPlayerDB(data);
   }
-  
-  export async function getPlayerById(id) {
+}
+
+export function makeGetPlayerByIdLogic({ getPlayerByIdDB }) {
+  return async function getPlayerByIdLogic(id) {
+    if (!id) {
+      throw { 
+        status: 400, 
+        message: "Player ID is required" 
+      };
+    }
     const player = await getPlayerByIdDB(id);
     if (!player) {
-      const err = new Error(`Player with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw { 
+        status: 404, 
+        message: `Player with id ${id} not found` 
+      };
     }
     return player;
   }
-  
-  export async function updatePlayer(id, data) {
-    if (!data.name && !data.age && !data.email) {
-      const err = new Error("No data provided to update player");
-      err.status = 400;
-      throw err;
+}
+
+export function makeUpdatePlayerLogic({ updatePlayerById }) {
+  return async function updatePlayerLogic(id, data) {
+    if (!id || !data.name && !data.age && !data.email) {
+      throw { 
+        status: 400, 
+        message: "Player ID and data are required" 
+      };
     }
     const updatedPlayer = await updatePlayerById(id, data);
     if (!updatedPlayer) {
-      const err = new Error(`Player with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw { 
+        status: 404, 
+        message: `Player with id ${id} not found` 
+      };
     }
     return updatedPlayer;
   }
-  
-  export async function deletePlayer(id) {
+}
+
+export function makeDeletePlayerLogic({ deletePlayerById, getPlayerByIdDB }) {
+  return async function deletePlayerLogic(id) {
+    if (!id) {
+      throw { 
+        status: 400, 
+        message: "Player ID is required" 
+      };
+    }
     const player = await getPlayerByIdDB(id);
     if (!player) {
-      const err = new Error(`Player with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw { 
+        status: 404, 
+        message: `Player with id ${id} not found` 
+      };
     }
     await deletePlayerById(id);
     return { message: `Player with id ${id} deleted successfully` };
   }
-  
+}
