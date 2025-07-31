@@ -1,41 +1,48 @@
-import { createCard, getCardById, updateCard, deleteCard } from "../../domain/logic/card-logic.js";
-
-export async function createCardController(req, res, next) {
-    try {
-        const result = await createCard(req.body);
+export function makeCreateCardController({ createCardLogic }) {
+    return async function createCardController(req, res, next) {
+      try {
+        const result = await createCardLogic(req.body);
         res.status(201).json(result);
-    } catch (error) {
-        next(error); 
-    }
-}
-
-export async function getCardByIdController(req, res, next) {
-    try {
+      } catch (error) {
+        next(error);
+      }
+    };
+  }
+  
+export function makeGetCardByIdController({ getCardByIdLogic }) {
+    return async function getCardByIdController(req, res, next) {
+      try {
         const cardId = req.params.id;
-        const card = await getCardById(cardId);
+        const card = await getCardByIdLogic(cardId);
         res.status(200).json(card);
-    } catch (error) {
-        next(error); 
-    }
-}
+      } catch (error) {
+        next(error);
+      }
+    };
+  }
 
-export async function updateCardController(req, res, next) {
-    try {
+export function makeUpdateCardController({ updateCardLogic }) {
+    return async function updateCardController(req, res, next) {
+      try {
         const cardId = req.params.id;
-        const updatedCard = await updateCard(cardId, req.body);
+        const updatedCard = await updateCardLogic(cardId, req.body);
         res.status(200).json(updatedCard);
-    } catch (error) {
-        next(error); 
-    }
+      } catch (error) {
+        next(error);
+      }
+    };
 }
 
-export async function deleteCardController(req, res, next) {
-    try {
+export function makeDeleteCardController({ deleteCardLogic }) {
+    return async function deleteCardController(req, res, next) {
+      try {
         const cardId = req.params.id;
-        await deleteCard(cardId);
+        await deleteCardLogic(cardId);
         res.status(204).send(); 
-    } catch (error) {
+      } catch (error) {
         next(error); 
-    }
+      }
+    };
 }
+
 
