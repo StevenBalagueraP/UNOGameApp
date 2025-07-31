@@ -1,4 +1,4 @@
-import { createUserDB, getUserByUserNameDB } from "../../infrastructure/services/user-db-service.js";
+import { createUserDB, getUserByUserNameDB, getUserByIdDB } from "../../infrastructure/services/user-db-service.js";
 import { generateToken } from "../../infrastructure/services/jwt-service.js"
 import bcrypt from 'bcrypt';
 
@@ -33,4 +33,16 @@ export async function loginUserLogic(data) {
     }
     const token = generateToken(user.idUser, user.userName, user.email);
     return { access_token: token };
+}
+
+
+export async function getUserByIdLogic(id) {
+    if (!id) {
+        throw { status: 400, message: "Missing required field: id" };
+    }
+    const user = await getUserByIdDB(id);
+    if (!user) {
+        throw { status: 404, message: "User not found" };
+    }
+    return user;
 }

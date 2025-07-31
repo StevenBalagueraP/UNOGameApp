@@ -1,4 +1,4 @@
-import { createUserLogic, loginUserLogic } from "../../domain/logic/user-logic.js";
+import { createUserLogic, loginUserLogic, getUserByIdLogic } from "../../domain/logic/user-logic.js";
 import { addTokenToBlacklist } from '../../infrastructure/services/token-blacklist.js';
 
 export async function createUserController(req, res, next) {
@@ -29,4 +29,14 @@ export async function logoutController(req, res) {
 
   addTokenToBlacklist(token);
   return res.status(200).json({ message: 'Logout successful' });
+}
+
+export async function getUserProfileController(req, res, next) {
+    try {
+        const userId = req.user.idUser; 
+        const userProfile = await getUserByIdLogic(userId);
+        res.status(200).json(userProfile);
+    } catch (error) {
+        next(error); 
+    }
 }

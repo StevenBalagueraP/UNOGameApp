@@ -5,7 +5,9 @@ export async function createUserDB(data){
 }
 
 export async function getUserByIdDB(id) {
-    return await userModel.findByPk(id);
+    return await userModel.findByPk(id, {
+        attributes: { exclude: ['password', 'createdAt', 'updatedAt'] } 
+    });
 }
 
 export async function getUserByEmailDB(email) {
