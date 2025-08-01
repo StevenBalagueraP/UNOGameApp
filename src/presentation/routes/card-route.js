@@ -24,5 +24,3 @@ cardRoutes.delete('/card/:id', deleteCardController);
 
 
 export default cardRoutes;
-
-// import { createCardDB, getCardByIdDB, updateCardById, deleteCardById, } from "../../infrastructure/services/card-service.js";

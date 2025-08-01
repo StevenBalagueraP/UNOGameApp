@@ -1,12 +1,13 @@
 export function makeCreateCardLogic({ createCardDB }) {
   return async function createCardLogic(data) {
     if (!data.color || !data.value || !data.idGameManager) {
-      throw {
-        status: 400,
-        message: "Missing required card data"
-      };
+      return { ok: false, status: 400, error: "Missing required card data"}
     }
-    return await createCardDB(data);
+    const createdCard = await createCardDB(data);
+    if (!createdCard) {
+      return { ok: false, status: 500, error: "Failed to create card" };
+    }
+    return { ok: true, value: createdCard };
   };
 }
 

@@ -1,47 +1,72 @@
-import { createScoreDB, getScoreByIdDB, updateScoreById, deleteScoreById } from "../../infrastructure/services/score-service.js";
-  
-  export async function createScoreLogic(data) {
-    if (!data.score || !data.idPlayer || !data.idGameManager) {
-      const err = new Error("Missing required score data");
-      err.status = 400;
-      throw err;
-    }
-    return await createScoreDB(data);
-  }
-  
-  export async function getScoreByIdLogic(id) {
-    const score = await getScoreByIdDB(id);
-    if (!score) {
-      const err = new Error(`Score with id ${id} not found`);
-      err.status = 404;
-      throw err;
-    }
-    return score;
-  }
-  
-  export async function updateScoreByIdLogic(id, data) {
-    if (!data.score || !data.idPlayer || !data.idGameManager) {
-      const err = new Error("Missing required score data");
-      err.status = 400;
-      throw err;
+export function makeCreateScoreLogic({ createScoreDB }) {
+    return async function createScoreLogic(data) {
+      if (!data.score || !data.idPlayer || !data.idGameManager) {
+        throw {
+          status: 400,
+          message: "Missing required score data"
+        };
+      }
+      return await createScoreDB(data);
+  };
+}
+
+export function makeGetScoreByIdLogic({ getScoreByIdDB }) {
+    return async function getScoreByIdLogic(id) {
+      if (!id) {
+        throw {
+          status: 400,
+          message: "Score ID is required"
+        };
+      }
+      const score = await getScoreByIdDB(id);
+      if (!score) {
+        throw {
+          status: 404,
+          message: `Score with id ${id} not found`
+        };
+      }
+      return score;
+    };
+}
+
+export function makeUpdateScoreByIdLogic({ updateScoreById }) {
+  return async function updateScoreByIdLogic(id, data) {
+    if (!id || !data.idPlayer || !data.idGameManager) {
+      throw {
+        status: 400,
+        message: "Score ID and data are required"
+      };
     }
     const updateScore = await updateScoreById(id, data);
     if (!updateScore) {
-      const err = new Error(`Score with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw {
+        status: 404,
+        message: `Score with id ${id} not found`
+      };
     }
     return updateScore;
-  }
-  
-  export async function deleteScoreByIdLogic(id) {
+  };
+}
+
+
+export function makeDeleteScoreByIdLogic({ deleteScoreById, getScoreByIdDB }) {
+  return async function deleteScoreByIdLogic(id) {
+    if (!id) {
+      throw {
+        status: 400,
+        message: "Score ID is required"
+      };
+    }
     const score = await getScoreByIdDB(id);
     if (!score) {
-      const err = new Error(`Score with id ${id} not found`);
-      err.status = 404;
-      throw err;
+      throw {
+        status: 404,
+        message: `Score with id ${id} not found`
+      };
     }
     await deleteScoreById(id);
-    return { message: `Score with id ${id} deleted successfully` };
-  }
-  
+    return {
+      message: `Score with id ${id} deleted successfully`
+    };
+  };
+}

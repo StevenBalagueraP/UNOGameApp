@@ -1,13 +1,18 @@
 export function makeCreateCardController({ createCardLogic }) {
-    return async function createCardController(req, res, next) {
-      try {
-        const result = await createCardLogic(req.body);
-        res.status(201).json(result);
-      } catch (error) {
-        next(error);
-      }
-    };
-  }
+  return async function createCardController(req, res, next) {
+    const result = await createCardLogic(req.body);
+
+    if (!result.ok) {
+      return next({
+        status: result.status,
+        message: result.error || result.message || "Unknown error"
+      });
+    }
+
+    return res.status(201).json(result.value);
+  };
+}
+
   
 export function makeGetCardByIdController({ getCardByIdLogic }) {
     return async function getCardByIdController(req, res, next) {
