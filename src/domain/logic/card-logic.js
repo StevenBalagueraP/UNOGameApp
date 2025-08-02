@@ -14,38 +14,26 @@ export function makeCreateCardLogic({ createCardDB }) {
 export function makeGetCardByIdLogic({ getCardByIdDB }) {
   return async function getCardByIdLogic(id) {
     if (!id) {
-      throw {
-        status: 400,
-        message: "Card ID is required"
-      };
+      return { ok: false, status: 400, error: "Card ID is required" };
     }
     const card = await getCardByIdDB(id);
     if (!card) {
-      throw {
-        status: 404,
-        message: `Card with id ${id} not found`
-      };
+      return { ok: false, status: 404, error: `Card with id ${id} not found` }
     }
-    return card;
+    return { ok: true, value: card };
   };
 }
 
 export function makeUpdateCardLogic({ updateCardById }) {
   return async function updateCardLogic(id, data) {
     if (!id || !data) {
-      throw {
-        status: 400,
-        message: "Card ID and data are required"
-      };
+      return { ok: false, status: 400, error: "Card ID and data are required" };
     }
     const updatedCard = await updateCardById(id, data);
     if (!updatedCard) {
-      throw {
-        status: 404,
-        message: `Card with id ${id} not found`
-      };
+      return { ok: false, status: 404, error: `Card with id ${id} not found` };
     }
-    return updatedCard;
+    return { ok: true, value: updatedCard};
   };
   
 }
@@ -53,22 +41,14 @@ export function makeUpdateCardLogic({ updateCardById }) {
 export function makeDeleteCardLogic({ deleteCardById, getCardByIdDB }) {
   return async function deleteCardLogic(id) {
     if (!id) {
-      throw {
-        status: 400,
-        message: "Card ID is required"
-      };
+      return { ok: false, status: 400, error: "Card ID is required"}
     }
     const card = await getCardByIdDB(id);
     if (!card) {
-      throw {
-        status: 404,
-        message: `Card with id ${id} not found`
-      };
+      return { ok: false, status: 404, error: `Card with id ${id} not found`}
     }
     await deleteCardById(id);
-    return {
-      message: `Card with id ${id} deleted successfully`
-    };
+    return { ok: true };
   };
 }
 

@@ -1,47 +1,54 @@
-import { addTokenToBlacklist } from '../../infrastructure/services/token-blacklist.js';
-
 export function makeCreateUserController({ createUserLogic }) {
     return async function createUserController(req, res, next) {
-        try {
-            await createUserLogic(req.body);
-            res.status(201).json("User Registered Successfully");
-        } catch (error) {
-            next(error); 
+        const createdUser = await createUserLogic(req.body);
+        if (!createdUser.ok) {
+            return next({
+                status: createdUser.status,
+                message: createdUser.error || createdUser.message || "Unknown error"
+            });
         }
+        return res.status(201).json("User Registered Successfully");
     }
 }
 
 export function makeLoginUserController({ loginUserLogic }) {
     return async function loginUserController(req, res, next) {
-        try {
-            const token = await loginUserLogic(req.body);
-            res.status(200).json(token);
-        } catch (error) {
-            next(error); 
+        const token = await loginUserLogic(req.body);
+        if (!token.ok) {
+            return next({
+                status: token.status,
+                message: token.error || token.message || "Unknown error"
+            });
         }
+        return res.status(200).json(token.access_token);
     }
 }
 
-export async function logoutController(req, res) {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];
-  
-    if (!token) {
-      return res.status(400).json({ message: 'Token required for logout' });
+export function makeLogoutController({ logoutUserLogic }) {
+    return async function(req, res, next) {
+        const authHeader = req.headers['authorization'];
+        const token = authHeader && authHeader.split(' ')[1];
+        const logOutUserLogic = await logoutUserLogic(token);
+        if (!logOutUserLogic.ok) {
+            return next({
+                status: logOutUserLogic.status,
+                message: logOutUserLogic.error || logOutUserLogic.message || "Unknown error"
+            });
+        }
+        return res.status(200).json({ message: 'Logout successful' });
     }
-  
-    addTokenToBlacklist(token);
-    return res.status(200).json({ message: 'Logout successful' });
 }
 
 export function makeGetUserProfileController({ getUserByIdLogic }) {
     return async function getUserProfileController(req, res, next) {
-        try {
-            const userId = req.user.idUser; 
-            const userProfile = await getUserByIdLogic(userId);
-            res.status(200).json(userProfile);
-        } catch (error) {
-            next(error); 
+        const userId = req.user.idUser; 
+        const userProfile = await getUserByIdLogic(userId);
+        if (!userProfile.ok) {
+            return next({
+                status: userProfile.status,
+                message: userProfile.error || userProfile.message || "Unknown error"
+            });
         }
+        return res.status(200).json(userProfile.value);
     }
 }
