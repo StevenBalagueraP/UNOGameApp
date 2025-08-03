@@ -30,10 +30,10 @@ export async function up(queryInterface, Sequelize) {
       type: Sequelize.STRING,
       allowNull: false,
     },
-    isStarted: {
-      type: Sequelize.BOOLEAN,
+    status: {
+      type: Sequelize.STRING, // o ENUM si prefieres restringir los valores
       allowNull: false,
-      defaultValue: false,
+      defaultValue: 'WAITING',
     },
     createdAt: {
       allowNull: false,

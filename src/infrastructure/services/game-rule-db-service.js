@@ -7,3 +7,9 @@ export async function createGameRuleDB(data) {
 export async function getGameRuleByIdDB(id) {
     return await gameRuleModel.findByPk(id);
 }
+
+export async function patchStatusGameRuleDB(id, status) {
+    await gameRuleModel.update({ status }, { where: { idGameRule: id } });
+    return await getGameRuleByIdDB(id);
+}
+

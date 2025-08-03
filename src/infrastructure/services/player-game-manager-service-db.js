@@ -12,3 +12,11 @@ export async function getPlayerGameManagerByIdsDB(idUser, idGameRule) {
         }
     });
 }
+
+export async function deletePlayerGameManagerByIdDB(idUser) {
+    return await playerGameManagerModel.destroy({
+        where: {
+            idUser: idUser
+        }
+    });
+}
