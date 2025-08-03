@@ -34,6 +34,12 @@ const gameRuleModel = sequelize.define("gameRule", {
         type: DataTypes.STRING,
         allowNull: false,
         field: 'rules',
+    },
+    isStarted: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+        field: 'isStarted',
     }
 },
 {
