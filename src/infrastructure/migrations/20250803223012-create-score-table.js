@@ -1,20 +1,14 @@
 export async function up(queryInterface, Sequelize) {
-  await queryInterface.createTable('gameRule', {
-    idGameRule: {
+  await queryInterface.createTable("score", {
+    idScore: {
       type: Sequelize.INTEGER,
       primaryKey: true,
       autoIncrement: true,
       allowNull: false,
     },
-    idGameManager: {
+    score: {
       type: Sequelize.INTEGER,
       allowNull: false,
-      references: {
-        model: 'gameManager',
-        key: 'idGameManager',
-      },
-      onUpdate: 'CASCADE',
-      onDelete: 'CASCADE',
     },
     idUser: {
       type: Sequelize.INTEGER,
@@ -26,23 +20,29 @@ export async function up(queryInterface, Sequelize) {
       onUpdate: 'CASCADE',
       onDelete: 'RESTRICT',
     },
-    rules: {
-      type: Sequelize.STRING,
+    idGameRule: {
+      type: Sequelize.INTEGER,
       allowNull: false,
-    },
-    status: {
-      type: Sequelize.STRING, // o ENUM si prefieres restringir los valores
-      allowNull: false,
-      defaultValue: 'WAITING',
+      references: {
+        model: 'gameRule',
+        key: 'idGameRule',
+      },
+      onUpdate: 'CASCADE',
+      onDelete: 'CASCADE',
     },
     createdAt: {
-      allowNull: false,
       type: Sequelize.DATE,
-      defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'),
+      allowNull: false,
+      defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+    },
+    updatedAt: {
+      type: Sequelize.DATE,
+      allowNull: false,
+      defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
     },
   });
 }
 
 export async function down(queryInterface, Sequelize) {
-  await queryInterface.dropTable('gameRule');
+  await queryInterface.dropTable("score");
 }

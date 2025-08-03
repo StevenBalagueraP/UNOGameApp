@@ -40,6 +40,12 @@ const gameRuleModel = sequelize.define("gameRule", {
         allowNull: false,
         defaultValue: "WAITING",
         field: 'status',
+    },
+    currentPlayer: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 1,
+        field: 'currentPlayer',
     }
 },
 {

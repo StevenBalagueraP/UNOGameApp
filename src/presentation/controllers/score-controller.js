@@ -53,3 +53,16 @@ export function makeDeleteScoreByIdController({ deleteScoreByIdLogic }) {
     }
 }
 
+export function makeGetScoresByIdGameRuleController({ getScoresByIdGameRuleLogic }) {
+    return async function getScoresByIdGameRuleController(req, res, next) {
+        const idGameRule = req.params.id;
+        const scores = await getScoresByIdGameRuleLogic(idGameRule);
+        if (!scores.ok) {
+            return next({
+                status: scores.status,
+                message: scores.error || scores.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(scores.data);
+    }
+}

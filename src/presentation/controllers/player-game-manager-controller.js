@@ -73,3 +73,17 @@ export function makeFinishGameController({ finishGameLogic }) {
         return res.status(200).json({ message: result.message });
     }
 }
+
+export function makeGetPlayersGameController({ getPlayersGameLogic }) {
+    return async function getPlayersGameController(req, res, next) {
+        const { idGameRule } = req.params;;
+        const result = await getPlayersGameLogic(idGameRule);
+        if (!result.ok) {
+            return next({
+                status: result.status,
+                message: result.error || result.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(result.data);
+    }
+}

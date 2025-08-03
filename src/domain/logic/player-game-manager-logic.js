@@ -98,6 +98,29 @@ export function makeFinishGameLogic(getGameRuleByIdDB, patchStatusGameRuleDB){
             return { ok: false, status: 500, message: "Failed to update game rule status" };
         }
         return { ok: true, message: "Game finished successfully" };
+    }
+}
+
+export function makeGetPlayersGameLogic(getPlayersByIdPlayerGameManager, getUsersByIdsDB){
+    return async function getPlayersGameLogic(idGameRule) {
+        if (!idGameRule) {
+            return { ok: false, status: 400, message: "Invalid idGameRule provided" };
+        }
+        const players = await getPlayersByIdPlayerGameManager(idGameRule);
+
+        if (!players || players.length === 0) {
+            return { ok: false, status: 404, message: "No players found for this game rule" };
+        }
+        const playerIds = players.map(player => player.idUser);
+        const users = await getUsersByIdsDB(playerIds);
+        const usernames = users.map(user => user.userName);
+        return {
+            ok: true,
+            data: {
+                gameId: idGameRule,
+                players: usernames
+            }
+        };
 
     }
 }

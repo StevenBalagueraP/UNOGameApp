@@ -17,3 +17,9 @@ export async function deleteScoreById(id) {
     await scoreModel.destroy({ where: { idScore: id } });
 }
 
+export async function getScoresByIdGameRule(idGameRule) {
+    return await scoreModel.findAll({
+        where: { idGameRule: idGameRule },
+        order: [['score', 'DESC']]
+    });
+}

@@ -21,3 +21,10 @@ export async function getUserByUserNameDB(userName) {
         where: { userName } 
     });
 }
+
+export async function getUsersByIdsDB(ids) {
+    return await userModel.findAll({
+        where: { idUser: ids },
+        attributes: { exclude: ['password', 'createdAt', 'updatedAt'] } 
+    });
+}
