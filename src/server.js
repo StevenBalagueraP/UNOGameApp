@@ -6,7 +6,7 @@ import gameManagerRoutes from './presentation/routes/game-manager-route.js';
 import cardRoutes from './presentation/routes/card-route.js';
 import scoreRoutes from './presentation/routes/score-route.js';
 import userRoutes from './presentation/routes/user-route.js';
-import gameRuleRoutes from './presentation/routes/game-rule-rute.js';
+import gameRuleRoutes from './presentation/routes/game-rule-route.js';
 import playerGameManagerRoutes from './presentation/routes/player-game-manager-route.js';
 import errorHandler from './presentation/middlewares/error-handler.js';
 dotenv.config();

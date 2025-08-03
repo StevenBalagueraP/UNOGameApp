@@ -1,7 +1,13 @@
 export function makeCreateGameRuleController({ createGameRuleLogic }) {
     return async function createGameRuleController(req, res) {
         const data = req.body;
-        const result = await createGameRuleLogic(data);
+        const idUser = req.user.idUser;
+        const allData = {
+            ...data,
+            idUser
+        };
+        console.log("Received data:", allData);
+        const result = await createGameRuleLogic(allData);
         if (!result.ok) {
             return next({
                 status: newGameManager.status,

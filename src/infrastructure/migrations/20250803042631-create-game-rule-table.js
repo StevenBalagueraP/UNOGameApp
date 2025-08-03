@@ -2,29 +2,39 @@ export async function up(queryInterface, Sequelize) {
   await queryInterface.createTable('gameRule', {
     idGameRule: {
       type: Sequelize.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
       allowNull: false,
     },
     idGameManager: {
       type: Sequelize.INTEGER,
       allowNull: false,
       references: {
-        model: 'gameManager', 
+        model: 'gameManager',
         key: 'idGameManager',
       },
       onUpdate: 'CASCADE',
       onDelete: 'CASCADE',
+    },
+    idUser: {
+      type: Sequelize.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'user',
+        key: 'idUser',
+      },
+      onUpdate: 'CASCADE',
+      onDelete: 'RESTRICT',
     },
     rules: {
       type: Sequelize.STRING,
       allowNull: false,
     },
     createdAt: {
-      type: Sequelize.DATE,
       allowNull: false,
+      type: Sequelize.DATE,
       defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'),
-    }
+    },
   });
 }
 

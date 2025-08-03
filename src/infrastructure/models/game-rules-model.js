@@ -19,6 +19,17 @@ const gameRuleModel = sequelize.define("gameRule", {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
     },
+    idUser: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        field: 'idUser',
+        references: {
+            model: 'user', 
+            key: 'idUser',
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'RESTRICT',
+    },
     rules: {
         type: DataTypes.STRING,
         allowNull: false,
