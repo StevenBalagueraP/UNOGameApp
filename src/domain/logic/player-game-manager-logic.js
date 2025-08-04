@@ -35,10 +35,9 @@ export function makeStartGameLogic(getGameManagerByIdDB, getGameRuleByIdDB, patc
 
         const isCreator = data.idUser === gameRule.idUser;
         const isWaiting = gameRule.status === "WAITING";
-        const hasEnoughPlayers = gameManager.currentPlayers >= 3;
 
 
-        if ( !isCreator || !isWaiting || !hasEnoughPlayers) {
+        if ( !isCreator || !isWaiting) {
             return { ok: false, status: 403, message: "Game cannot be started" };
         }
         const updateStatus = await patchStatusGameRuleDB(data.idGameRule, "IN PROGRESS");
@@ -90,6 +89,8 @@ export function makeFinishGameLogic(getGameRuleByIdDB, patchStatusGameRuleDB){
         }
         const isCreator = data.idUser === gameRule.idUser;
         const isInProgress = gameRule.status === "IN PROGRESS";
+        console.log("isCreator: ", isCreator);
+        console.log("isInProgress: ", isInProgress);
         if (!isCreator || !isInProgress) {
             return { ok: false, status: 403, message: "Game cannot be finished " };
         }

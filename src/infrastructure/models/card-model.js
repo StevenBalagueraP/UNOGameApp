@@ -28,8 +28,7 @@ const cardModel = sequelize.define("card", {
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
-    }
-
+    },
 },
 {
     tableName: 'card',

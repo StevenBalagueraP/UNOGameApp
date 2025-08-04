@@ -303,6 +303,171 @@
 						"header": []
 					},
 					"response": []
+				},
+				{
+					"name": "getScoresByGameRule",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"gameId": "150",
+						"scores": {
+							"Steven": 400
+						}
+					}]
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "createUser",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": ["User Registered Successfully"]
+				},
+				{
+					"name": "loginUser",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+				},
+				{
+					"name": "logout",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "Logout successful"
+					}]
+				},
+				{
+					"name": "getUserProfile",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"idUser": 5,
+						"userName": "Antonio",
+						"email": "antonio@gmail.com"
+					}]
+				}
+			]
+		},
+		{
+			"name": "Game Rules",
+			"item": [
+				{
+					"name": "createGameRule",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "Game Created Succesfully",
+						"game_id": 152
+					}]
+				},
+				{
+					"name": "JoinPlayerToTheGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "user join to the game succesfully"
+					}]
+				},
+				{
+					"name": "StartGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "Game started successfully"
+					}]
+				},
+				{
+					"name": "LeaveGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"message": "Player left the game successfully"
+					}]
+				},
+				{
+					"name": "FinishGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"message": "Game finished successfully"
+					}]
+				},
+				{
+					"name": "GetStatusGame",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"idGame": 152,
+						"status": "FINISHED"
+					}]
+				},
+				{
+					"name": "GetPlayers",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"gameId": "152",
+						"players": [
+							"Steven"
+						]
+					}]
+				},
+				{
+					"name": "GetCurrentPlayer",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"currentPlayer": "player: 1"
+					}]
+				}
+			]
+		},
+		{
+			"name": "DiscardPile",
+			"item": [
+				{
+					"name": "GetTopDiscardedCard",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"idDiscardPile": 1,
+						"idGameRule": 150,
+						"idUser": 4,
+						"idCard": 3,
+						"createdAt": "2025-08-03T21:26:32.000Z"
+					}]
 				}
 			]
 		}

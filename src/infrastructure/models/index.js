@@ -1,3 +1,4 @@
+
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -18,6 +19,15 @@ await Promise.all(
     db[model.name] = model;
   })
 );
+
+const { discardPile, card } = db;
+
+if (discardPile && card) {
+  discardPile.belongsTo(card, {
+    foreignKey: 'idCard',
+    as: 'card',
+  });
+}
 
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;
