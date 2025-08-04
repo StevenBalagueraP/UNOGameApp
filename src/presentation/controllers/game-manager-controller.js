@@ -1,40 +1,55 @@
-import { createGameManager, getGameManagerById, updateGameManager, deleteGameManager } from "../../domain/logic/game-manager-logic.js";
-
-export async function createGameManagerController(req, res, next) {
-    try {
-        const result = await createGameManager(req.body);
-        res.status(201).json(result);
-    } catch (error) {
-        next(error); 
+export function makeCreateGameManagerController({ createGameManagerLogic }) {
+    return async function createGameManagerController(req, res, next) {
+        const gameManagerData = req.body;
+        const newGameManager = await createGameManagerLogic(gameManagerData);
+        if (!newGameManager.ok) {
+            return next({
+                status: newGameManager.status,
+                message: newGameManager.error || newGameManager.message || "Unknown error"
+            })
+        }
+        return res.status(201).json(newGameManager.value);
     }
 }
 
-export async function getGameManagerByIdController(req, res, next) {
-    try {
+export function makeGetGameManagerByIdController({ getGameManagerByIdLogic }) {
+    return async function getGameManagerByIdController(req, res, next) {
         const gameManagerId = req.params.id;
-        const gameManager = await getGameManagerById(gameManagerId);
-        res.status(200).json(gameManager);
-    } catch (error) {
-        next(error); 
-    }
+        const gameManager = await getGameManagerByIdLogic(gameManagerId);
+        if (!gameManager.ok) {
+            return next({
+                status: gameManager.status,
+                message: gameManager.error || gameManager.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(gameManager.value);
+    };
 }
 
-export async function updateGameManagerController(req, res, next) {
-    try {
+export function makeUpdateGameManagerController({ updateGameManagerLogic }) {
+    return async function updateGameManagerController(req, res, next) {
         const gameManagerId = req.params.id;
-        const updatedGameManager = await updateGameManager(gameManagerId, req.body);
-        res.status(200).json(updatedGameManager);
-    } catch (error) {
-        next(error); 
-    }
+        const updatedGameManager = await updateGameManagerLogic(gameManagerId, req.body);
+        if (!updatedGameManager.ok) {
+            return next({
+                status: updatedGameManager.status,
+                message: updatedGameManager.error || updatedGameManager.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(updatedGameManager.value);
+    };
 }
 
-export async function deleteGameManagerController(req, res, next) {
-    try {
+export function makeDeleteGameManagerController({ deleteGameManagerLogic }) {
+    return async function deleteGameManagerController(req, res, next) {
         const gameManagerId = req.params.id;
-        await deleteGameManager(gameManagerId);
-        res.status(204).send(); 
-    } catch (error) {
-        next(error); 
-    }
+        const deletedGameManager = await deleteGameManagerLogic(gameManagerId);
+        if (!deletedGameManager.ok) {
+            return next({
+                status: deletedGameManager.status,
+                message: deletedGameManager.error || deletedGameManager.message || "Unknown error"
+            });
+        }
+        return res.status(204).send(); 
+    };
 }

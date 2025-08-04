@@ -1,40 +1,54 @@
-import { createPlayer, getPlayerById, updatePlayer, deletePlayer } from "../../domain/logic/player-logic.js";
-
-export async function createPlayerController(req, res, next) {
-    try {
-        const result = await createPlayer(req.body);
-        res.status(201).json(result);
-    } catch (error) {
-        next(error); 
+export function makeCreatePlayerController({createPlayerLogic}) {
+    return async function createPlayerController(req, res, next) {
+        const result = await createPlayerLogic(req.body);
+        if (!result.ok) { 
+            return next({
+                status: result.status,
+                message: result.error || result.message || "Unknown error"
+            });
+        }
+        return res.status(201).json(result.value);
     }
 }
 
-export async function getPlayerByIdController(req, res, next) {
-    try {
+export function makeGetPlayerByIdController({getPlayerByIdLogic}){
+    return async function getPlayerByIdController(req, res, next) {
         const playerId = req.params.id;
-        const player = await getPlayerById(playerId);
-        res.status(200).json(player);
-    } catch (error) {
-        next(error); 
+        const player = await getPlayerByIdLogic(playerId);
+        if (!player.ok) {
+            return next({
+                status: player.status,
+                message: player.error || player.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(player.value);
     }
 }
 
-export async function updatePlayerController(req, res, next) {
-    try {
+export function makeUpdatePlayerController({updatePlayerLogic}) {
+    return async function updatePlayerController(req, res, next) {
         const playerId = req.params.id;
-        const updatedPlayer = await updatePlayer(playerId, req.body);
-        res.status(200).json(updatedPlayer);
-    } catch (error) {
-        next(error); 
+        const updatedPlayer = await updatePlayerLogic(playerId, req.body);
+        if (!updatedPlayer.ok) {
+            return next({
+                status: updatedPlayer.status,
+                message: updatedPlayer.error || updatedPlayer.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(updatedPlayer.value);
     }
 }
 
-export async function deletePlayerController(req, res, next) {
-    try {
+export function makeDeletePlayerController({deletePlayerLogic}) {
+    return async function deletePlayerController(req, res, next) {
         const playerId = req.params.id;
-        await deletePlayer(playerId);
+        const deletedPlayer = await deletePlayerLogic(playerId);
+        if (!deletedPlayer.ok) {
+            return next({
+                status: deletedPlayer.status,
+                message: deletedPlayer.error || deletedPlayer.message || "Unknown error"
+            });
+        }
         res.status(204).send(); 
-    } catch (error) {
-        next(error); 
     }
 }

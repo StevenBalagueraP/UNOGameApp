@@ -13,26 +13,26 @@ const scoreModel = sequelize.define("score", {
         allowNull: false,
         field: 'score',
     },
-    idPlayer: {
+    idUser: {
         type: DataTypes.INTEGER,
         allowNull: false,
-        field: 'idPlayer',
+        field: 'idUser',
         references: {
-            model: 'player', 
-            key: 'idPlayer',
+            model: 'user', 
+            key: 'idUser',
         },
     },
-    idGameManager: {
+    idGameRule: {
         type: DataTypes.INTEGER,
         allowNull: false,
-        field: 'idGameManager',
+        field: 'idGameRule',
         references: {
-            model: 'gameManager', 
-            key: 'idGameManager',
+            model: 'gameRule', 
+            key: 'idGameRule',
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
-    }
+    },
 },
 {
     tableName: 'score',

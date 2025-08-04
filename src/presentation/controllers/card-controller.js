@@ -1,41 +1,57 @@
-import { createCard, getCardById, updateCard, deleteCard } from "../../domain/logic/card-logic.js";
-
-export async function createCardController(req, res, next) {
-    try {
-        const result = await createCard(req.body);
-        res.status(201).json(result);
-    } catch (error) {
-        next(error); 
+export function makeCreateCardController({ createCardLogic }) {
+  return async function createCardController(req, res, next) {
+    const result = await createCardLogic(req.body);
+    if (!result.ok) {
+      return next({
+        status: result.status,
+        message: result.error || result.message || "Unknown error"
+      });
     }
+    return res.status(201).json(result.value);
+  };
 }
 
-export async function getCardByIdController(req, res, next) {
-    try {
+export function makeGetCardByIdController({ getCardByIdLogic }) {
+    return async function getCardByIdController(req, res, next) {
         const cardId = req.params.id;
-        const card = await getCardById(cardId);
-        res.status(200).json(card);
-    } catch (error) {
-        next(error); 
+        const card = await getCardByIdLogic(cardId);
+      if (!card.ok) {
+        return next({
+          status: card.status,
+          message: card.error || card.message || "Unknown error"
+        });
+      }
+      return res.status(200).json(card.value);
+  }
+}
+
+export function makeUpdateCardController({ updateCardLogic }) {
+    return async function updateCardController(req, res, next) {
+        const cardId = req.params.id;
+        const updatedCard = await updateCardLogic(cardId, req.body);
+        if (!updatedCard.ok) {
+            return next({
+                status: updatedCard.status,
+                message: updatedCard.error || updatedCard.message || "Unknown error"
+            });
+        }
+        return res.status(200).json(updatedCard.value);
     }
 }
 
-export async function updateCardController(req, res, next) {
-    try {
-        const cardId = req.params.id;
-        const updatedCard = await updateCard(cardId, req.body);
-        res.status(200).json(updatedCard);
-    } catch (error) {
-        next(error); 
-    }
+
+export function makeDeleteCardController({ deleteCardLogic }) {
+    return async function deleteCardController(req, res, next) {
+      const cardId = req.params.id;
+      const deletedCard = await deleteCardLogic(cardId);
+      if (!deletedCard.ok) {
+        return next({
+          status: deletedCard.status,
+          message: deletedCard.error || deletedCard.message || "Unknown error"
+        });
+      }
+      return res.status(204).send(); 
+    };
 }
 
-export async function deleteCardController(req, res, next) {
-    try {
-        const cardId = req.params.id;
-        await deleteCard(cardId);
-        res.status(204).send(); 
-    } catch (error) {
-        next(error); 
-    }
-}
 

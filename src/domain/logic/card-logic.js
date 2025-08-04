@@ -1,62 +1,54 @@
-import {
-    createCardDB,
-    getCardByIdDB,
-    updateCardById,
-    deleteCardById,
-  } from "../../infrastructure/services/card-service.js";
-  
-  export async function createCard(data) {
+export function makeCreateCardLogic({ createCardDB }) {
+  return async function createCardLogic(data) {
     if (!data.color || !data.value || !data.idGameManager) {
-      throw {
-        status: 400,
-        message: "Missing required card data"
-      };
+      return { ok: false, status: 400, error: "Missing required card data"}
     }
-    return await createCardDB(data);
-  }
-  
-  export async function getCardById(id) {
+    const createdCard = await createCardDB(data);
+    if (!createdCard) {
+      return { ok: false, status: 500, error: "Failed to create card" };
+    }
+    return { ok: true, value: createdCard };
+  };
+}
+
+export function makeGetCardByIdLogic({ getCardByIdDB }) {
+  return async function getCardByIdLogic(id) {
+    if (!id) {
+      return { ok: false, status: 400, error: "Card ID is required" };
+    }
     const card = await getCardByIdDB(id);
     if (!card) {
-      throw {
-        status: 404,
-        message: `Card with id ${id} not found`
-      };
+      return { ok: false, status: 404, error: `Card with id ${id} not found` }
     }
-    return card;
-  }
-  
-  export async function updateCard(id, data) {
-    if (!data.color && !data.value && !data.idGameManager) {
-      throw {
-        status: 400,
-        message: "No data provided to update card"
-      };
+    return { ok: true, value: card };
+  };
+}
+
+export function makeUpdateCardLogic({ updateCardById }) {
+  return async function updateCardLogic(id, data) {
+    if (!id || !data) {
+      return { ok: false, status: 400, error: "Card ID and data are required" };
     }
-  
     const updatedCard = await updateCardById(id, data);
     if (!updatedCard) {
-      throw {
-        status: 404,
-        message: `Card with id ${id} not found`
-      };
+      return { ok: false, status: 404, error: `Card with id ${id} not found` };
     }
+    return { ok: true, value: updatedCard};
+  };
   
-    return updatedCard;
-  }
-  
-  export async function deleteCard(id) {
+}
+
+export function makeDeleteCardLogic({ deleteCardById, getCardByIdDB }) {
+  return async function deleteCardLogic(id) {
+    if (!id) {
+      return { ok: false, status: 400, error: "Card ID is required"}
+    }
     const card = await getCardByIdDB(id);
     if (!card) {
-      throw {
-        status: 404,
-        message: `Card with id ${id} not found`
-      };
+      return { ok: false, status: 404, error: `Card with id ${id} not found`}
     }
-  
     await deleteCardById(id);
-    return {
-      message: `Card with id ${id} deleted successfully`
-    };
-  }
-  
+    return { ok: true };
+  };
+}
+

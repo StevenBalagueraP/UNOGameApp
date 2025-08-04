@@ -1,0 +1,475 @@
+{
+	"info": {
+		"_postman_id": "e5d248b0-7626-40c7-bc06-40cf9fb93784",
+		"name": "Uno API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38972838"
+	},
+	"item": [
+		{
+			"name": "Game (Task1)",
+			"item": [
+				{
+					"name": "getGamesById",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"idGame": 1,
+						"name": "The Legend of Code",
+						"description": "An epic adventure through legacy systems.",
+						"gender": "Adventure",
+						"platform": "PC",
+						"createdAt": "2025-07-27T20:01:27.000Z",
+						"updatedAt": "2025-07-27T20:01:27.000Z"
+					}]
+				},
+				{
+					"name": "postGame",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"idGame": 5,
+						"name": "Juego de Tronos",
+						"description": "An epic adventure through legacy systems.",
+						"gender": "Adventure",
+						"platform": "PC",
+						"updatedAt": "2025-07-28T02:34:40.559Z",
+						"createdAt": "2025-07-28T02:34:40.559Z"
+					}]
+				},
+				{
+					"name": "updateGameById",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": [{
+						"idGame": 5,
+						"name": "Juego de thanos",
+						"description": "legacy systems.",
+						"gender": "Adventure",
+						"platform": "PC",
+						"createdAt": "2025-07-28T02:34:40.000Z",
+						"updatedAt": "2025-07-28T02:36:20.000Z"
+					}]
+				},
+				{
+					"name": "patchGameById",
+					"request": {
+						"method": "PATCH",
+						"header": []
+					},
+					"response": [{
+						"idGame": 5,
+						"name": "Juego de thanos",
+						"description": "updated :3",
+						"gender": "Adventure",
+						"platform": "PC",
+						"createdAt": "2025-07-28T02:34:40.000Z",
+						"updatedAt": "2025-07-28T02:36:48.000Z"
+					}]
+				},
+				{
+					"name": "deleteGameById",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Game (Task2)",
+			"item": [
+				{
+					"name": "postGames",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"idGameManager": 5,
+						"title": "Path Finder",
+						"status": "Inactive",
+						"maxPlayers": 25,
+						"createdAt": "2025-07-28T02:39:03.724Z"
+					}]
+				},
+				{
+					"name": "getGamesById",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"idGameManager": 5,
+						"title": "Path Finder",
+						"status": "Inactive",
+						"maxPlayers": 25,
+						"createdAt": "2025-07-28T02:39:03.000Z"
+					}]
+				},
+				{
+					"name": "putGamesById",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": [{
+						"idGameManager": 5,
+						"title": "Path Finder",
+						"status": "Active",
+						"maxPlayers": 25,
+						"createdAt": "2025-07-28T02:39:03.000Z"
+					}]
+				},
+				{
+					"name": "deleteGamesById",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Player",
+			"item": [
+				{
+					"name": "postPlayer",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"idPlayer": 5,
+						"name": "Patricia",
+						"age": 25,
+						"email": "patricia@gmail.com",
+						"createdAt": "2025-07-28T02:40:47.456Z"
+					}]
+				},
+				{
+					"name": "getPlayerById",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"idPlayer": 5,
+						"name": "Patricia",
+						"age": 25,
+						"email": "patricia@gmail.com",
+						"createdAt": "2025-07-28T02:40:47.000Z"
+					}]
+				},
+				{
+					"name": "putPlayerById",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": [{
+						"idPlayer": 5,
+						"name": "Patricia",
+						"age": 34,
+						"email": "pati@h.com",
+						"createdAt": "2025-07-28T02:40:47.000Z"
+					}]
+				},
+				{
+					"name": "deletePlayerById",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Card",
+			"item": [
+				{
+					"name": "postCard",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"idCard": 6,
+						"color": "red",
+						"value": "4",
+						"idGameManager": 1,
+						"createdAt": "2025-07-28T02:54:12.189Z"
+					}]
+				},
+				{
+					"name": "getCardById",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"idCard": 6,
+						"color": "red",
+						"value": "4",
+						"idGameManager": 1,
+						"createdAt": "2025-07-28T02:54:12.189Z"
+					}]
+				},
+				{
+					"name": "putCardById",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": [{
+						"idCard": 6,
+						"color": "red",
+						"value": "45",
+						"idGameManager": 1,
+						"createdAt": "2025-07-28T02:54:12.000Z"
+					}]
+				},
+				{
+					"name": "deleteCardById",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Score",
+			"item": [
+				{
+					"name": "postScore",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"idScore": 5,
+						"score": 400,
+						"idPlayer": 2,
+						"idGameManager": 1,
+						"updatedAt": "2025-07-28T02:56:34.410Z",
+						"createdAt": "2025-07-28T02:56:34.410Z"
+					}]
+				},
+				{
+					"name": "getScoreById",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"idScore": 5,
+						"score": 400,
+						"idPlayer": 2,
+						"idGameManager": 1,
+						"updatedAt": "2025-07-28T02:56:34.410Z",
+						"createdAt": "2025-07-28T02:56:34.410Z"
+					}]
+				},
+				{
+					"name": "putScoreById",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": [{
+						"idScore": 5,
+						"score": 500,
+						"idPlayer": 2,
+						"idGameManager": 1,
+						"createdAt": "2025-07-28T02:56:34.000Z",
+						"updatedAt": "2025-07-28T02:57:01.000Z"
+					}]
+				},
+				{
+					"name": "deleteScoreById",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "getScoresByGameRule",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"gameId": "150",
+						"scores": {
+							"Steven": 400
+						}
+					}]
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "createUser",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": ["User Registered Successfully"]
+				},
+				{
+					"name": "loginUser",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+				},
+				{
+					"name": "logout",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "Logout successful"
+					}]
+				},
+				{
+					"name": "getUserProfile",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"idUser": 5,
+						"userName": "Antonio",
+						"email": "antonio@gmail.com"
+					}]
+				}
+			]
+		},
+		{
+			"name": "Game Rules",
+			"item": [
+				{
+					"name": "createGameRule",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "Game Created Succesfully",
+						"game_id": 152
+					}]
+				},
+				{
+					"name": "JoinPlayerToTheGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "user join to the game succesfully"
+					}]
+				},
+				{
+					"name": "StartGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					},
+					"response": [{
+						"message": "Game started successfully"
+					}]
+				},
+				{
+					"name": "LeaveGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"message": "Player left the game successfully"
+					}]
+				},
+				{
+					"name": "FinishGame",
+					"request": {
+						"method": "POST",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"message": "Game finished successfully"
+					}]
+				},
+				{
+					"name": "GetStatusGame",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"idGame": 152,
+						"status": "FINISHED"
+					}]
+				},
+				{
+					"name": "GetPlayers",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"gameId": "152",
+						"players": [
+							"Steven"
+						]
+					}]
+				},
+				{
+					"name": "GetCurrentPlayer",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"currentPlayer": "player: 1"
+					}]
+				}
+			]
+		},
+		{
+			"name": "DiscardPile",
+			"item": [
+				{
+					"name": "GetTopDiscardedCard",
+					"request": {
+						"method": "GET",
+						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+					},
+					"response": [{
+						"idDiscardPile": 1,
+						"idGameRule": 150,
+						"idUser": 4,
+						"idCard": 3,
+						"createdAt": "2025-08-03T21:26:32.000Z"
+					}]
+				}
+			]
+		}
+	]
+}

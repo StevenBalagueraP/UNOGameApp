@@ -14,3 +14,9 @@ build/
 
 tmp/
 *.tmp
+
+coverage/
+
+__snapshots__/
+
+.jest/

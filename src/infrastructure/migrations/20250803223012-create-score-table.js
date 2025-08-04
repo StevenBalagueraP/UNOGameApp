@@ -10,25 +10,25 @@ export async function up(queryInterface, Sequelize) {
       type: Sequelize.INTEGER,
       allowNull: false,
     },
-    idPlayer: {
+    idUser: {
       type: Sequelize.INTEGER,
       allowNull: false,
       references: {
-        model: "player",
-        key: "idPlayer",
+        model: 'user',
+        key: 'idUser',
       },
-      onUpdate: "CASCADE",
-      onDelete: "CASCADE",
+      onUpdate: 'CASCADE',
+      onDelete: 'RESTRICT',
     },
-    idGameManager: {
+    idGameRule: {
       type: Sequelize.INTEGER,
       allowNull: false,
       references: {
-        model: "gameManager",
-        key: "idGameManager",
+        model: 'gameRule',
+        key: 'idGameRule',
       },
-      onUpdate: "CASCADE",
-      onDelete: "CASCADE",
+      onUpdate: 'CASCADE',
+      onDelete: 'CASCADE',
     },
     createdAt: {
       type: Sequelize.DATE,
