@@ -47,43 +47,42 @@
     - `npx sequelize-cli db:migrate`
 
 ## Project Structure (Layerd Architecture)
+
 ```
-/capstone-project
-│
+capstoneproject/
+├── documentation
+│     └── Uno API.postman_collection.json
+├── src
+│─── server.js
+│   ├── config
+│   ├── domain
+│   │   └── logic
+│   ├── infrastructure
+│   │   ├── database
+│   │   ├── migrations
+│   │   ├── models
+│   │   └── services
+│   └── presentation
+│       ├── controllers
+│       ├── middlewares
+│       └── routes
+└── test
+    ├── integration
+    └── unit
+        ├── card-unit-test
+        ├── discard-pile-unit-test
+        ├── game-manager-unit-test
+        ├── game-rule-unit-test
+        ├── player-game-manager-unit-test
+        ├── player-unit-test
+        ├── score-unit-test
+        └── user-unit-test
 ├── .gitignore
 ├── package-lock.json
 ├── package.json
 ├── .env.example
-├── server.js
-
-├── /Documentation
-│     └── Uno API.postman_collection.json
- 
-├── /test
-│
-├── /src
-│   ├── /config
-│   │   └── db.js
-│
-│   ├── /infrastructure
-│   │   ├── /database
-│   │   ├── /models
-│   │   │   └── user-model.js  
-│   │   ├── /migrations      
-│   │   └── /services
-│   │       └── user-db.js           
-│
-│   ├── /domain
-│   │   └── /logic
-│   │       └── user-logic.js         
-│
-│   ├── /presentation
-│   │   ├── /controllers
-│   │   │   └── user-controller.js     
-│   │   ├── /routes
-│   │   │   └── user-routes.js       
-│   │   └── /middlewares
-│   │       └── error-handler.js     
+├── .sequelizerc
+├── README.md
 ```
 ## License
 
