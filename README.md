@@ -6,7 +6,7 @@
 - Express.js
 - MySQL
 - Sequelize
-- Clean Architecture
+- Layerd Architecture
 
 ## How to run the project?
 - Firstly you need to clone the project with the following command: 
@@ -47,23 +47,29 @@
     - `npx sequelize-cli db:migrate`
 
 ## Project Structure (Layerd Architecture)
-
 ```
 /capstone-project
 │
 ├── .gitignore
 ├── package-lock.json
 ├── package.json
-├── .env
+├── .env.example
 ├── server.js
+
+├── /Documentation
+│     └── Uno API.postman_collection.json
+ 
+├── /test
 │
 ├── /src
 │   ├── /config
 │   │   └── db.js
 │
 │   ├── /infrastructure
+│   │   ├── /database
 │   │   ├── /models
-│   │   │   └── user-model.js        
+│   │   │   └── user-model.js  
+│   │   ├── /migrations      
 │   │   └── /services
 │   │       └── user-db.js           
 │
@@ -79,7 +85,6 @@
 │   │   └── /middlewares
 │   │       └── error-handler.js     
 ```
-
 ## License
 
 This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).

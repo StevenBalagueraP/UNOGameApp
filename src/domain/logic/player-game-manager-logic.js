@@ -31,7 +31,7 @@ export function makeStartGameLogic(getGameManagerByIdDB, getGameRuleByIdDB, patc
         if (!gameRule) {
             return { ok: false, status: 404, message: `Game Rule with id ${data.idGameRule} not found` };
         }
-        const gameManager = await getGameManagerByIdDB(gameRule.idGameManager);
+        
 
         const isCreator = data.idUser === gameRule.idUser;
         const isWaiting = gameRule.status === "WAITING";
@@ -40,6 +40,7 @@ export function makeStartGameLogic(getGameManagerByIdDB, getGameRuleByIdDB, patc
         if ( !isCreator || !isWaiting) {
             return { ok: false, status: 403, message: "Game cannot be started" };
         }
+        const gameManager = await getGameManagerByIdDB(gameRule.idGameManager);
         const updateStatus = await patchStatusGameRuleDB(data.idGameRule, "IN PROGRESS");
 
         if (!updateStatus) {
