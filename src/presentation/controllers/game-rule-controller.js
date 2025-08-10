@@ -1,5 +1,5 @@
 export function makeCreateGameRuleController({ createGameRuleLogic }) {
-    return async function createGameRuleController(req, res) {
+    return async function createGameRuleController(req, res, next) {
         const data = req.body;
         const idUser = req.user.idUser;
         const allData = {
@@ -10,8 +10,8 @@ export function makeCreateGameRuleController({ createGameRuleLogic }) {
         const result = await createGameRuleLogic(allData);
         if (!result.ok) {
             return next({
-                status: newGameManager.status,
-                message: newGameManager.error || newGameManager.message || "Unknown error"
+                status: result.status,
+                message: result.error || result.message || "Unknown error"
             })
         }
         return res.status(201).json({ message: result.message, game_id: result.value });
