@@ -1,10 +1,15 @@
 import { generateToken } from "../../infrastructure/services/jwt-service.js"
+import { CredentialError } from "../error/credential-errors.js";
+import { UserAlreadyExistsError, UserCreationError } from "../error/auth-users-errors.js";
+import { Either } from "./monad-logic.js";
+
 import bcrypt from 'bcrypt';
 
 export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
     return async function(data) {
-        if (!data.userName || !data.password || !data.email) {
-            return { ok: false, status: 400, message: "Missing required fields: username, password or email"}
+        const isValidCredentials = data.userName && data.password && data.email;
+        if (!isValidCredentials) {
+            return Either.Left(CredentialError(data));
         }
         const saltRounds = 10; 
         const hashedPassword = await bcrypt.hash(data.password, saltRounds);
@@ -14,10 +19,13 @@ export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
         }
         const existingUser = await getUserByEmailDB(data.email);
         if (existingUser) {
-            return { ok: false, status: 409, message: "User with this email already exists" };
+            return Either.Left(UserAlreadyExistsError(data));
         }
         const createdUser = await createUserDB(userData);
-        return { ok: true, value: createdUser };
+        if (!createdUser) {
+            return Either.Left(UserCreationError(data));
+        }
+        return Either.Right({ createdUser });
     }
 }
 
