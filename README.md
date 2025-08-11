@@ -46,6 +46,9 @@
 - when you finish that run the following command: 
     - `npx sequelize-cli db:migrate`
 
+## How to run the test?
+- `npm test`
+
 ## Project Structure (Layerd Architecture)
 
 ```
@@ -84,6 +87,7 @@ capstoneproject/
 ├── .sequelizerc
 ├── README.md
 ```
+
 ## License
 
 This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
