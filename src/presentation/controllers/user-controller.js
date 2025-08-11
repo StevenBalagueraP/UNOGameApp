@@ -1,10 +1,12 @@
 export function makeCreateUserController({ createUserLogic }) {
     return async function createUserController(req, res, next) {
         const createdUser = await createUserLogic(req.body);
-        if (!createdUser.ok) {
+        if (createdUser.isLeft) {
+            const error = createdUser.value;
             return next({
-                status: createdUser.status,
-                message: createdUser.error || createdUser.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
         return res.status(201).json("User Registered Successfully");

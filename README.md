@@ -6,7 +6,7 @@
 - Express.js
 - MySQL
 - Sequelize
-- Clean Architecture
+- Layerd Architecture
 
 ## How to run the project?
 - Firstly you need to clone the project with the following command: 
@@ -49,37 +49,41 @@
 ## Project Structure (Layerd Architecture)
 
 ```
-/capstone-project
-│
+capstoneproject/
+├── documentation
+│     └── Uno API.postman_collection.json
+├── src
+│─── server.js
+│   ├── config
+│   ├── domain
+│   │   └── logic
+│   ├── infrastructure
+│   │   ├── database
+│   │   ├── migrations
+│   │   ├── models
+│   │   └── services
+│   └── presentation
+│       ├── controllers
+│       ├── middlewares
+│       └── routes
+└── test
+    ├── integration
+    └── unit
+        ├── card-unit-test
+        ├── discard-pile-unit-test
+        ├── game-manager-unit-test
+        ├── game-rule-unit-test
+        ├── player-game-manager-unit-test
+        ├── player-unit-test
+        ├── score-unit-test
+        └── user-unit-test
 ├── .gitignore
 ├── package-lock.json
 ├── package.json
-├── .env
-├── server.js
-│
-├── /src
-│   ├── /config
-│   │   └── db.js
-│
-│   ├── /infrastructure
-│   │   ├── /models
-│   │   │   └── user-model.js        
-│   │   └── /services
-│   │       └── user-db.js           
-│
-│   ├── /domain
-│   │   └── /logic
-│   │       └── user-logic.js         
-│
-│   ├── /presentation
-│   │   ├── /controllers
-│   │   │   └── user-controller.js     
-│   │   ├── /routes
-│   │   │   └── user-routes.js       
-│   │   └── /middlewares
-│   │       └── error-handler.js     
+├── .env.example
+├── .sequelizerc
+├── README.md
 ```
-
 ## License
 
 This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
