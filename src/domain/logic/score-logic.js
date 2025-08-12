@@ -1,36 +1,45 @@
+import { Either } from "./monad-logic.js";
+import { CredentialError } from "../error/credential-errors.js";
+import { ServerError, NotFoundError } from "../error/general-errors.js";
+
+
 export function makeCreateScoreLogic({ createScoreDB }) {
     return async function createScoreLogic(data) {
       if (!data.score || !data.idUser || !data.idGameRule) {
-        return { ok: false, status: 400, message: "Missing required score data" };
+        return Either.Left(CredentialError(data));
       }
       const createdScore = await createScoreDB(data);
-      return { ok: true, value: createdScore};
+      if (!createdScore) {
+        return Either.Left(ServerError("Score", data));
+      }
+      return Either.Right(createdScore);
   };
 }
 
 export function makeGetScoreByIdLogic({ getScoreByIdDB }) {
     return async function getScoreByIdLogic(id) {
       if (!id) {
-        return { ok: false, status: 400, message: "Score ID is required" };
+        return Either.Left(CredentialError({ id }) );
       }
       const score = await getScoreByIdDB(id);
       if (!score) {
-        return { ok: false, status: 404, message: `Score with id ${id} not found` };
+        return Either.Left(NotFoundError("Score", id));
       }
-      return { ok: true, value: score };
+      return Either.Right(score);
     };
 }
 
 export function makeUpdateScoreByIdLogic({ updateScoreById }) {
   return async function updateScoreByIdLogic(id, data) {
-    if (!id || !data.idUser || !data.idGameRule) {
-      return { ok: false, status: 400, message: "Score ID and player/game manager IDs are required" };
+    const isValidData = data.score !== undefined || data.idUser !== undefined || data.idGameRule !== undefined;
+    if (!id || !isValidData) {
+      return Either.Left(CredentialError({ id, ...data }));
     }
     const updateScore = await updateScoreById(id, data);
     if (!updateScore) {
-      return { ok: false, status: 404, message: `Score with id ${id} not found` };
+      return Either.Left(ServerError("Score", { id, ...data }));
     }
-    return { ok: true, value: updateScore };
+    return Either.Right(updateScore);
   };
 }
 
@@ -38,26 +47,32 @@ export function makeUpdateScoreByIdLogic({ updateScoreById }) {
 export function makeDeleteScoreByIdLogic({ deleteScoreById, getScoreByIdDB }) {
   return async function deleteScoreByIdLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, message: "Score ID is required"}
+      return Either.Left(CredentialError({ id }) );
     }
     const score = await getScoreByIdDB(id);
     if (!score) {
-      return { ok: false, status: 404, message: `Score with id ${id} not found`};
+      return Either.Left(NotFoundError("Score", id));
     }
     await deleteScoreById(id);
-    return { ok: true}
+    return Either.Right({ message: "Score deleted successfully" });
   };
 }
 
 export function makeGetScoresByIdGameRuleLogic({ getScoresByIdGameRule, getUsersByIdsDB }) {
   return async function getScoresByIdGameRuleLogic(idGameRule) {
     if (!idGameRule) {
-      return { ok: false, status: 400, message: "Game Rule ID is required" };
+      return Either.Left(CredentialError({ idGameRule }) );
     }
 
     const scores = await getScoresByIdGameRule(idGameRule);
-    const userIds = scores.map(score => score.dataValues.idUser); // <-- fix aquí
+    if (!scores) {
+      return Either.Left(NotFoundError("Game Rule", idGameRule));
+    }
+    const userIds = scores.map(score => score.dataValues.idUser);
     const users = await getUsersByIdsDB(userIds);
+    if (!users) {
+      return Either.Left(NotFoundError("Users", userIds));
+    }
 
     const userMap = {};
     for (const user of users) {
@@ -66,19 +81,14 @@ export function makeGetScoresByIdGameRuleLogic({ getScoresByIdGameRule, getUsers
 
     const formattedScores = {};
     for (const score of scores) {
-      const { idUser, score: userScore } = score.dataValues; // <-- fix aquí
+      const { idUser, score: userScore } = score.dataValues; 
       const username = userMap[idUser];
       if (username) {
         formattedScores[username] = userScore;
       }
     }
-
-    return {
-      ok: true,
-      data: {
-        gameId: idGameRule,
-        scores: formattedScores
-      }
-    };
+    return Either.Right({
+      gameId: idGameRule, scores: formattedScores 
+    });
   };
 }

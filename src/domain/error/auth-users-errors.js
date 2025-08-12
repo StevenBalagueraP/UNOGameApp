@@ -18,3 +18,17 @@ export const UserCreationError = (value) => ({
     value,
     status: 500
 });
+
+export const UserNotFoundError = (value) => ({
+    type: 'UserNotFoundError',
+    message: `User with id ${value} not found`,
+    value,
+    status: 404
+});
+
+export const InvalidPasswordError = (value) => ({
+    type: 'InvalidPasswordError',
+    message: 'Invalid password',
+    value,
+    status: 401
+});

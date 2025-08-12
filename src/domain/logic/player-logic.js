@@ -1,49 +1,59 @@
+import { Either } from "../../domain/logic/monad-logic.js";
+import { CredentialError } from "../error/credential-errors.js";
+import { ServerError, NotFoundError } from "../error/general-errors.js";
+
 export function makeCreatePlayerLogic({ createPlayerDB}){
   return async function createPlayerLogic(data) {
-    if (!data.name || !data.age || !data.email) {
-      return { ok: false, status: 400, message: "Missing required player data" };
+    const isValidData = !data.name || !data.age || !data.email;
+    if (isValidData) {
+      return Either.Left(CredentialError(data));
     };
     const createdPlayer = await createPlayerDB(data);
-    return { ok: true, value: createdPlayer };
+    if (!createdPlayer) {
+      return Either.Left(ServerError("Player", data));
+    }
+    return Either.Right(createdPlayer);
   }
 }
 
 export function makeGetPlayerByIdLogic({ getPlayerByIdDB }) {
   return async function getPlayerByIdLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, message: "Player ID is required" };
+      return Either.Left(CredentialError({ id }));
     }
     const player = await getPlayerByIdDB(id);
     if (!player) {
-      return { ok: false, status: 404, message: `Player with id ${id} not found` };
+      return Either.Left(NotFoundError("Player", id));
     }
-    return { ok: true, value: player };
+    return Either.Right(player);
   }
 }
 
 export function makeUpdatePlayerLogic({ updatePlayerById }) {
   return async function updatePlayerLogic(id, data) {
-    if (!id || !data.name && !data.age && !data.email) {
-      return { ok: false, status: 400, message: "Player ID and at least one field to update are required" };
+    const isValidData = data.name && data.age && data.email;
+    if (!isValidData) {
+      console.log("Invalid data:", { id, ...data });
+      return Either.Left(CredentialError({ id, ...data }));
     }
     const updatedPlayer = await updatePlayerById(id, data);
     if (!updatedPlayer) {
-      return { ok: false, status: 404, message: `Player with id ${id} not found` };
+      return Either.Left(ServerError("Player", { id, ...data }));
     }
-    return { ok: true, value: updatedPlayer };
+    return Either.Right(updatedPlayer);
   }
 }
 
 export function makeDeletePlayerLogic({ deletePlayerById, getPlayerByIdDB }) {
   return async function deletePlayerLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, message: "Player ID is required"}
+      return Either.Left(CredentialError({ id }));
     }
     const player = await getPlayerByIdDB(id);
     if (!player) {
-      return { ok: false, status: 404, message: `Player with id ${id} not found`};
+      return Either.Left(NotFoundError("Player", id));
     }
     await deletePlayerById(id);
-    return { ok: true };
+    return Either.Right("Player deleted successfully");
   }
 }
