@@ -1,12 +1,17 @@
+import { Either } from "./monad-logic.js";
+import { CredentialError } from "../error/credential-errors.js";
+import { NotFoundError } from "../error/general-errors.js";
+
 export function makeGetTopDiscardedCardLogic(getTopDiscardedCardDB){
     return async function getTopDiscardedCardLogic(idGameRule) {
         if (!idGameRule) {
-            return { ok: false, status: 400, message: "No data provided" }
+            return Either.Left(CredentialError({ idGameRule }));
         }
         const topDiscardedCard = await getTopDiscardedCardDB(idGameRule);
+        console.log(idGameRule);
         if (!topDiscardedCard) {
-            return { ok: false, status: 404, message: "No discarded cards found for this game rule" }
+            return Either.Left(NotFoundError("Top Discarded Card", idGameRule));
         }
-        return { ok: true, value: topDiscardedCard };
+        return Either.Right(topDiscardedCard);
     }
 }

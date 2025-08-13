@@ -1,39 +1,43 @@
+import { Either } from "../../domain/logic/monad-logic.js";
+import { CredentialError } from "../error/credential-errors.js";
+import { ServerError, NotFoundError } from "../error/general-errors.js";
+
 export function makeCreateCardLogic({ createCardDB }) {
   return async function createCardLogic(data) {
     if (!data.color || !data.value || !data.idGameManager) {
-      return { ok: false, status: 400, error: "Missing required card data"}
+      return Either.Left(CredentialError(data));
     }
     const createdCard = await createCardDB(data);
     if (!createdCard) {
-      return { ok: false, status: 500, error: "Failed to create card" };
+      return Either.Left(ServerError("Card", data));
     }
-    return { ok: true, value: createdCard };
+    return Either.Right(createdCard);
   };
 }
 
 export function makeGetCardByIdLogic({ getCardByIdDB }) {
   return async function getCardByIdLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, error: "Card ID is required" };
+      return Either.Left(CredentialError({ id }));
     }
     const card = await getCardByIdDB(id);
     if (!card) {
-      return { ok: false, status: 404, error: `Card with id ${id} not found` }
+      return Either.Left(NotFoundError("Card", id));
     }
-    return { ok: true, value: card };
+    return Either.Right(card);
   };
 }
 
 export function makeUpdateCardLogic({ updateCardById }) {
   return async function updateCardLogic(id, data) {
     if (!id || !data) {
-      return { ok: false, status: 400, error: "Card ID and data are required" };
+      return Either.Left(CredentialError({ id, ...data }));
     }
     const updatedCard = await updateCardById(id, data);
     if (!updatedCard) {
-      return { ok: false, status: 404, error: `Card with id ${id} not found` };
+      return Either.Left(ServerError("Card", { id, ...data }));
     }
-    return { ok: true, value: updatedCard};
+    return Either.Right(updatedCard);
   };
   
 }
@@ -41,14 +45,14 @@ export function makeUpdateCardLogic({ updateCardById }) {
 export function makeDeleteCardLogic({ deleteCardById, getCardByIdDB }) {
   return async function deleteCardLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, error: "Card ID is required"}
+      return Either.Left(CredentialError({ id }));
     }
     const card = await getCardByIdDB(id);
     if (!card) {
-      return { ok: false, status: 404, error: `Card with id ${id} not found`}
+      return Either.Left(NotFoundError("Card", id));
     }
     await deleteCardById(id);
-    return { ok: true };
+    return Either.Right("Card deleted successfully");
   };
 }
 
