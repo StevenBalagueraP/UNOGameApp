@@ -1,11 +1,12 @@
 import { Either } from "./monad-logic.js";
 import { CredentialError } from "../../domain/error/credential-errors.js";
 import { ServerError, NotFoundError } from "../../domain/error/general-errors.js";
+import { validateData } from "./validateData.js";
 
 export function makeCreateGameManagerLogic(createGameManagerDB) {
   return async function createGameManagerLogic(data) {
-    const isValidData = data.title && data.status && data.maxPlayers;
-    if (!isValidData) {
+    const requiredFields = ["title", "status", "maxPlayers"];
+    if (!validateData(data, requiredFields)) {
       return Either.Left(CredentialError(data));
     }
     const createdGameManager = await createGameManagerDB(data);
@@ -31,8 +32,8 @@ export function makeGetGameManagerByIdLogic(getGameManagerByIdDB) {
   
 export function makeUpdateGameManagerByIdLogic(updateGameManagerById) {
   return async function updateGameManagerByIdLogic(id, data) {
-    const isValidData = data.title && data.status && data.maxPlayers;
-    if (!id || !isValidData) {
+    const requiredFields = ["title", "status", "maxPlayers"];
+    if (!id || !validateData(data, requiredFields)) {
       return Either.Left(CredentialError({ id, ...data }));
     }
     const updatedGameManager = await updateGameManagerById(id, data);

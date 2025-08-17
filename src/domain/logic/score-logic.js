@@ -1,11 +1,12 @@
 import { Either } from "./monad-logic.js";
 import { CredentialError } from "../error/credential-errors.js";
 import { ServerError, NotFoundError } from "../error/general-errors.js";
-
+import { validateData } from "./validateData.js";
 
 export function makeCreateScoreLogic({ createScoreDB }) {
     return async function createScoreLogic(data) {
-      if (!data.score || !data.idUser || !data.idGameRule) {
+      const requiredFields = ["score", "idUser", "idGameRule"];
+      if (!validateData(data, requiredFields)) {
         return Either.Left(CredentialError(data));
       }
       const createdScore = await createScoreDB(data);
@@ -31,8 +32,8 @@ export function makeGetScoreByIdLogic({ getScoreByIdDB }) {
 
 export function makeUpdateScoreByIdLogic({ updateScoreById }) {
   return async function updateScoreByIdLogic(id, data) {
-    const isValidData = data.score !== undefined || data.idUser !== undefined || data.idGameRule !== undefined;
-    if (!id || !isValidData) {
+    const requiredFields = ["score", "idUser", "idGameRule"];
+    if (!id || !validateData(data, requiredFields)) {
       return Either.Left(CredentialError({ id, ...data }));
     }
     const updateScore = await updateScoreById(id, data);

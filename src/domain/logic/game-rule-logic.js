@@ -1,14 +1,23 @@
+import { Either } from "../../domain/logic/monad-logic.js";
+import { CredentialError } from "../error/credential-errors.js";
+import { ServerError, NotFoundError } from "../error/general-errors.js";
+import { validateData } from "./validateData.js";
+
 export function makeCreateGameRuleLogic(createGameRuleDB){
     return async function joinPlayerToTheGameLogic(data) {
-        if (!data.idGameManager || !data.rules || !data.idUser) {
-            return { ok: false, status: 400, message: "Missing required game rule data" };
+        const requiredFields = ["idGameManager", "rules", "idUser"]
+        if (!validateData(data, requiredFields)) {
+            return Either.Left(CredentialError(data));
         }
         const gameRule = await createGameRuleDB(data);
         if (!gameRule) {
-            return { ok: false, status: 500, message: "Failed to create game rule" };
+            return Either.Left(ServerError("Game Rule", data.gameRule));
         }
         const idGameRule = gameRule.idGameRule;
-        return { ok: true, message: "Game Created Succesfully", value: idGameRule };
+        return Either.Right({ 
+            message: "Game Created Succesfully",
+            game_id: idGameRule
+        });
     }
 }
 
@@ -16,31 +25,31 @@ export function makeGetGameStatusLogic(getGameRuleByIdDB){
     return async function getGameStatusLogic(idGameRule){
         console.log("getGameStatusLogic called with idGameRule:", idGameRule || "undefined");
         if (!idGameRule){
-            return { ok: false, status: 400, message: "Missing required game rule data" };
+            return Either.Left(CredentialError(idGameRule));
         }
 
         const gameRule = await getGameRuleByIdDB(idGameRule)
         if (!gameRule){
-            return { ok: false, status: 404, message: "gameRule not found" };
+            return Either.Left(NotFoundError("Game Rule", idGameRule))
         }
         const statusResponse = {
             idGame: gameRule.idGameRule,
             status: gameRule.status
         }
-        return { ok: true,  value: statusResponse }
+        return Either.Right(statusResponse);
     }
 }
 
 export function makeGetCurrentPlayerLogic(getGameRuleByIdDB){
     return async function getCurrentPlayerLogic(idGameRule) {
         if (!idGameRule) {
-            return { ok: false, status: 400, message: "Missing required game rule data" };
+            return Either.Left(CredentialError(idGameRule));
         }
         const gameRule = await getGameRuleByIdDB(idGameRule);
         if (!gameRule) {
-            return { ok: false, status: 404, message: "Game Rule not found" };
+            return Either.Left(NotFoundError("Game Rule", idGameRule));
         }
         const currentPlayer = "player: " + gameRule.currentPlayer;
-        return { ok: true, value: { currentPlayer } };
+        return Either.Right({current_player: currentPlayer})
     }
 }

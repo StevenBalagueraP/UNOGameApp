@@ -7,13 +7,15 @@ export function makeJoinPlayerToTheGameController({ joinPlayerToTheGameLogic }){
             idUser
         };
         const result = await joinPlayerToTheGameLogic(data);
-        if (!result.ok) {
+        if (result.isLeft){
+            const error = result.value;
             return next({
-                status: result.status,
-                message: result.error || result.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
-        return res.status(200).json({ message: result.message });      
+        return res.status(200).json({ message: result.value });      
     }
 }
 
@@ -26,13 +28,15 @@ export function makeStartGameController({ startGameLogic }) {
             idUser
         };
         const result = await startGameLogic(data);
-        if (!result.ok) {
+        if (result.isLeft){
+            const error = result.value;
             return next({
-                status: result.status,
-                message: result.error || result.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
-        return res.status(200).json({ message: result.message });
+        return res.status(200).json({ message: result.value });
     }
 }
 
@@ -45,13 +49,15 @@ export function makeLeaveGameController({ leaveGameLogic }) {
             idUser
         };
         const result = await leaveGameLogic(data);
-        if (!result.ok) {
+        if (result.isLeft){
+            const error = result.value;
             return next({
-                status: result.status,
-                message: result.error || result.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
-        return res.status(200).json({ message: result.message });
+        return res.status(200).json({ message: result.value });
     }
 }
 
@@ -64,13 +70,15 @@ export function makeFinishGameController({ finishGameLogic }) {
             idUser
         };
         const result = await finishGameLogic(data);
-        if (!result.ok) {
+        if (result.isLeft){
+            const error = result.value;
             return next({
-                status: result.status,
-                message: result.error || result.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
-        return res.status(200).json({ message: result.message });
+        return res.status(200).json({ message: result.value });
     }
 }
 
@@ -78,12 +86,14 @@ export function makeGetPlayersGameController({ getPlayersGameLogic }) {
     return async function getPlayersGameController(req, res, next) {
         const { idGameRule } = req.params;;
         const result = await getPlayersGameLogic(idGameRule);
-        if (!result.ok) {
+        if (result.isLeft){
+            const error = result.value;
             return next({
-                status: result.status,
-                message: result.error || result.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
-        return res.status(200).json(result.data);
+        return res.status(200).json(result.value);
     }
 }

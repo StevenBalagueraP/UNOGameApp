@@ -3,20 +3,20 @@ import { CredentialError } from "../error/credential-errors.js";
 import { UserAlreadyExistsError, UserCreationError, UserNotFoundError, InvalidPasswordError } from "../error/auth-users-errors.js";
 import { TokenMissingError } from "../error/token-errors.js";
 import { Either } from "./monad-logic.js";
-import bcrypt from 'bcrypt';
+import { makeHashPasswordLogic, comparePassword } from "./hash-password.js";
+import { validateData } from "./validateData.js";
 
 export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
     return async function(data) {
-        const isValidCredentials = data.userName && data.password && data.email;
-        if (!isValidCredentials) {
+        const dataList = ["userName", "password", "email"];
+        if (!validateData(data, dataList)) {
             return Either.Left(CredentialError(data));
         }
-        const saltRounds = 10; 
-        const hashedPassword = await bcrypt.hash(data.password, saltRounds);
+        const hashedPassword = await makeHashPasswordLogic(data.password);
         const userData = { 
             ...data,
             password: hashedPassword
-        }
+        };
         const existingUser = await getUserByEmailDB(data.email);
         if (existingUser) {
             return Either.Left(UserAlreadyExistsError(data));
@@ -31,15 +31,15 @@ export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
 
 export function makeLoginUserLogic({ getUserByUserNameDB }) {
     return async function(data) {
-        const isValidCredentials = data.userName && data.password;
-        if (!isValidCredentials) {
+        const dataList = ["userName", "password"];
+        if (!validateData(data, dataList)) {
             return Either.Left(CredentialError(data));
         }
         const user = await getUserByUserNameDB(data.userName);
         if (!user) {
             return Either.Left(UserNotFoundError(data));
         }
-        const isValidPassword = await bcrypt.compare(data.password, user.password);
+        const isValidPassword = comparePassword(data.password, user.password);
         if (!isValidPassword) {
             return Either.Left(InvalidPasswordError(data));  
         }

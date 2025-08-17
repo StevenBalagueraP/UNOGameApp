@@ -11,3 +11,11 @@ export const NotFoundError = (service, value) => ({
     value,
     status: 404
 });
+
+
+export const AlreadyExist = (service, value) => ({
+    type: 'AlreadyExist',
+    message: `${service} already exists`,
+    value,
+    status: 409   
+});
