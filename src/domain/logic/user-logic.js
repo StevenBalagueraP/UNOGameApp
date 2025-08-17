@@ -5,11 +5,11 @@ import { TokenMissingError } from "../error/token-errors.js";
 import { Either } from "./monad-logic.js";
 import { makeHashPasswordLogic, comparePassword } from "./hash-password.js";
 import { validateData } from "./validateData.js";
+import { REGISTER_USER_REQUIRED_FIELDS, LOGIN_USER_REQUIRED_FIELDS } from "../constants/required-fields.js"
 
 export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
     return async function(data) {
-        const dataList = ["userName", "password", "email"];
-        if (!validateData(data, dataList)) {
+        if (!validateData(data, REGISTER_USER_REQUIRED_FIELDS)) {
             return Either.Left(CredentialError(data));
         }
         const hashedPassword = await makeHashPasswordLogic(data.password);
@@ -31,8 +31,7 @@ export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
 
 export function makeLoginUserLogic({ getUserByUserNameDB }) {
     return async function(data) {
-        const dataList = ["userName", "password"];
-        if (!validateData(data, dataList)) {
+        if (!validateData(data, LOGIN_USER_REQUIRED_FIELDS)) {
             return Either.Left(CredentialError(data));
         }
         const user = await getUserByUserNameDB(data.userName);

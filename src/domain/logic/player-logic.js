@@ -2,11 +2,11 @@ import { Either } from "../../domain/logic/monad-logic.js";
 import { CredentialError } from "../error/credential-errors.js";
 import { ServerError, NotFoundError } from "../error/general-errors.js";
 import { validateData } from "./validateData.js";
+import { PLAYER_REQUIRED_FIELDS } from "../constants/required-fields.js";
 
 export function makeCreatePlayerLogic({ createPlayerDB}){
   return async function createPlayerLogic(data) {
-    const requiredFields = ["name", "age", "email"];
-    if (!validateData(data, requiredFields)) {
+    if (!validateData(data, PLAYER_REQUIRED_FIELDS)) {
       return Either.Left(CredentialError(data));
     };
     const createdPlayer = await createPlayerDB(data);
@@ -32,8 +32,7 @@ export function makeGetPlayerByIdLogic({ getPlayerByIdDB }) {
 
 export function makeUpdatePlayerLogic({ updatePlayerById }) {
   return async function updatePlayerLogic(id, data) {
-    const requiredFields = ["name", "age", "email"];
-    if (!validateData(data, requiredFields)) {
+    if (!validateData(data, PLAYER_REQUIRED_FIELDS)) {
       console.log("Invalid data:", { id, ...data });
       return Either.Left(CredentialError({ id, ...data }));
     }

@@ -3,12 +3,12 @@ import { CredentialError } from "../error/credential-errors.js";
 import { ServerError, NotFoundError, AlreadyExist } from "../error/general-errors.js";
 import { GameCannotBeStartedError, PlayerCannotLeaveGameError, GameCannotBeFinishedError, ThereAreNoPlayersError } from "../error/player-game-manager-error.js";
 import { validateData } from "./validateData.js";
+import { PLAYER_GAME_MANAGER_REQUIRED_FIELDS } from "../constants/required-fields.js";
 
 export function makeJoinPlayerToTheGameLogic(createPlayerGameManagerDB, getGameRuleByIdDB, getPlayerGameManagerByIdsDB){
     return async function JoinPlayerToTheGameLogic(data) {
         console.log("JoinPlayerToTheGameLogic called with data:", data);
-        const requiredFields = ["idUser", "idGameRule"];
-        if (!validateData(data, requiredFields)) {
+        if (!validateData(data, PLAYER_GAME_MANAGER_REQUIRED_FIELDS)) {
             return Either.Left(CredentialError(data));
         }
         const existingGameRule = await getGameRuleByIdDB(data.idGameRule);
@@ -57,8 +57,7 @@ export function makeStartGameLogic(getGameManagerByIdDB, getGameRuleByIdDB, patc
 
 export function makeLeaveGameLogic(getPlayerGameManagerByIdsDB, getGameRuleByIdDB, deletePlayerGameManagerByIdDB){
     return async function leaveGameLogic(data) {
-        console.log("leaveGameLogic called with data:", data);
-        if (!data.idUser || !data.idGameRule) {
+        if (!validateData(data, PLAYER_GAME_MANAGER_REQUIRED_FIELDS)) {
             return Either.Left(CredentialError(data));
         }
         const player = await getPlayerGameManagerByIdsDB(data.idUser, data.idGameRule);
@@ -85,8 +84,7 @@ export function makeLeaveGameLogic(getPlayerGameManagerByIdsDB, getGameRuleByIdD
 
 export function makeFinishGameLogic(getGameRuleByIdDB, patchStatusGameRuleDB){
     return async function finishGameLogic(data) {
-        const requiredFields = ["idGameRule", "idUser"];
-        if (!validateData(data, requiredFields)) {
+        if (!validateData(data, PLAYER_GAME_MANAGER_REQUIRED_FIELDS)) {
             return Either.Left(CredentialError(data));
         }
         const gameRule = await getGameRuleByIdDB(data.idGameRule);

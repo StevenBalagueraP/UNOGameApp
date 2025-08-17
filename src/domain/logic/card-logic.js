@@ -2,11 +2,11 @@ import { Either } from "../../domain/logic/monad-logic.js";
 import { CredentialError } from "../error/credential-errors.js";
 import { ServerError, NotFoundError } from "../error/general-errors.js";
 import { validateData } from "./validateData.js";
+import { CARD_REQUIRED_FIELDS } from "../constants/required-fields.js";
 
 export function makeCreateCardLogic({ createCardDB }) {
   return async function createCardLogic(data) {
-    const requiredFields = ["color", "value", "idGameManager"];
-    if (!validateData(data, requiredFields)) {
+    if (!validateData(data, CARD_REQUIRED_FIELDS)) {
       return Either.Left(CredentialError(data));
     }
     const createdCard = await createCardDB(data);
@@ -32,8 +32,7 @@ export function makeGetCardByIdLogic({ getCardByIdDB }) {
 
 export function makeUpdateCardLogic({ updateCardById }) {
   return async function updateCardLogic(id, data) {
-    const requiredFields = ["color", "value", "idGameManager"];
-    if (!id || !validateData(data, requiredFields)) {
+    if (!id || !validateData(data, CARD_REQUIRED_FIELDS)) {
       return Either.Left(CredentialError({ id, ...data }));
     }
     const updatedCard = await updateCardById(id, data);
