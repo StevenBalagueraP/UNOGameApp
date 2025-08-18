@@ -1,33 +1,43 @@
-import { makeGetCardByIdLogic } from '../../../src/domain/logic/card-logic.js';
 import { jest } from '@jest/globals';
+import { makeGetCardByIdLogic } from "../../../src/domain/logic/card-logic.js";
+import { NotFoundError } from "../../../src/domain/error/general-errors.js";
+import { CredentialError } from "../../../src/domain/error/credential-errors.js";
 
-describe('makeGetCardByIdLogic', () => {
-  const mockGetCardByIdDB = jest.fn();
-  const getCardByIdLogic = makeGetCardByIdLogic({ getCardByIdDB: mockGetCardByIdDB });
+describe("makeGetCardByIdLogic", () => {
+  let getCardByIdLogic;
+  let getCardByIdDB;
 
-  test('debe retornar 400 si no se pasa ID', async () => {
-    const result = await getCardByIdLogic();
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      error: "Card ID is required"
-    });
+  beforeEach(() => {
+    getCardByIdDB = jest.fn(); // mock de la DB
+    getCardByIdLogic = makeGetCardByIdLogic({ getCardByIdDB });
   });
 
-  test('debe retornar 404 si la carta no existe', async () => {
-    mockGetCardByIdDB.mockResolvedValue(null);
-    const result = await getCardByIdLogic(5);
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      error: "Card with id 5 not found"
-    });
+  test("❌ retorna CredentialError si no se pasa id", async () => {
+    const result = await getCardByIdLogic(null);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(CredentialError({ id: null }));
+    expect(getCardByIdDB).not.toHaveBeenCalled();
   });
 
-  test('debe devolver la carta si existe', async () => {
-    const card = { id: 1, color: 'red', value: '5', idGameManager: 1 };
-    mockGetCardByIdDB.mockResolvedValue(card);
-    const result = await getCardByIdLogic(1);
-    expect(result).toEqual({ ok: true, value: card });
+  test("❌ retorna NotFoundError si la card no existe", async () => {
+    getCardByIdDB.mockResolvedValue(null);
+
+    const result = await getCardByIdLogic("123");
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Card", "123"));
+    expect(getCardByIdDB).toHaveBeenCalledWith("123");
+  });
+
+  test("✅ retorna la card si existe", async () => {
+    const mockCard = { id: "123", color: "red", value: "5" };
+    getCardByIdDB.mockResolvedValue(mockCard);
+
+    const result = await getCardByIdLogic("123");
+
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(mockCard);
+    expect(getCardByIdDB).toHaveBeenCalledWith("123");
   });
 });

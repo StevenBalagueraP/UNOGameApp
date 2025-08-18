@@ -33,11 +33,11 @@ export function makeGetCardByIdLogic({ getCardByIdDB }) {
 export function makeUpdateCardLogic({ updateCardById }) {
   return async function updateCardLogic(id, data) {
     if (!id || !validateData(data, CARD_REQUIRED_FIELDS)) {
-      return Either.Left(CredentialError({ id, ...data }));
+      return Either.Left(CredentialError({ id, data }));
     }
     const updatedCard = await updateCardById(id, data);
     if (!updatedCard) {
-      return Either.Left(ServerError("Card", { id, ...data }));
+      return Either.Left(ServerError("Card", { id, data }));
     }
     return Either.Right(updatedCard);
   };

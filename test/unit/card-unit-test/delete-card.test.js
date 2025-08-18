@@ -1,7 +1,10 @@
-import { makeDeleteCardLogic } from '../../../src/domain/logic/card-logic.js';
 import { jest } from '@jest/globals';
+import { makeDeleteCardLogic } from "../../../src/domain/logic/card-logic.js";
+import { CredentialError } from "../../../src/domain/error/credential-errors.js";
+import { NotFoundError } from "../../../src/domain/error/general-errors.js";
+import { Either } from '../../../src/domain/logic/monad-logic.js';
 
-describe('makeDeleteCardLogic', () => {
+describe("makeDeleteCardLogic", () => {
   const mockDeleteCardById = jest.fn();
   const mockGetCardByIdDB = jest.fn();
   const deleteCardLogic = makeDeleteCardLogic({
@@ -9,28 +12,37 @@ describe('makeDeleteCardLogic', () => {
     getCardByIdDB: mockGetCardByIdDB
   });
 
-  test('debe retornar 400 si no se pasa ID', async () => {
-    const result = await deleteCardLogic();
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      error: "Card ID is required"
-    });
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  test('debe retornar 404 si la carta no existe', async () => {
+  test("should return CredentialError if id is missing", async () => {
+    const result = await deleteCardLogic(null);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(CredentialError({ id: null }));
+    expect(mockGetCardByIdDB).not.toHaveBeenCalled();
+    expect(mockDeleteCardById).not.toHaveBeenCalled();
+  });
+
+  test("should return NotFoundError if card does not exist", async () => {
     mockGetCardByIdDB.mockResolvedValue(null);
-    const result = await deleteCardLogic(5);
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      error: "Card with id 5 not found"
-    });
+
+    const result = await deleteCardLogic("card1");
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Card", "card1"));
+    expect(mockDeleteCardById).not.toHaveBeenCalled();
   });
 
-  test('debe eliminar la carta exitosamente', async () => {
-    mockGetCardByIdDB.mockResolvedValue({ id: 1 });
-    const result = await deleteCardLogic(1);
-    expect(result).toEqual({ ok: true });
+  test("should delete card successfully if card exists", async () => {
+    mockGetCardByIdDB.mockResolvedValue({ id: "card1" });
+    mockDeleteCardById.mockResolvedValue();
+
+    const result = await deleteCardLogic("card1");
+
+    expect(result.isRight).toBe(true);
+    expect(result.value).toBe("Card deleted successfully");
+    expect(mockDeleteCardById).toHaveBeenCalledWith("card1");
   });
 });
