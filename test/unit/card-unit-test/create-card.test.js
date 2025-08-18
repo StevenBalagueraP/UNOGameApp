@@ -1,33 +1,49 @@
-import { makeCreateCardLogic } from '../../../src/domain/logic/card-logic.js';
 import { jest } from '@jest/globals';
+import { CARD_REQUIRED_FIELDS } from "../../../src/domain/constants/required-fields.js";
 
-describe('makeCreateCardLogic', () => {
-  const mockCreateCardDB = jest.fn();
-  const createCardLogic = makeCreateCardLogic({ createCardDB: mockCreateCardDB });
+const mockValidateData = jest.fn();
+const mockCreateCardDB = jest.fn();
 
-  test('debe retornar 400 si faltan datos requeridos', async () => {
-    const result = await createCardLogic({ color: 'red', value: '5' });
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      error: "Missing required card data"
-    });
+// sobreescribimos validateData solo en este test
+jest.unstable_mockModule("../../../src/domain/logic/validateData.js", () => ({
+  validateData: mockValidateData,
+}));
+
+describe("makeCreateCardLogic", () => {
+  let createCardLogic;
+
+  beforeEach(async () => {
+    jest.resetModules(); // limpia los imports entre tests
+    const { makeCreateCardLogic } = await import("../../../src/domain/logic/card-logic.js");
+    createCardLogic = makeCreateCardLogic({ createCardDB: mockCreateCardDB });
   });
 
-  test('debe retornar 500 si createCardDB devuelve null', async () => {
+  test("falla si faltan campos requeridos", async () => {
+    mockValidateData.mockReturnValue(false);
+    const result = await createCardLogic({ color: "red" });
+
+    expect(result.isLeft).toBe(true);
+    expect(mockValidateData).toHaveBeenCalledWith({ color: "red" }, CARD_REQUIRED_FIELDS);
+  });
+
+  test("falla si createCardDB devuelve null", async () => {
+    mockValidateData.mockReturnValue(true);
     mockCreateCardDB.mockResolvedValue(null);
-    const result = await createCardLogic({ color: 'red', value: '5', idGameManager: 1 });
-    expect(result).toEqual({
-      ok: false,
-      status: 500,
-      error: "Failed to create card"
-    });
+
+    const result = await createCardLogic({ color: "red", value: "7", idGameManager: "1" });
+
+    expect(result.isLeft).toBe(true);
+    expect(mockCreateCardDB).toHaveBeenCalled();
   });
 
-  test('debe crear la carta exitosamente', async () => {
-    const card = { id: 1, color: 'red', value: '5', idGameManager: 1 };
-    mockCreateCardDB.mockResolvedValue(card);
-    const result = await createCardLogic(card);
-    expect(result).toEqual({ ok: true, value: card });
+  test("devuelve Right si la card se crea correctamente", async () => {
+    const fakeCard = { id: "c1", color: "red", value: "7", idGameManager: "1" };
+    mockValidateData.mockReturnValue(true);
+    mockCreateCardDB.mockResolvedValue(fakeCard);
+
+    const result = await createCardLogic(fakeCard);
+
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(fakeCard);
   });
 });

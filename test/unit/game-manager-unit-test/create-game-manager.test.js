@@ -1,38 +1,52 @@
-import { makeCreateGameManagerLogic } from '../../../src/domain/logic/game-manager-logic.js';
+// create-game-manager.test.js
 import { jest } from '@jest/globals';
+import { makeCreateGameManagerLogic } from '../../../src/domain/logic/game-manager-logic.js';
+import { GAME_MANAGER_REQUIRED_FIELDS } from '../../../src/domain/constants/required-fields.js';
 
-describe('createGameManagerLogic', () => {
-  test('debe retornar 400 si faltan campos obligatorios', async () => {
-    const createGameManagerDB = jest.fn();
-    const createGameManagerLogic = makeCreateGameManagerLogic(createGameManagerDB);
+// Mock del módulo validateData
+const validateDataMock = jest.fn();
+await jest.unstable_mockModule(
+  '../../../src/domain/logic/validateData.js',
+  () => ({ validateData: validateDataMock })
+);
 
-    const result = await createGameManagerLogic({ title: 'UNO' }); // faltan campos
+// Importa validateData después de mockear
+const { validateData } = await import('../../../src/domain/logic/validateData.js');
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Missing required game manager data",
-    });
+describe('makeCreateGameManagerLogic', () => {
+  const mockCreateGameManagerDB = jest.fn();
+  const createGameManagerLogic = makeCreateGameManagerLogic(mockCreateGameManagerDB);
+
+  const validData = { title: 'Epic Game', status: 'active', maxPlayers: 4 };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  test('debe crear un Game Manager correctamente', async () => {
-    const mockGame = { id: '1', title: 'UNO', status: 'pending', maxPlayers: 4 };
-    const createGameManagerDB = jest.fn().mockResolvedValue(mockGame);
-    const createGameManagerLogic = makeCreateGameManagerLogic(createGameManagerDB);
+  test('returns CredentialError if data is invalid', async () => {
+    validateDataMock.mockReturnValue(false);
 
-    const result = await createGameManagerLogic(mockGame);
-
-    expect(result).toEqual({ ok: true, value: mockGame });
-    expect(createGameManagerDB).toHaveBeenCalledWith(mockGame);
+    const result = await createGameManagerLogic({});
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe('CredentialError');
   });
 
-  test('debe pasar datos correctos al servicio de DB', async () => {
-    const createGameManagerDB = jest.fn().mockResolvedValue({ success: true });
-    const createGameManagerLogic = makeCreateGameManagerLogic(createGameManagerDB);
+  test('returns ServerError if createGameManagerDB returns null', async () => {
+    validateDataMock.mockReturnValue(true);
+    mockCreateGameManagerDB.mockResolvedValue(null);
 
-    const input = { title: 'UNO', status: 'active', maxPlayers: 4 };
-    await createGameManagerLogic(input);
+    const result = await createGameManagerLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe('ServerError');
+  });
 
-    expect(createGameManagerDB).toHaveBeenCalledWith(input);
+  test('creates game manager successfully if data is valid', async () => {
+    validateDataMock.mockReturnValue(true);
+    const fakeGameManager = { id: 'gm1', ...validData };
+    mockCreateGameManagerDB.mockResolvedValue(fakeGameManager);
+
+    const result = await createGameManagerLogic(validData);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(fakeGameManager);
   });
 });

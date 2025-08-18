@@ -1,49 +1,58 @@
+import { Either } from "./monad-logic.js";
+import { CredentialError } from "../../domain/error/credential-errors.js";
+import { ServerError, NotFoundError } from "../../domain/error/general-errors.js";
+import { validateData } from "./validateData.js";
+import { GAME_MANAGER_REQUIRED_FIELDS } from "../constants/required-fields.js"
+
 export function makeCreateGameManagerLogic(createGameManagerDB) {
   return async function createGameManagerLogic(data) {
-    if (!data.title || !data.status || !data.maxPlayers) {
-      return { ok: false, status: 400, message: "Missing required game manager data" };
+    if (!validateData(data, GAME_MANAGER_REQUIRED_FIELDS)) {
+      return Either.Left(CredentialError(data));
     }
     const createdGameManager = await createGameManagerDB(data);
-    return { ok: true, value: createdGameManager };
+    if (!createdGameManager){
+      return Either.Left(ServerError("Game Manager", data));
+    }
+    return Either.Right(createdGameManager);
   };
 }
 
 export function makeGetGameManagerByIdLogic(getGameManagerByIdDB) {
   return async function getGameManagerByIdLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, message: "Game Manager ID is required" };
+      return Either.Left(CredentialError({ id }));
     }
     const gameManager = await getGameManagerByIdDB(id);
     if (!gameManager) {
-      return { ok: false, status: 404, message: `Game Manager with id ${id} not found`};
+      return Either.Left(NotFoundError("Game Manager", id));
     }
-    return { ok: true, value: gameManager };
+    return Either.Right(gameManager);
   };
 }
   
 export function makeUpdateGameManagerByIdLogic(updateGameManagerById) {
   return async function updateGameManagerByIdLogic(id, data) {
-    if (!id || !data.title || !data.status || !data.maxPlayers) {
-      return { ok: false, status: 400, message: "Game Manager ID and data are required" };
+    if (!id || !validateData(data, GAME_MANAGER_REQUIRED_FIELDS)) {
+      return Either.Left(CredentialError({ id, ...data }));
     }
     const updatedGameManager = await updateGameManagerById(id, data);
     if (!updatedGameManager) {
-      return { ok: false, status: 404, message: `Game Manager with id ${id} not found` };
+      return Either.Left(ServerError("Game Manager", { id, ...data }));
     }
-    return { ok: true, value: updatedGameManager};
+    return Either.Right(updatedGameManager);
   };
 }
 
 export function makeDeleteGameManagerByIdLogic(deleteGameManagerById, getGameManagerByIdDB) {
   return async function deleteGameManagerByIdLogic(id) {
     if (!id) {
-      return { ok: false, status: 400, message: "Game Manager ID is required"};
+      return Either.Left(CredentialError({ id }));
     }
     const gameManager = await getGameManagerByIdDB(id);
     if (!gameManager) {
-      return { ok: false, status: 404, message: `Game Manager with id ${id} not found`};
+      return Either.Left(NotFoundError("Game Manager", id));
     }
     await deleteGameManagerById(id);
-    return { ok: true };
+    return Either.Right("Game Manager deleted successfully");
   };
 }

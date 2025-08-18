@@ -1,63 +1,75 @@
+import { Either } from "../../domain/logic/monad-logic.js";
+import { ServerError, NotFoundError } from "../../domain/error/general-errors.js";
+import { CredentialError } from "../../domain/error/credential-errors.js";
+import { validateData } from "./validateData.js";
+import { GAME_REQUIRED_FIELDS } from "../constants/required-fields.js";
+
 export function makeCreateGameLogic(createGameDB){
   return async function createGameLogic(data){
-    if (!data.name || !data.gender || !data.platform) {
-      return { ok: false, status: 400, message: "Missing required game data" };
+    if (!validateData(data, GAME_REQUIRED_FIELDS)) {
+      return Either.Left(CredentialError(data));
     }
     const createGame = await createGameDB(data);
-    return { ok: true, value: createGame };
+    if (!createGame) {
+      return Either.Left(ServerError("Game", data));
+    }
+    return Either.Right(createGame);
   }
 }
 export function makeGetGameByIdLogic(getGameByIdDB) {
     return async function getGameByIdLogic(id) {
       if (!id) {
-        return { ok: false, status: 400, message: "Game ID is required" };
+        return Either.Left(CredentialError({ id }));
       }
       const game = await getGameByIdDB(id);
       if (!game) {
-        return { ok: false, status: 404, message: `Game with id ${id} not found` };
+        return Either.Left(NotFoundError("Game", id));
       }
-      return { ok: true, value: game };
+      return Either.Right(game);
   };
 }
 
 export function makeUpdateGameByIdLogic(updateGameById) {
     return async function updateGameByIdLogic(id, data) {
-      if (!id || !data) {
-        return { ok: false, status: 400, message: "Game ID and data are required" };
+      if (!id || !validateData(data, GAME_REQUIRED_FIELDS)) {
+        return Either.Left(CredentialError(data));
       }
       const updatedGame = await updateGameById(id, data);
       if (!updatedGame) {
-        return { ok: false, status: 404, message: `Game with id ${id} not found` };
+        return Either.Left(ServerError("Game", data));
       }
-      return { ok: true, value: updatedGame };
+      return Either.Right(updatedGame);
   };
 }
   
 export function makeDeeleteGameByIdLogic(deleteGameById, getGameByIdDB) {
     return async function deleteGameByIdLogic(id) {
       if (!id) {
-        return { ok: false, status: 400, message: "Game ID is required" };
+        return Either.Left(CredentialError({ id }));
       }
       const game = await getGameByIdDB(id);
       if (!game) {
-        return { ok: false, status: 404, message: `Game with id ${id} not found` };
+        return Either.Left(NotFoundError("Game", id));
       }
       const deletedGame = await deleteGameById(id);
 
-      return { ok: true, value: deletedGame };
+      return Either.Right(deletedGame);
   };
 }
  
 export function makePatchGameByIdLogic(patchGameById, getGameByIdDB) {
   return async function patchGameByIdLogic(id, description) {
     if (!id || !description) {
-      return { ok: false, status: 400, message: "Game ID and description are required" };
+      return Either.Left(CredentialError({ id, description }));
     }
     const game = await getGameByIdDB(id);
     if (!game) {
-      return { ok: false, status: 404, message: `Game with id ${id} not found` };
+      return Either.Left(NotFoundError("Game", id));
     }
     const updatedGame = await patchGameById(id, description);
-    return { ok: true, value: updatedGame };
+    if (!updatedGame) {
+      return Either.Left(ServerError("Game", { id, description }));
+    }
+    return Either.Right(updatedGame);
   };
 }

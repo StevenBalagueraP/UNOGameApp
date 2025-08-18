@@ -1,10 +1,12 @@
 export function makeCreateScoreController({ createScoreLogic }) {
     return async function createScoreController(req, res, next) {
         const result = await createScoreLogic(req.body);
-        if (!result.ok) {
+        if (result.isLeft) {
+            const error = result.value;
             return next({
-                status: result.status,
-                message: result.error || result.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
         return res.status(201).json(result.value);
@@ -15,10 +17,12 @@ export function makeGetScoreByIdController({ getScoreByIdLogic }) {
     return async function getScoreByIdController(req, res, next) {
         const scoreId = req.params.id;
         const score = await getScoreByIdLogic(scoreId);
-        if (!score.ok) {
+        if (score.isLeft) {
+            const error = score.value;
             return next({
-                status: score.status,
-                message: score.error || score.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
         return res.status(200).json(score.value);
@@ -29,10 +33,12 @@ export function makeUpdateScoreByIdController({ updateScoreByIdLogic }) {
     return async function updateScoreByIdController(req, res, next) {
         const scoreId = req.params.id;
         const updatedScore = await updateScoreByIdLogic(scoreId, req.body);
-        if (!updatedScore.ok) {
+        if (updatedScore.isLeft) {
+            const error = updatedScore.value;
             return next({
-                status: updatedScore.status,
-                message: updatedScore.error || updatedScore.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
         return res.status(200).json(updatedScore.value);
@@ -43,10 +49,12 @@ export function makeDeleteScoreByIdController({ deleteScoreByIdLogic }) {
     return async function deleteScoreByIdController(req, res, next) {
         const scoreId = req.params.id;
         const deletedScore = await deleteScoreByIdLogic(scoreId);
-        if (!deletedScore.ok) { 
+        if (deletedScore.isLeft) {
+            const error = deletedScore.value;
             return next({
-                status: deletedScore.status,
-                message: deletedScore.error || deletedScore.message || "Unknown error"
+                status: error.status,
+                message: error.message,
+                value: error.value
             });
         }
         return res.status(204).send(); 
@@ -57,12 +65,14 @@ export function makeGetScoresByIdGameRuleController({ getScoresByIdGameRuleLogic
     return async function getScoresByIdGameRuleController(req, res, next) {
         const idGameRule = req.params.id;
         const scores = await getScoresByIdGameRuleLogic(idGameRule);
-        if (!scores.ok) {
-            return next({
-                status: scores.status,
-                message: scores.error || scores.message || "Unknown error"
+        if (scores.isLeft) {
+            const error = scores.value;
+            return next({                                                                                                                            
+                status: error.status,
+                message: error.message,
+                value: error.value                                                  ,     
             });
-        }
-        return res.status(200).json(scores.data);
+        }                                                                                                                                       
+        return res.status(200).json(scores.value);
     }
 }

@@ -1,0 +1,9 @@
+export const CARD_REQUIRED_FIELDS = ["color", "value", "idGameManager"];
+export const GAME_REQUIRED_FIELDS = ["name", "gender", "platform"];
+export const GAME_MANAGER_REQUIRED_FIELDS = ["title", "status", "maxPlayers"];
+export const GAME_RULE_REQUIRED_FIELDS = ["idGameManager", "rules", "idUser"];
+export const PLAYER_GAME_MANAGER_REQUIRED_FIELDS = ["idUser", "idGameRule"];
+export const PLAYER_REQUIRED_FIELDS = ["name", "age", "email"];
+export const SCORE_REQUIRED_FIELDS = ["score", "idUser", "idGameRule"];
+export const REGISTER_USER_REQUIRED_FIELDS = ["userName", "password", "email"];
+export const LOGIN_USER_REQUIRED_FIELDS = ["userName", "password"];

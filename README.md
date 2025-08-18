@@ -56,6 +56,8 @@ capstoneproject/
 │─── server.js
 │   ├── config
 │   ├── domain
+│   │   └── constants
+│   │   └── error
 │   │   └── logic
 │   ├── infrastructure
 │   │   ├── database
