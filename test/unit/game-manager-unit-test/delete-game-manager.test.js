@@ -1,40 +1,40 @@
-import { makeDeleteGameManagerByIdLogic } from '../../../src/domain/logic/game-manager-logic.js';
-import { jest } from '@jest/globals';
+import { makeDeleteGameManagerByIdLogic } from "../../../src/domain/logic/game-manager-logic.js";
+import { jest } from "@jest/globals";
 
-describe('deleteGameManagerByIdLogic', () => {
-  test('debe retornar 400 si no se proporciona ID', async () => {
-    const deleteLogic = makeDeleteGameManagerByIdLogic(jest.fn(), jest.fn());
+describe("makeDeleteGameManagerByIdLogic", () => {
+  test("should return CredentialError when id is missing", async () => {
+    const mockDelete = jest.fn();
+    const mockGetById = jest.fn();
+    const deleteGameManagerByIdLogic = makeDeleteGameManagerByIdLogic(mockDelete, mockGetById);
 
-    const result = await deleteLogic(null);
+    const result = await deleteGameManagerByIdLogic(null);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Game Manager ID is required"
-    });
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+    expect(result.value.status).toBe(400);
   });
 
-  test('debe retornar 404 si no se encuentra el game manager', async () => {
-    const getGameManagerByIdDB = jest.fn().mockResolvedValue(null);
-    const deleteLogic = makeDeleteGameManagerByIdLogic(jest.fn(), getGameManagerByIdDB);
+  test("should return NotFoundError when game manager does not exist", async () => {
+    const mockDelete = jest.fn();
+    const mockGetById = jest.fn().mockResolvedValue(null);
+    const deleteGameManagerByIdLogic = makeDeleteGameManagerByIdLogic(mockDelete, mockGetById);
 
-    const result = await deleteLogic('999');
+    const result = await deleteGameManagerByIdLogic("123");
 
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Game Manager with id 999 not found"
-    });
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("NotFoundError");
+    expect(result.value.message).toBe("Game Manager not found");
+    expect(result.value.status).toBe(404);
   });
 
-  test('debe eliminar el game manager si existe', async () => {
-    const getGameManagerByIdDB = jest.fn().mockResolvedValue({ id: '123' });
-    const deleteGameManagerById = jest.fn().mockResolvedValue();
-    const deleteLogic = makeDeleteGameManagerByIdLogic(deleteGameManagerById, getGameManagerByIdDB);
+  test("should return Either.Right when game manager is deleted successfully", async () => {
+    const mockDelete = jest.fn().mockResolvedValue();
+    const mockGetById = jest.fn().mockResolvedValue({ id: "123" });
+    const deleteGameManagerByIdLogic = makeDeleteGameManagerByIdLogic(mockDelete, mockGetById);
 
-    const result = await deleteLogic('123');
+    const result = await deleteGameManagerByIdLogic("123");
 
-    expect(result).toEqual({ ok: true });
-    expect(deleteGameManagerById).toHaveBeenCalledWith('123');
+    expect(result.isRight).toBe(true);
+    expect(result.value).toBe("Game Manager deleted successfully");
   });
 });

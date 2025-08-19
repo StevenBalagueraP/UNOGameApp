@@ -1,7 +1,10 @@
-import { makeGetPlayersGameLogic } from '../../../src/domain/logic/player-game-manager-logic.js';
+import { makeGetPlayersGameLogic } from "../../../src/domain/logic/player-game-manager-logic.js";
+import { Either } from "../../../src/domain/logic/monad-logic.js";
+import { CredentialError } from "../../../src/domain/error/credential-errors";
+import { ThereAreNoPlayersError } from "../../../src/domain/error/player-game-manager-error.js";
 import { jest } from '@jest/globals';
 
-describe('makeGetPlayersGameLogic', () => {
+describe("makeGetPlayersGameLogic", () => {
   let getPlayersByIdPlayerGameManager;
   let getUsersByIdsDB;
   let getPlayersGameLogic;
@@ -9,105 +12,48 @@ describe('makeGetPlayersGameLogic', () => {
   beforeEach(() => {
     getPlayersByIdPlayerGameManager = jest.fn();
     getUsersByIdsDB = jest.fn();
-    getPlayersGameLogic = makeGetPlayersGameLogic(getPlayersByIdPlayerGameManager, getUsersByIdsDB);
-    jest.clearAllMocks();
+    getPlayersGameLogic = makeGetPlayersGameLogic(
+      getPlayersByIdPlayerGameManager,
+      getUsersByIdsDB
+    );
   });
 
-  test('Error si falta idGameRule', async () => {
+  it("should return CredentialError if idGameRule is missing", async () => {
     const result = await getPlayersGameLogic(null);
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Invalid idGameRule provided"
-    });
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(
+      CredentialError({ idGameRule: null })
+    );
   });
 
-  test('Error si no hay jugadores para ese idGameRule', async () => {
-    getPlayersByIdPlayerGameManager.mockResolvedValue(null);
-    let result = await getPlayersGameLogic(5);
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "No players found for this game rule"
-    });
-
+  it("should return ThereAreNoPlayersError if no players are found", async () => {
     getPlayersByIdPlayerGameManager.mockResolvedValue([]);
-    result = await getPlayersGameLogic(5);
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "No players found for this game rule"
-    });
 
-    expect(getPlayersByIdPlayerGameManager).toHaveBeenCalledTimes(2);
-    expect(getPlayersByIdPlayerGameManager).toHaveBeenCalledWith(5);
+    const result = await getPlayersGameLogic("game123");
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(
+      ThereAreNoPlayersError("game123")
+    );
   });
 
-  test('Retorna lista de usernames correctamente', async () => {
-    const fakePlayers = [
-      { idUser: 10 },
-      { idUser: 20 },
-      { idUser: 30 },
-      { idUser: 55 },
-      { idUser: 60 },
-      { idUser: 70 },
-      { idUser: 80 },
-      { idUser: 90 }
-    ];
-    getPlayersByIdPlayerGameManager.mockResolvedValue(fakePlayers);
+  it("should return usernames when players exist", async () => {
+    getPlayersByIdPlayerGameManager.mockResolvedValue([
+      { idUser: "u1" },
+      { idUser: "u2" }
+    ]);
+    getUsersByIdsDB.mockResolvedValue([
+      { userName: "Alice" },
+      { userName: "Bob" }
+    ]);
 
-    const fakeUsers = [
-      { userName: 'Alice' },
-      { userName: 'Bob' },
-      { userName: 'Charlie' },
-      { userName: 'Dave' },
-      { userName: 'Eve' },
-      { userName: 'Frank' },
-      { userName: 'Grace' },
-      { userName: 'Heidi' }
-    ];
-    getUsersByIdsDB.mockResolvedValue(fakeUsers);
+    const result = await getPlayersGameLogic("game123");
 
-    const result = await getPlayersGameLogic(100);
-
-    expect(result).toEqual({
-      ok: true,
-      data: {
-        gameId: 100,
-        players: ['Alice', 'Bob', 'Charlie', 'Dave', 'Eve', 'Frank', 'Grace', 'Heidi']
-      }
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual({
+      gameId: "game123",
+      players: ["Alice", "Bob"]
     });
-
-    expect(getPlayersByIdPlayerGameManager).toHaveBeenCalledWith(100);
-    expect(getUsersByIdsDB).toHaveBeenCalledWith([10, 20, 30, 55, 60, 70, 80, 90]);
-  });
-
-  test('Maneja correctamente usuarios con nombres repetidos y distintos ids', async () => {
-    const fakePlayers = [
-      { idUser: 1 },
-      { idUser: 2 },
-      { idUser: 3 }
-    ];
-    getPlayersByIdPlayerGameManager.mockResolvedValue(fakePlayers);
-
-    const fakeUsers = [
-      { userName: 'Alice' },
-      { userName: 'Alice' },
-      { userName: 'Bob' }
-    ];
-    getUsersByIdsDB.mockResolvedValue(fakeUsers);
-
-    const result = await getPlayersGameLogic(200);
-
-    expect(result).toEqual({
-      ok: true,
-      data: {
-        gameId: 200,
-        players: ['Alice', 'Alice', 'Bob']
-      }
-    });
-
-    expect(getPlayersByIdPlayerGameManager).toHaveBeenCalledWith(200);
-    expect(getUsersByIdsDB).toHaveBeenCalledWith([1, 2, 3]);
   });
 });

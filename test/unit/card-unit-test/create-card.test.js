@@ -4,7 +4,6 @@ import { CARD_REQUIRED_FIELDS } from "../../../src/domain/constants/required-fie
 const mockValidateData = jest.fn();
 const mockCreateCardDB = jest.fn();
 
-// sobreescribimos validateData solo en este test
 jest.unstable_mockModule("../../../src/domain/logic/validateData.js", () => ({
   validateData: mockValidateData,
 }));
@@ -13,7 +12,7 @@ describe("makeCreateCardLogic", () => {
   let createCardLogic;
 
   beforeEach(async () => {
-    jest.resetModules(); // limpia los imports entre tests
+    jest.resetModules();
     const { makeCreateCardLogic } = await import("../../../src/domain/logic/card-logic.js");
     createCardLogic = makeCreateCardLogic({ createCardDB: mockCreateCardDB });
   });

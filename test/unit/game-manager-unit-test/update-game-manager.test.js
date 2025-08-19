@@ -1,41 +1,40 @@
-import { makeUpdateGameManagerByIdLogic } from '../../../src/domain/logic/game-manager-logic.js';
-import { jest } from '@jest/globals';
+import { makeUpdateGameManagerByIdLogic } from "../../../src/domain/logic/game-manager-logic.js";
+import { jest } from "@jest/globals";
 
-describe('updateGameManagerByIdLogic', () => {
-  test('debe retornar 400 si faltan datos o ID', async () => {
-    const updateGameManagerById = jest.fn();
-    const updateLogic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+describe("makeUpdateGameManagerByIdLogic", () => {
+  test("should return CredentialError when id is missing or data is invalid", async () => {
+    const mockDB = jest.fn(); 
+    const updateGameManagerByIdLogic = makeUpdateGameManagerByIdLogic(mockDB);
 
-    const result = await updateLogic(null, {});
+    const invalidData = { title: "", status: "", maxPlayers: null }; // inválido
+    const result = await updateGameManagerByIdLogic(null, invalidData);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Game Manager ID and data are required"
-    });
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+    expect(result.value.status).toBe(400);
   });
 
-  test('debe retornar 404 si el game manager no existe', async () => {
-    const updateGameManagerById = jest.fn().mockResolvedValue(null);
-    const updateLogic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+  test("should return ServerError when update fails", async () => {
+    const mockDB = jest.fn().mockResolvedValue(null); 
+    const updateGameManagerByIdLogic = makeUpdateGameManagerByIdLogic(mockDB);
 
-    const data = { title: 'UNO', status: 'active', maxPlayers: 4 };
-    const result = await updateLogic('123', data);
+    const validData = { title: "Updated Game", status: "active", maxPlayers: 4 };
+    const result = await updateGameManagerByIdLogic("123", validData);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Game Manager with id 123 not found"
-    });
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("ServerError");
+    expect(result.value.message).toBe("Error creating Game Manager");
+    expect(result.value.status).toBe(500);
   });
 
-  test('debe retornar el game manager actualizado', async () => {
-    const updated = { id: '123', title: 'UNO', status: 'active', maxPlayers: 4 };
-    const updateGameManagerById = jest.fn().mockResolvedValue(updated);
-    const updateLogic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+  test("should return Either.Right when update succeeds", async () => {
+    const updatedGameManager = { id: "123", title: "Updated Game", status: "active", maxPlayers: 4 };
+    const mockDB = jest.fn().mockResolvedValue(updatedGameManager);
+    const updateGameManagerByIdLogic = makeUpdateGameManagerByIdLogic(mockDB);
 
-    const result = await updateLogic('123', updated);
+    const result = await updateGameManagerByIdLogic("123", updatedGameManager);
 
-    expect(result).toEqual({ ok: true, value: updated });
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(updatedGameManager);
   });
 });

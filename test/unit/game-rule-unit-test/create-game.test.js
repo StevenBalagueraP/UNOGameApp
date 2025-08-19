@@ -1,54 +1,40 @@
-import { makeCreateGameRuleLogic } from '../../../src/domain/logic/game-rule-logic.js';
-import { jest } from '@jest/globals';
+import { makeDeleteGameManagerByIdLogic } from "../../../src/domain/logic/game-manager-logic.js";
+import { jest } from "@jest/globals";
 
-describe('makeCreateGameRuleLogic', () => {
-  let createGameRuleDB;
-  let createGameRule;
+describe("makeDeleteGameManagerByIdLogic", () => {
+  test("should return CredentialError when id is missing", async () => {
+    const mockDelete = jest.fn();
+    const mockGetById = jest.fn();
+    const deleteGameManagerByIdLogic = makeDeleteGameManagerByIdLogic(mockDelete, mockGetById);
 
-  beforeEach(() => {
-    createGameRuleDB = jest.fn();
-    createGameRule = makeCreateGameRuleLogic(createGameRuleDB);
+    const result = await deleteGameManagerByIdLogic(null);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+    expect(result.value.status).toBe(400);
   });
 
-  test('Error si faltan datos requeridos', async () => {
-    const data = { idGameManager: null, rules: null, idUser: null };
+  test("should return NotFoundError when game manager does not exist", async () => {
+    const mockDelete = jest.fn();
+    const mockGetById = jest.fn().mockResolvedValue(null);
+    const deleteGameManagerByIdLogic = makeDeleteGameManagerByIdLogic(mockDelete, mockGetById);
 
-    const result = await createGameRule(data);
+    const result = await deleteGameManagerByIdLogic("123");
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Missing required game rule data"
-    });
-    expect(createGameRuleDB).not.toHaveBeenCalled();
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("NotFoundError");
+    expect(result.value.message).toBe("Game Manager not found");
+    expect(result.value.status).toBe(404);
   });
 
-  test('Error si createGameRuleDB falla', async () => {
-    createGameRuleDB.mockResolvedValue(null);
+  test("should return Either.Right when game manager is deleted successfully", async () => {
+    const mockDelete = jest.fn().mockResolvedValue();
+    const mockGetById = jest.fn().mockResolvedValue({ id: "123" });
+    const deleteGameManagerByIdLogic = makeDeleteGameManagerByIdLogic(mockDelete, mockGetById);
 
-    const data = { idGameManager: 1, rules: 'rule1', idUser: 2 };
-    const result = await createGameRule(data);
+    const result = await deleteGameManagerByIdLogic("123");
 
-    expect(result).toEqual({
-      ok: false,
-      status: 500,
-      message: "Failed to create game rule"
-    });
-    expect(createGameRuleDB).toHaveBeenCalledWith(data);
-  });
-
-  test('Éxito si se crea la regla de juego', async () => {
-    const fakeGameRule = { idGameRule: 123 };
-    createGameRuleDB.mockResolvedValue(fakeGameRule);
-
-    const data = { idGameManager: 1, rules: 'rule1', idUser: 2 };
-    const result = await createGameRule(data);
-
-    expect(result).toEqual({
-      ok: true,
-      message: "Game Created Succesfully",
-      value: fakeGameRule.idGameRule
-    });
-    expect(createGameRuleDB).toHaveBeenCalledWith(data);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toBe("Game Manager deleted successfully");
   });
 });

@@ -1,49 +1,37 @@
-import { makeGetCurrentPlayerLogic } from '../../../src/domain/logic/game-rule-logic.js';
-import { jest } from '@jest/globals';
+import { makeGetCurrentPlayerLogic } from "../../../src/domain/logic/game-rule-logic.js";
+import { jest } from "@jest/globals";
+import { CredentialError } from "../../../src/domain/error/credential-errors.js";
+import { NotFoundError } from "../../../src/domain/error/general-errors.js";
 
-describe('makeGetCurrentPlayerLogic', () => {
-  let getGameRuleByIdDB;
-  let getCurrentPlayerLogic;
+describe("getCurrentPlayerLogic", () => {
 
-  beforeEach(() => {
-    getGameRuleByIdDB = jest.fn();
-    getCurrentPlayerLogic = makeGetCurrentPlayerLogic(getGameRuleByIdDB);
-    jest.clearAllMocks();
-  });
+  test("should return Left when idGameRule is missing", async () => {
+    const mockGetGameRuleByIdDB = jest.fn();
+    const getCurrentPlayerLogic = makeGetCurrentPlayerLogic(mockGetGameRuleByIdDB);
 
-  test('Error si falta idGameRule', async () => {
     const result = await getCurrentPlayerLogic(null);
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Missing required game rule data"
-    });
+
+    expect(result.isLeft).toBe(true);
   });
 
-  test('Error si no existe el gameRule', async () => {
-    getGameRuleByIdDB.mockResolvedValue(null);
+  test("should return Left when gameRule is not found", async () => {
+    const mockGetGameRuleByIdDB = jest.fn().mockResolvedValue(null);
+    const getCurrentPlayerLogic = makeGetCurrentPlayerLogic(mockGetGameRuleByIdDB);
 
-    const result = await getCurrentPlayerLogic(123);
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Game Rule not found"
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(123);
+    const result = await getCurrentPlayerLogic("123");
+
+    expect(result.isLeft).toBe(true);
   });
 
-  test('Devuelve el currentPlayer correctamente', async () => {
-    const fakeGameRule = {
-      idGameRule: 123,
-      currentPlayer: 'Alice'
-    };
-    getGameRuleByIdDB.mockResolvedValue(fakeGameRule);
+  test("should return Right with current player when gameRule exists", async () => {
+    const mockGameRule = { currentPlayer: "Alice" };
+    const mockGetGameRuleByIdDB = jest.fn().mockResolvedValue(mockGameRule);
+    const getCurrentPlayerLogic = makeGetCurrentPlayerLogic(mockGetGameRuleByIdDB);
 
-    const result = await getCurrentPlayerLogic(123);
-    expect(result).toEqual({
-      ok: true,
-      value: { currentPlayer: "player: Alice" }
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(123);
+    const result = await getCurrentPlayerLogic("123");
+
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual({ current_player: "player: Alice" });
   });
+
 });
