@@ -63,6 +63,7 @@ capstoneproject/
 │   │   └── error
 │   │   └── logic
 │   ├── infrastructure
+│   │   ├── cache
 │   │   ├── database
 │   │   ├── migrations
 │   │   ├── models
@@ -89,6 +90,45 @@ capstoneproject/
 ├── .sequelizerc
 ├── README.md
 ```
+
+## Cache Documentation
+## **presentation/middleware**
+#### authentication-middleware.js:
+- Verifies that the user has valid credentials before granting access to resources.
+
+#### cacheLRUMiddleware.js:
+- Applies a Least Recently Used (LRU)-based caching strategy, removing less-used items when the cache becomes full.
+
+#### cacheTTLMiddleware.js:
+- Implements a cache that automatically expires after a defined time (Time To Live).
+
+#### error-handler.js:
+- Centralizes application error handling, capturing exceptions and returning clear responses to the client.
+
+#### in-memory-middleware-simple.js:
+- Caches responses in a basic, fast way, useful for small cases without advanced expiration rules.
+
+## **infrastructure/cache**
+
+#### APICache.js:
+- Maneja almacenamiento en caché de respuestas de peticiones a APIs, evitando llamadas repetitivas.
+
+#### AuthTokenCache.js:
+- Almacena tokens de autenticación temporalmente para reducir validaciones continuas.
+
+#### LRUCache.js: 
+- Implementación directa de la estrategia Least Recently Used, usada por el middleware correspondiente.
+
+#### SessionCache.js:
+- Gestiona datos de sesión de usuarios en memoria para mantenerlos activos sin acceder cada vez a la base de datos.
+
+#### TempFileCache.js:
+- Guarda datos temporales en archivos, útil para información grande o que no cabe en memoria.
+
+#### TTLCache.js:
+- Implementa una caché con tiempo de vida limitado (Time To Live), eliminando entradas cuando expiran.
+
+
 
 ## License
 
