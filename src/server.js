@@ -10,6 +10,9 @@ import gameRuleRoutes from './presentation/routes/game-rule-route.js';
 import playerGameManagerRoutes from './presentation/routes/player-game-manager-route.js';
 import discardPileRoutes from './presentation/routes/discard-pile-route.js'
 import errorHandler from './presentation/middlewares/error-handler.js';
+import { createCacheMiddleware } from './presentation/middlewares/cacheMiddleware.js';
+import { cacheLRUMiddleware } from './presentation/middlewares/cacheLRUMiddleware.js';
+
 dotenv.config();
 
 import { connectToDatabase } from './infrastructure/database/connect-database.js';
@@ -18,6 +21,15 @@ const PORT = process.env.PORT || 3000;
 
 const app = express();
 app.use(express.json());
+app.use(errorHandler);
+/*
+const cacheConfig = {
+  max: 50,
+  maxAge: 30000 // 30 segundos
+};*/
+
+//app.use(createCacheMiddleware(cacheConfig));
+app.use(cacheLRUMiddleware);
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
@@ -32,7 +44,6 @@ app.use('/api', userRoutes);
 app.use('/api', gameRuleRoutes);
 app.use('/api', playerGameManagerRoutes);
 app.use('/api', discardPileRoutes);
-app.use(errorHandler);
 
 
 try {
