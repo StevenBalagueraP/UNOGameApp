@@ -46,6 +46,11 @@
 - when you finish that run the following command: 
     - `npx sequelize-cli db:migrate`
 
+## How to make and run a seed?
+- create seed: `npx sequelize-cli seed:generate --name seed-cards`
+- run seed: `npx sequelize-cli db:seed:all`
+
+
 ## How to run the test?
 - `npm test`
 
