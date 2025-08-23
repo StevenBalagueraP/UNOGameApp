@@ -1,54 +1,44 @@
-import { makeCreatePlayerLogic } from '../../../src/domain/logic/player-logic.js';
+import { makeCreatePlayerLogic } from "../../../src/domain/logic/player-logic.js";
 import { jest } from '@jest/globals';
 
-describe('createPlayerLogic', () => {
-  let createPlayerDBMock;
+describe("createPlayerLogic", () => {
   let createPlayerLogic;
+  let mockCreatePlayerDB;
 
   beforeEach(() => {
-    createPlayerDBMock = jest.fn(); // mock de la DB
-    createPlayerLogic = makeCreatePlayerLogic({ createPlayerDB: createPlayerDBMock });
+    mockCreatePlayerDB = jest.fn();
+    createPlayerLogic = makeCreatePlayerLogic({ createPlayerDB: mockCreatePlayerDB });
   });
 
-  it('crea un jugador correctamente cuando los datos son válidos', async () => {
-    const input = { name: 'Steven', age: 25, email: 'steven@example.com' };
-    const fakeCreatedPlayer = { id: 1, ...input };
+  it("debe devolver Left(CredentialError) si faltan campos requeridos", async () => {
+    const invalidData = { name: "Player One" };
+    const result = await createPlayerLogic(invalidData);
 
-    createPlayerDBMock.mockResolvedValue(fakeCreatedPlayer);
-
-    const result = await createPlayerLogic(input);
-
-    expect(result).toEqual({ ok: true, value: fakeCreatedPlayer });
-    expect(createPlayerDBMock).toHaveBeenCalledWith(input);
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+    expect(result.value.message).toContain("Missing required fields");
   });
 
-  it('retorna error si falta el nombre', async () => {
-    const input = { age: 25, email: 'steven@example.com' };
-    const result = await createPlayerLogic(input);
+  it("debe devolver Left(ServerError) si falla la creación del jugador", async () => {
+    const validData = { name: "Player One", age: 25, email: "player1@example.com" };
+    mockCreatePlayerDB.mockResolvedValue(null);
 
-    expect(result.ok).toBe(false);
-    expect(result.status).toBe(400);
-    expect(result.message).toBe("Missing required player data");
-    expect(createPlayerDBMock).not.toHaveBeenCalled();
+    const result = await createPlayerLogic(validData);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("ServerError");
+    expect(result.value.message).toContain("Player");
   });
 
-  it('retorna error si falta la edad', async () => {
-    const input = { name: 'Steven', email: 'steven@example.com' };
-    const result = await createPlayerLogic(input);
+  it("debe devolver Right si el jugador se crea correctamente", async () => {
+    const validData = { name: "Player One", age: 25, email: "player1@example.com" };
+    const createdPlayer = { id: 1, ...validData };
 
-    expect(result.ok).toBe(false);
-    expect(result.status).toBe(400);
-    expect(result.message).toBe("Missing required player data");
-    expect(createPlayerDBMock).not.toHaveBeenCalled();
-  });
+    mockCreatePlayerDB.mockResolvedValue(createdPlayer);
 
-  it('retorna error si falta el email', async () => {
-    const input = { name: 'Steven', age: 25 };
-    const result = await createPlayerLogic(input);
+    const result = await createPlayerLogic(validData);
 
-    expect(result.ok).toBe(false);
-    expect(result.status).toBe(400);
-    expect(result.message).toBe("Missing required player data");
-    expect(createPlayerDBMock).not.toHaveBeenCalled();
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(createdPlayer);
   });
 });

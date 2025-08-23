@@ -2,7 +2,6 @@ import { jest } from '@jest/globals';
 import { makeDeleteCardLogic } from "../../../src/domain/logic/card-logic.js";
 import { CredentialError } from "../../../src/domain/error/credential-errors.js";
 import { NotFoundError } from "../../../src/domain/error/general-errors.js";
-import { Either } from '../../../src/domain/logic/monad-logic.js';
 
 describe("makeDeleteCardLogic", () => {
   const mockDeleteCardById = jest.fn();

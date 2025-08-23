@@ -8,11 +8,11 @@ describe("makeGetCardByIdLogic", () => {
   let getCardByIdDB;
 
   beforeEach(() => {
-    getCardByIdDB = jest.fn(); // mock de la DB
+    getCardByIdDB = jest.fn();
     getCardByIdLogic = makeGetCardByIdLogic({ getCardByIdDB });
   });
 
-  test("❌ retorna CredentialError si no se pasa id", async () => {
+  test("retorna CredentialError si no se pasa id", async () => {
     const result = await getCardByIdLogic(null);
 
     expect(result.isLeft).toBe(true);
@@ -20,7 +20,7 @@ describe("makeGetCardByIdLogic", () => {
     expect(getCardByIdDB).not.toHaveBeenCalled();
   });
 
-  test("❌ retorna NotFoundError si la card no existe", async () => {
+  test("retorna NotFoundError si la card no existe", async () => {
     getCardByIdDB.mockResolvedValue(null);
 
     const result = await getCardByIdLogic("123");
@@ -30,7 +30,7 @@ describe("makeGetCardByIdLogic", () => {
     expect(getCardByIdDB).toHaveBeenCalledWith("123");
   });
 
-  test("✅ retorna la card si existe", async () => {
+  test("retorna la card si existe", async () => {
     const mockCard = { id: "123", color: "red", value: "5" };
     getCardByIdDB.mockResolvedValue(mockCard);
 

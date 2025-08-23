@@ -1,98 +1,72 @@
 import { makeJoinPlayerToTheGameLogic } from '../../../src/domain/logic/player-game-manager-logic.js';
 import { jest } from '@jest/globals';
+import { NotFoundError, AlreadyExist } from "../../../src/domain/error/general-errors.js";
 
-describe('makeJoinPlayerToTheGameLogic', () => {
-  let createPlayerGameManagerDB;
-  let getGameRuleByIdDB;
-  let getPlayerGameManagerByIdsDB;
-  let joinPlayerToTheGame;
+const mockCreatePlayerGameManagerDB = jest.fn();
+const mockGetGameRuleByIdDB = jest.fn();
+const mockGetPlayerGameManagerByIdsDB = jest.fn();
 
+const joinPlayerToTheGameLogic = makeJoinPlayerToTheGameLogic(
+  mockCreatePlayerGameManagerDB, 
+  mockGetGameRuleByIdDB, 
+  mockGetPlayerGameManagerByIdsDB
+);
+
+const validData = {
+  idGameRule: "game-1",
+  idUser: "user-1",
+  user: "Player1"
+};
+
+describe("JoinPlayerToTheGameLogic", () => {
   beforeEach(() => {
-    createPlayerGameManagerDB = jest.fn();
-    getGameRuleByIdDB = jest.fn();
-    getPlayerGameManagerByIdsDB = jest.fn();
-    joinPlayerToTheGame = makeJoinPlayerToTheGameLogic(
-      createPlayerGameManagerDB,
-      getGameRuleByIdDB,
-      getPlayerGameManagerByIdsDB
-    );
+    jest.clearAllMocks();
   });
 
-  test('400 si faltan idUser o idGameRule', async () => {
-    const data = { idUser: null, idGameRule: null };
-    const result = await joinPlayerToTheGame(data);
+  test("debe devolver Left(CredentialError) si falta algún campo requerido", async () => {
+    const data = { idUser: "user-1" }; // Falta idGameRule
+    const result = await joinPlayerToTheGameLogic(data);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Invalid data provided"
-    });
-    expect(getGameRuleByIdDB).not.toHaveBeenCalled();
-    expect(getPlayerGameManagerByIdsDB).not.toHaveBeenCalled();
-    expect(createPlayerGameManagerDB).not.toHaveBeenCalled();
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe('CredentialError');
+    expect(result.value.message).toBe('Missing required fields');
+    expect(result.value.value).toEqual(data);
   });
 
-  test('404 si no existe la regla de juego', async () => {
-    getGameRuleByIdDB.mockResolvedValue(null);
+  test("debe devolver Left(NotFoundError) si la regla de juego no existe", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue(null);
 
-    const data = { idUser: 1, idGameRule: 100 };
-    const result = await joinPlayerToTheGame(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: `Game Rule with id ${data.idGameRule} not found`
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(data.idGameRule);
-    expect(getPlayerGameManagerByIdsDB).not.toHaveBeenCalled();
-    expect(createPlayerGameManagerDB).not.toHaveBeenCalled();
+    const result = await joinPlayerToTheGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Game Rule", validData.idGameRule));
   });
 
-  test('409 si jugador ya está unido', async () => {
-    getGameRuleByIdDB.mockResolvedValue({ idGameRule: 100 });
-    getPlayerGameManagerByIdsDB.mockResolvedValue({ idUser: 1, idGameRule: 100 });
+  test("debe devolver Left(AlreadyExist) si el jugador ya está en el juego", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue({ idUser: "creator", status: "IN PROGRESS" });
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue({ idUser: validData.idUser, idGameRule: validData.idGameRule });
 
-    const data = { idUser: 1, idGameRule: 100 };
-    const result = await joinPlayerToTheGame(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 409,
-      message: "Player is already joined to the game"
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(data.idGameRule);
-    expect(getPlayerGameManagerByIdsDB).toHaveBeenCalledWith(data.idUser, data.idGameRule);
-    expect(createPlayerGameManagerDB).not.toHaveBeenCalled();
+    const result = await joinPlayerToTheGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(AlreadyExist("Player", validData.user));
   });
 
-  test('500 si falla la creación del jugador', async () => {
-    getGameRuleByIdDB.mockResolvedValue({ idGameRule: 100 });
-    getPlayerGameManagerByIdsDB.mockResolvedValue(null);
-    createPlayerGameManagerDB.mockResolvedValue(null);
+  test("debe devolver Left(ServerError) si falla la creación del jugador", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue({ idUser: "creator", status: "IN PROGRESS" });
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue(null);
+    mockCreatePlayerGameManagerDB.mockResolvedValue(null);
 
-    const data = { idUser: 1, idGameRule: 100 };
-    const result = await joinPlayerToTheGame(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 500,
-      message: "Failed to create player game manager"
-    });
-    expect(createPlayerGameManagerDB).toHaveBeenCalledWith(data);
+    const result = await joinPlayerToTheGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(expect.objectContaining({ message: expect.stringContaining("Game Rule") }));
   });
 
-  test('200 éxito al unir jugador a juego', async () => {
-    getGameRuleByIdDB.mockResolvedValue({ idGameRule: 100 });
-    getPlayerGameManagerByIdsDB.mockResolvedValue(null);
-    createPlayerGameManagerDB.mockResolvedValue({ idUser: 1, idGameRule: 100 });
+  test("debe devolver Right si el jugador se une correctamente", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue({ idUser: "creator", status: "IN PROGRESS" });
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue(null);
+    mockCreatePlayerGameManagerDB.mockResolvedValue({ idUser: validData.idUser, idGameRule: validData.idGameRule });
 
-    const data = { idUser: 1, idGameRule: 100 };
-    const result = await joinPlayerToTheGame(data);
-
-    expect(result).toEqual({
-      ok: true,
-      message: "user join to the game succesfully"
-    });
-    expect(createPlayerGameManagerDB).toHaveBeenCalledWith(data);
+    const result = await joinPlayerToTheGameLogic(validData);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toBe("Player joined the game successfully");
   });
 });

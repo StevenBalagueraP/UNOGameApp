@@ -18,8 +18,7 @@ import {
       };
       next = jest.fn();
     });
-  
-    // CREATE
+
     it("createGameManagerController - éxito", async () => {
       const createGameManagerLogic = jest.fn().mockResolvedValue({ ok: true, value: { id: "gm1" } });
       req.body = { name: "Manager1" };
@@ -55,8 +54,7 @@ import {
       await controller(req, res, next);
       expect(next).toHaveBeenCalledWith({ status: 404, message: "Not found" });
     });
-  
-    // UPDATE
+
     it("updateGameManagerController - éxito", async () => {
       const updateGameManagerLogic = jest.fn().mockResolvedValue({ ok: true, value: { id: "gm1", name: "Updated" } });
       req.params.id = "gm1";

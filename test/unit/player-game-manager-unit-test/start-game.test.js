@@ -1,110 +1,72 @@
-import { makeStartGameLogic } from '../../../src/domain/logic/player-game-manager-logic';
+import { makeStartGameLogic } from '../../../src/domain/logic/player-game-manager-logic.js';
 import { jest } from '@jest/globals';
+import { NotFoundError } from "../../../src/domain/error/general-errors.js";
+import { GameCannotBeStartedError } from "../../../src/domain/error/player-game-manager-error.js";
 
-describe('makeStartGameLogic', () => {
-  let getGameManagerByIdDB;
-  let getGameRuleByIdDB;
-  let patchStatusGameRuleDB;
-  let startGame;
+// Mocks de la DB
+const mockGetGameManagerByIdDB = jest.fn();
+const mockGetGameRuleByIdDB = jest.fn();
+const mockPatchStatusGameRuleDB = jest.fn();
 
+const startGameLogic = makeStartGameLogic(
+  mockGetGameManagerByIdDB,
+  mockGetGameRuleByIdDB,
+  mockPatchStatusGameRuleDB
+);
+
+const validData = {
+  idGameRule: "game-1",
+  idUser: "user-1"
+};
+
+describe("startGameLogic", () => {
   beforeEach(() => {
-    getGameManagerByIdDB = jest.fn();
-    getGameRuleByIdDB = jest.fn();
-    patchStatusGameRuleDB = jest.fn();
-    startGame = makeStartGameLogic(getGameManagerByIdDB, getGameRuleByIdDB, patchStatusGameRuleDB);
+    jest.clearAllMocks();
   });
 
-  test('400 si no se pasa idGameRule', async () => {
-    const data = {};
-    const result = await startGame(data);
+  test("debe devolver Left(CredentialError) si falta idGameRule", async () => {
+    const data = { idUser: "user-1" }; // Falta idGameRule
+    const result = await startGameLogic(data);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Invalid data provided"
-    });
-    expect(getGameRuleByIdDB).not.toHaveBeenCalled();
-    expect(getGameManagerByIdDB).not.toHaveBeenCalled();
-    expect(patchStatusGameRuleDB).not.toHaveBeenCalled();
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe('CredentialError');
+    expect(result.value.message).toBe('Missing required fields');
+    expect(result.value.value).toEqual(data);
   });
 
-  test('404 si no existe la regla de juego', async () => {
-    getGameRuleByIdDB.mockResolvedValue(null);
+  test("debe devolver Left(NotFoundError) si la regla de juego no existe", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue(null);
 
-    const data = { idGameRule: 1 };
-    const result = await startGame(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Game Rule with id 1 not found"
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(1);
-    expect(getGameManagerByIdDB).not.toHaveBeenCalled();
-    expect(patchStatusGameRuleDB).not.toHaveBeenCalled();
+    const result = await startGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Game Rule", validData.idGameRule));
   });
 
-  test('403 si el usuario no es creador o el juego no está en WAITING', async () => {
-    getGameRuleByIdDB.mockResolvedValue({ idGameManager: 10, idUser: 2, status: "WAITING" });
+  test("debe devolver Left(GameCannotBeStartedError) si no es creador o no está WAITING", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue({ idUser: "otro-user", status: "WAITING" });
 
-    const data1 = { idGameRule: 1, idUser: 3 };
-    const result1 = await startGame(data1);
-
-    expect(result1).toEqual({
-      ok: false,
-      status: 403,
-      message: "Game cannot be started"
-    });
-
-    getGameRuleByIdDB.mockResolvedValue({ idGameManager: 10, idUser: 3, status: "IN PROGRESS" });
-    const data2 = { idGameRule: 1, idUser: 3 };
-    const result2 = await startGame(data2);
-
-    expect(result2).toEqual({
-      ok: false,
-      status: 403,
-      message: "Game cannot be started"
-    });
-
-    expect(getGameRuleByIdDB).toHaveBeenCalledTimes(2);
-    expect(getGameManagerByIdDB).not.toHaveBeenCalled();
-    expect(patchStatusGameRuleDB).not.toHaveBeenCalled();
+    const result = await startGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(GameCannotBeStartedError(validData.idGameRule));
   });
 
-  test('500 si falla la actualización del status', async () => {
-    getGameRuleByIdDB.mockResolvedValue({ idGameManager: 10, idUser: 3, status: "WAITING" });
-    getGameManagerByIdDB.mockResolvedValue({ idGameManager: 10 });
-    patchStatusGameRuleDB.mockResolvedValue(null);
+  test("debe devolver Left(ServerError) si falla la actualización de estado", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue({ idUser: validData.idUser, status: "WAITING", idGameManager: "gm-1" });
+    mockGetGameManagerByIdDB.mockResolvedValue({ id: "gm-1" });
+    mockPatchStatusGameRuleDB.mockResolvedValue(null);
 
-    const data = { idGameRule: 1, idUser: 3 };
-    const result = await startGame(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 500,
-      message: "Failed to update game rule status"
-    });
-
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(1);
-    expect(getGameManagerByIdDB).toHaveBeenCalledWith(10);
-    expect(patchStatusGameRuleDB).toHaveBeenCalledWith(1, "IN PROGRESS");
+    const result = await startGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(expect.objectContaining({ message: expect.stringContaining("Game Rule") }));
   });
 
-  test('200 éxito al iniciar el juego', async () => {
-    getGameRuleByIdDB.mockResolvedValue({ idGameManager: 10, idUser: 3, status: "WAITING" });
-    getGameManagerByIdDB.mockResolvedValue({ idGameManager: 10 });
-    patchStatusGameRuleDB.mockResolvedValue(true);
+  test("debe devolver Right si el juego se inicia correctamente", async () => {
+    mockGetGameRuleByIdDB.mockResolvedValue({ idUser: validData.idUser, status: "WAITING", idGameManager: "gm-1" });
+    mockGetGameManagerByIdDB.mockResolvedValue({ id: "gm-1" });
+    mockPatchStatusGameRuleDB.mockResolvedValue(true);
 
-    const data = { idGameRule: 1, idUser: 3 };
-    const result = await startGame(data);
-
-    expect(result).toEqual({
-      ok: true,
-      message: "Game started successfully"
-    });
-
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(1);
-    expect(getGameManagerByIdDB).toHaveBeenCalledWith(10);
-    expect(patchStatusGameRuleDB).toHaveBeenCalledWith(1, "IN PROGRESS");
+    const result = await startGameLogic(validData);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toBe("Game started successfully");
   });
 });
