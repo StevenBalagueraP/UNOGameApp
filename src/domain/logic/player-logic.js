@@ -1,8 +1,8 @@
-import { Either } from "../../domain/logic/monad-logic.js";
+import { Either } from "../utils/monad-logic.js";
 import { CredentialError } from "../error/credential-errors.js";
 import { ServerError, NotFoundError } from "../error/general-errors.js";
-import { validateData } from "./validateData.js";
-import { PLAYER_REQUIRED_FIELDS } from "../constants/required-fields.js";
+import { validateData } from "../utils/validate-data.js";
+import { PLAYER_REQUIRED_FIELDS } from "../utils/constants/required-fields.js";
 
 export function makeCreatePlayerLogic({ createPlayerDB}){
   return async function createPlayerLogic(data) {

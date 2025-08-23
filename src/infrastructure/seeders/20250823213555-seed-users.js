@@ -1,6 +1,11 @@
+import bcrypt from "bcrypt";
+
 export async function up(queryInterface, Sequelize) {
   const users = [];
   const now = new Date();
+
+  // Hashear password antes de meterla en la BD
+  const hashedPassword = await bcrypt.hash("11062005", 10); // 10 es el saltRounds
 
   const data = [
     { userName: "Maria", email: "maria@mail.com" },
@@ -19,7 +24,7 @@ export async function up(queryInterface, Sequelize) {
     users.push({
       userName: u.userName,
       email: u.email,
-      password: "11062005",
+      password: hashedPassword, // <-- ahora está encriptada
       createdAt: now,
       updatedAt: now,
     });

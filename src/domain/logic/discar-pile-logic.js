@@ -1,4 +1,4 @@
-import { Either } from "./monad-logic.js";
+import { Either } from "../../domain/utils/monad-logic.js";
 import { CredentialError } from "../error/credential-errors.js";
 import { NotFoundError } from "../error/general-errors.js";
 
