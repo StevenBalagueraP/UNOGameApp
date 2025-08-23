@@ -2,10 +2,10 @@ import { generateToken } from "../../infrastructure/services/jwt-service.js"
 import { CredentialError } from "../error/credential-errors.js";
 import { UserAlreadyExistsError, UserCreationError, UserNotFoundError, InvalidPasswordError } from "../error/auth-users-errors.js";
 import { TokenMissingError } from "../error/token-errors.js";
-import { Either } from "./monad-logic.js";
-import { makeHashPasswordLogic, comparePassword } from "./hash-password.js";
-import { validateData } from "./validateData.js";
-import { REGISTER_USER_REQUIRED_FIELDS, LOGIN_USER_REQUIRED_FIELDS } from "../constants/required-fields.js"
+import { Either } from "../utils/monad-logic.js";
+import { makeHashPasswordLogic, comparePassword } from "../../domain/utils/hash-password.js";
+import { validateData } from "../utils/validate-data.js";
+import { REGISTER_USER_REQUIRED_FIELDS, LOGIN_USER_REQUIRED_FIELDS } from "../utils/constants/required-fields.js";
 
 export function makeCreateUserLogic({ createUserDB, getUserByEmailDB }) {
     return async function(data) {

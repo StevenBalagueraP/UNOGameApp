@@ -1,8 +1,8 @@
-import { Either } from "./monad-logic.js";
+import { Either } from "../../domain/utils/monad-logic.js";
+import { validateData } from "../utils/validate-data.js";
 import { CredentialError } from "../error/credential-errors.js";
 import { ServerError, NotFoundError } from "../error/general-errors.js";
-import { validateData } from "./validateData.js";
-import { SCORE_REQUIRED_FIELDS } from "../constants/required-fields.js";
+import { SCORE_REQUIRED_FIELDS } from "../utils/constants/required-fields.js";
 
 export function makeCreateScoreLogic({ createScoreDB }) {
     return async function createScoreLogic(data) {
