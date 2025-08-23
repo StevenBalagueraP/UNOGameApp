@@ -1,4 +1,4 @@
-export const CARD_REQUIRED_FIELDS = ["color", "value", "idGameManager"];
+export const CARD_REQUIRED_FIELDS = ["color", "value", "idGameManager", "amount"];
 export const GAME_REQUIRED_FIELDS = ["name", "gender", "platform"];
 export const GAME_MANAGER_REQUIRED_FIELDS = ["title", "status", "maxPlayers"];
 export const GAME_RULE_REQUIRED_FIELDS = ["idGameManager", "rules", "idUser"];

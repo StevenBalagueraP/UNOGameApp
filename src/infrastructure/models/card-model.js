@@ -29,6 +29,12 @@ const cardModel = sequelize.define("card", {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
     },
+    amount: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 0, 
+        field: 'amount',
+    },
 },
 {
     tableName: 'card',
