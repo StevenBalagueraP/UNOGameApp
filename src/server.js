@@ -9,6 +9,7 @@ import userRoutes from './presentation/routes/user-route.js';
 import gameRuleRoutes from './presentation/routes/game-rule-route.js';
 import playerGameManagerRoutes from './presentation/routes/player-game-manager-route.js';
 import discardPileRoutes from './presentation/routes/discard-pile-route.js'
+import userCardRoutes from './presentation/routes/user-card-route.js';
 import errorHandler from './presentation/middlewares/error-handler.js';
 // import { cacheLRUMiddleware } from './presentation/middlewares/cacheLRUMiddleware.js';
 dotenv.config();
@@ -33,6 +34,7 @@ app.use('/api', userRoutes);
 app.use('/api', gameRuleRoutes);
 app.use('/api', playerGameManagerRoutes);
 app.use('/api', discardPileRoutes);
+app.use('/api', userCardRoutes);
 app.use(errorHandler);
 
 

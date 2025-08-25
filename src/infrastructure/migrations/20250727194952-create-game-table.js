@@ -1,5 +1,3 @@
-// src/infrastructure/migrations/20250727210000-create-game-table.mjs
-
 /** @type {import('sequelize').Migration} */
 export async function up(queryInterface, Sequelize) {
   await queryInterface.createTable('game', {
