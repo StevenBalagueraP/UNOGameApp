@@ -3,11 +3,11 @@ import { makeCreateGameManagerLogic } from '../../../src/domain/logic/game-manag
 
 const validateDataMock = jest.fn();
 await jest.unstable_mockModule(
-  '../../../src/domain/logic/validateData.js',
+  '../../../src/domain/utils/validate-data.js',
   () => ({ validateData: validateDataMock })
 );
 
-const { validateData } = await import('../../../src/domain/logic/validateData.js');
+const { validateData } = await import('../../../src/domain/utils/validate-data.js');
 
 describe('makeCreateGameManagerLogic', () => {
   const mockCreateGameManagerDB = jest.fn();

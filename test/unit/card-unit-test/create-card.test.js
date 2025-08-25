@@ -1,10 +1,10 @@
 import { jest } from '@jest/globals';
-import { CARD_REQUIRED_FIELDS } from "../../../src/domain/constants/required-fields.js";
+import { CARD_REQUIRED_FIELDS } from "../../../src/domain/utils/constants/required-fields.js";
 
 const mockValidateData = jest.fn();
 const mockCreateCardDB = jest.fn();
 
-jest.unstable_mockModule("../../../src/domain/logic/validateData.js", () => ({
+jest.unstable_mockModule("../../../src/domain/utils/validate-data.js", () => ({
   validateData: mockValidateData,
 }));
 

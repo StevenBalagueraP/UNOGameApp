@@ -1,48 +1,45 @@
-import { makeGetPlayerByIdLogic } from '../../../src/domain/logic/player-logic.js';
-import { jest } from '@jest/globals';
+import { makeGetPlayerByIdLogic } from "../../../src/domain/logic/player-logic.js";
+import { jest } from "@jest/globals";
 
-describe('getPlayerByIdLogic', () => {
-    let getPlayerByIdDB;
-    let getPlayerByIdLogic;
-  
-    beforeEach(() => {
-      getPlayerByIdDB = jest.fn();
-      getPlayerByIdLogic = makeGetPlayerByIdLogic({ getPlayerByIdDB });
-    });
-  
-    it('debe retornar error si no se proporciona ID', async () => {
-      const response = await getPlayerByIdLogic();
-      expect(response).toEqual({
-        ok: false,
-        status: 400,
-        message: "Player ID is required",
-      });
-      expect(getPlayerByIdDB).not.toHaveBeenCalled();
-    });
-  
-    it('debe retornar error si el jugador no existe', async () => {
-      getPlayerByIdDB.mockResolvedValue(null);
-  
-      const response = await getPlayerByIdLogic("123");
-      expect(getPlayerByIdDB).toHaveBeenCalledWith("123");
-      expect(response).toEqual({
-        ok: false,
-        status: 404,
-        message: "Player with id 123 not found",
-      });
-    });
-  
-    it('debe retornar jugador si existe', async () => {
-      const mockPlayer = { id: "123", name: "Alice", age: 25 };
-      getPlayerByIdDB.mockResolvedValue(mockPlayer);
-  
-      const response = await getPlayerByIdLogic("123");
-  
-      expect(getPlayerByIdDB).toHaveBeenCalledWith("123");
-      expect(response).toEqual({
-        ok: true,
-        value: mockPlayer,
-      });
-    });
+describe("getPlayerByIdLogic", () => {
+  let getPlayerByIdDB;
+  let getLogic;
+
+  beforeEach(() => {
+    getPlayerByIdDB = jest.fn();
+    getLogic = makeGetPlayerByIdLogic({ getPlayerByIdDB });
   });
-  
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test("should return Left if id is not provided", async () => {
+    const result = await getLogic(null);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+    expect(result.value.status).toBe(400);
+  });
+
+  test("should return Left if player does not exist", async () => {
+    getPlayerByIdDB.mockResolvedValue(null);
+
+    const result = await getLogic("player1");
+
+    expect(getPlayerByIdDB).toHaveBeenCalledWith("player1");
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("NotFoundError");
+  });
+
+  test("should return Right with player if exists", async () => {
+    const player = { id: "player1", name: "John", age: 25, email: "john@example.com" };
+    getPlayerByIdDB.mockResolvedValue(player);
+
+    const result = await getLogic("player1");
+
+    expect(getPlayerByIdDB).toHaveBeenCalledWith("player1");
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(player);
+  });
+});

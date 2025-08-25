@@ -1,35 +1,47 @@
-import { makeUpdateScoreByIdLogic } from '../../../src/domain/logic/score-logic.js';
-import { jest } from '@jest/globals';
+import { makeUpdateScoreByIdLogic } from "../../../src/domain/logic/score-logic.js";
+import { jest } from "@jest/globals";
 
-describe('makeUpdateScoreByIdLogic', () => {
+describe("updateScoreByIdLogic", () => {
   let updateScoreById;
+  let updateLogic;
 
   beforeEach(() => {
     updateScoreById = jest.fn();
+    updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
   });
 
-  test('debe retornar 400 si faltan datos requeridos', async () => {
-    const updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
-    const result = await updateLogic(null, { idUser: 1, idGameRule: 2 });
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Score ID and player/game manager IDs are required"
-    });
+  afterEach(() => {
+    jest.clearAllMocks();
   });
 
-  test('debe retornar 404 si no encuentra el score', async () => {
+  it("should return Left(CredentialError) if id is not provided", async () => {
+    const data = { points: 100, playerId: "player1" };
+    const result = await updateLogic(null, data);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+  });
+
+  it("should return Left(ServerError) if updateScoreById returns null", async () => {
+    const data = { points: 100, playerId: "player1" };
     updateScoreById.mockResolvedValue(null);
-    const updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
-    const result = await updateLogic(1, { idUser: 1, idGameRule: 2 });
-    expect(result).toEqual({ ok: false, status: 404, message: "Score with id 1 not found" });
+
+    const result = await updateLogic("score1", data);
+
+    expect(updateScoreById).toHaveBeenCalledWith("score1", data);
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("ServerError");
   });
 
-  test('debe retornar el score actualizado si existe', async () => {
-    const updatedScore = { id: 1, value: 60 };
+  it("should return Right with updated score if updateScoreById succeeds", async () => {
+    const data = { points: 150, playerId: "player1" };
+    const updatedScore = { id: "score1", ...data };
     updateScoreById.mockResolvedValue(updatedScore);
-    const updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
-    const result = await updateLogic(1, { idUser: 1, idGameRule: 2 });
-    expect(result).toEqual({ ok: true, value: updatedScore });
+
+    const result = await updateLogic("score1", data);
+
+    expect(updateScoreById).toHaveBeenCalledWith("score1", data);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(updatedScore);
   });
 });

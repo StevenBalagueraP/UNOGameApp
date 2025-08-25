@@ -40,21 +40,27 @@ export function makeGetGameStatusLogic(getGameRuleByIdDB){
     }
 }
 
-export function makeGetCurrentPlayerLogic({ getGameRuleByIdDB, getPlayersByIdPlayerGameManager, getUserByIdDB }){
+export function makeGetCurrentPlayerLogic({ getGameRuleByIdDB, getPlayersByIdPlayerGameManager, getUserByIdDB }) {
     return async function getCurrentPlayerLogic(idGameRule) {
         if (!idGameRule) {
             return Either.Left(CredentialError(idGameRule));
         }
+
+        // Primero obtenemos gameRule
         const gameRule = await getGameRuleByIdDB(idGameRule);
-        const playersRaw = await getPlayersByIdPlayerGameManager(idGameRule);
-        const users = playersRaw.map(player => player.idUser);
-        const currentUser = users[gameRule.currentPlayer - 1];
-        const user = await getUserByIdDB(currentUser);
-        console.log("user: ", user.userName);
         if (!gameRule) {
             return Either.Left(NotFoundError("Game Rule", idGameRule));
         }
-        const currentPlayer = user.userName;
-        return Either.Right({current_player: currentPlayer})
-    }
+
+        // Luego obtenemos los jugadores
+        const playersRaw = await getPlayersByIdPlayerGameManager(idGameRule);
+        const users = playersRaw.map(player => player.idUser);
+
+        const currentUser = users[gameRule.currentPlayer - 1];
+        const user = await getUserByIdDB(currentUser);
+
+        console.log("user: ", user.userName);
+
+        return Either.Right({ current_player: user.userName });
+    };
 }
