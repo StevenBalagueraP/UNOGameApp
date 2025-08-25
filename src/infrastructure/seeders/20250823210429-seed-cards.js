@@ -3,7 +3,7 @@ export async function up(queryInterface, Sequelize) {
   const cards = [];
   const now = new Date();
 
-  const colors = ["Blue", "Green", "Red", "Yellow"];
+  const colors = ["Blue", "Red", "Green", "Yellow"];
 
   for (const color of colors) {
     for (let value = 1; value <= 9; value++) {
@@ -18,19 +18,14 @@ export async function up(queryInterface, Sequelize) {
     }
   }
 
-  const specials = [
-    "TAP DOUBLE",
-    "REVERSE",
-    "SKIP TURN",
-    "COLOR DISCARD",
-  ];
+  const specials = ["Draw Two", "Reverse", "Skip"];
   for (const color of colors) {
     for (const special of specials) {
       cards.push({
         color,
         value: special,
         idGameManager,
-        amount: 2, 
+        amount: 2,
         createdAt: now,
         updatedAt: now,
       });
@@ -39,16 +34,16 @@ export async function up(queryInterface, Sequelize) {
 
   cards.push({
     color: "Wild",
-    value: "WILD",
+    value: "Wild",
     idGameManager,
-    amount: 4, 
+    amount: 4,
     createdAt: now,
     updatedAt: now,
   });
 
   cards.push({
     color: "Wild",
-    value: "PRESS AND ATTACK",
+    value: "Wild Draw Four",
     idGameManager,
     amount: 4,
     createdAt: now,

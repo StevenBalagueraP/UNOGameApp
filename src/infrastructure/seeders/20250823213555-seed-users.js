@@ -1,11 +1,8 @@
 import bcrypt from "bcrypt";
 
 export async function up(queryInterface, Sequelize) {
-  const users = [];
   const now = new Date();
-
-  // Hashear password antes de meterla en la BD
-  const hashedPassword = await bcrypt.hash("11062005", 10); // 10 es el saltRounds
+  const hashedPassword = await bcrypt.hash("11062005", 10);
 
   const data = [
     { userName: "Maria", email: "maria@mail.com" },
@@ -21,16 +18,26 @@ export async function up(queryInterface, Sequelize) {
   ];
 
   for (const u of data) {
-    users.push({
-      userName: u.userName,
-      email: u.email,
-      password: hashedPassword, // <-- ahora está encriptada
-      createdAt: now,
-      updatedAt: now,
-    });
-  }
+    const existing = await queryInterface.sequelize.query(
+      "SELECT idUser FROM `user` WHERE email = :email",
+      {
+        replacements: { email: u.email },
+        type: queryInterface.sequelize.QueryTypes.SELECT,
+      }
+    );
 
-  await queryInterface.bulkInsert("user", users, {});
+    if (existing.length === 0) {
+      await queryInterface.bulkInsert("user", [
+        {
+          userName: u.userName,
+          email: u.email,
+          password: hashedPassword,
+          createdAt: now,
+          updatedAt: now,
+        },
+      ]);
+    }
+  }
 }
 
 export async function down(queryInterface, Sequelize) {

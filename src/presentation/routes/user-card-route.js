@@ -1,0 +1,57 @@
+import { getUserByUserNameDB } from "../../../src/infrastructure/services/user-db-service.js";
+import { getAllCardsDB } from "../../../src/infrastructure/services/card-service.js";
+import { createUserCardDB } from "../../infrastructure/services/user-card-service.js";
+import { getPlayerGameManagerByIdsDB } from "../../../src/infrastructure/services/player-game-manager-service-db.js";
+import { createDiscardPileDB } from "../../infrastructure/services/discard-pile-db-service.js";
+import { getCardByIdDB } from "../../../src/infrastructure/services/card-service.js";
+import { getTopDiscardedCardDB } from "../../infrastructure/services/discard-pile-db-service.js";
+import { makeCreateUserCardLogic, makePlayACardLogic } from "../../../src/domain/logic/user-card-logic.js";
+import { makeCreateUserCardController, makePlayACardController } from "../controllers/user-card-controller.js";
+import { authenticateToken } from "../middlewares/auth-middleware.js";
+import { makeDrawACardFromDeckLogic } from "../../../src/domain/logic/user-card-logic.js";
+import { makeDrawACardFromDeckController } from "../controllers/user-card-controller.js";
+import { makeSayUnoLogic, makeChallengeUnoLogic, makeEndTurnLogic, makeEndGameLogic, makeViewOwnCardsLogic, makeGetGameStatusLogic, makeViewGameHistoryLogic, makeViewScoresLogic, makeMultiplayerLogic } from "../../../src/domain/logic/user-card-logic.js";
+import { makeSayUnoController, makeChallengeUnoController, makeEndTurnController, makeEndGameController, makeGetGameStatusController, makeViewOwnCardsController, makeViewGameHistoryController, makeViewScoresController, makeMultiplayerController } from "../controllers/user-card-controller.js";
+import { Router } from 'express';
+
+
+const userCardRoutes = Router();
+
+const createUserCardLogic = makeCreateUserCardLogic({ getUserByUserNameDB, getAllCardsDB, getPlayerGameManagerByIdsDB, createUserCardDB, createDiscardPileDB });
+const drawACardFromDeckLogic = makeDrawACardFromDeckLogic();
+const sayUnoLogic = makeSayUnoLogic();
+const challengeUnoLogic = makeChallengeUnoLogic();
+const endTurnLogic = makeEndTurnLogic();
+const endGameLogic = makeEndGameLogic();
+const viewOwnCardsLogic = makeViewOwnCardsLogic();
+const getGameStatusLogic = makeGetGameStatusLogic();
+const viewGameHistoryLogic = makeViewGameHistoryLogic();
+const viewScoresLogic = makeViewScoresLogic();
+const multiplayerLogic = makeMultiplayerLogic();
+const sayUnoController = makeSayUnoController({ sayUnoLogic });
+const challengeUnoController = makeChallengeUnoController({ challengeUnoLogic });
+const endTurnController = makeEndTurnController({ endTurnLogic });
+const endGameController = makeEndGameController({ endGameLogic });
+const viewOwnCardsController = makeViewOwnCardsController({ viewOwnCardsLogic });
+const getGameStatusController = makeGetGameStatusController({ getGameStatusLogic });
+const viewGameHistoryController = makeViewGameHistoryController({ viewGameHistoryLogic });
+const viewScoresController = makeViewScoresController({ viewScoresLogic });
+const multiplayerController = makeMultiplayerController({ multiplayerLogic });
+const playACardLogic = makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUserByUserNameDB });
+const createUserCardController = makeCreateUserCardController({ createUserCardLogic });
+const playACardController = makePlayACardController({ playACardLogic });
+const drawACardFromDeckController = makeDrawACardFromDeckController({ drawACardFromDeckLogic });
+userCardRoutes.post('/user-card' ,createUserCardController);
+userCardRoutes.post('/play-card', playACardController);
+userCardRoutes.post('/draw-card', drawACardFromDeckController);
+userCardRoutes.post('/say-uno', sayUnoController);
+userCardRoutes.post('/challenge-uno', challengeUnoController);
+userCardRoutes.post('/end-turn', endTurnController);
+userCardRoutes.post('/end-game', endGameController);
+userCardRoutes.get('/view-own-cards', viewOwnCardsController);
+userCardRoutes.get('/game-status', getGameStatusController);
+userCardRoutes.get('/game-history', viewGameHistoryController);
+userCardRoutes.get('/view-scores', viewScoresController);
+userCardRoutes.get('/multiplayer', multiplayerController);
+
+export default userCardRoutes;

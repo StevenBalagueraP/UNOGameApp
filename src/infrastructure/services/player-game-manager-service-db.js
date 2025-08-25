@@ -27,3 +27,12 @@ export async function deletePlayerGameManagerByIdDB(idUser) {
         }
     });
 }
+
+export async function getCardsByIdUserPlayerGameManager(idUser, idGameRule) {
+    return await playerGameManagerModel.findAll({
+        where: {
+            idUser: idUser,
+            idGameRule: idGameRule
+        }
+    });
+}

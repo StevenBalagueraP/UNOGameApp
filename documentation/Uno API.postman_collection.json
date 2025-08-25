@@ -470,6 +470,192 @@
 					}]
 				}
 			]
+		},
+		{
+			"name": "UserCard",
+			"item": [
+				{
+					"name": "CreateUserCard",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "PlayACard",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "DrawCard",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"message": "Player1 drew a card from the deck.",
+						"cardDrawn": "Green Reverse"
+					}]
+				},
+				{
+					"name": "sayUno",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"message": "Maria said UNO! 🎉",
+						"status": "UNO acknowledged"
+					}]
+				},
+				{
+					"name": "chagengePerson",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"message": "Maria challenged Steven for not saying UNO! 🚨",
+						"penalty": "Steven must draw 2 cards."
+					}]
+				},
+				{
+					"name": "EndTurn",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"message": "Maria played Blue 5.",
+						"turnStatus": "Turn ended"
+					}]
+				},
+				{
+					"name": "End Game",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"message": "Juana has won the game!",
+						"scores": {
+							"Maria": 5,
+							"Juana": 0,
+							"Pablo": 10
+						}
+					}]
+				},
+				{
+					"name": "CurrentGameStatus",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"currentPlayer": "Player1",
+						"topCard": "Green 7",
+						"hands": {
+							"Player1": [
+								"Red 3",
+								"Blue Skip",
+								"Green 7"
+							],
+							"Player2": [
+								"Yellow Reverse",
+								"Red 5",
+								"Blue Draw Two"
+							],
+							"Player3": [
+								"Green Skip",
+								"Wild Draw Four",
+								"Red 1"
+							]
+						},
+						"turnHistory": [
+							{
+								"player": "Player1",
+								"action": "Played Green 7"
+							},
+							{
+								"player": "Player2",
+								"action": "Drew a card"
+							}
+						]
+					}]
+				},
+				{
+					"name": "View Own Cards",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"player": "Player1",
+						"hand": [
+							"Red 3",
+							"Blue Skip",
+							"Green 7"
+						]
+					}]
+				},
+				{
+					"name": "Game History",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"history": [
+							{
+								"player": "Player1",
+								"action": "Played Red 3"
+							},
+							{
+								"player": "Player2",
+								"action": "Drew a card"
+							},
+							{
+								"player": "Player3",
+								"action": "Skipped turn"
+							}
+						]
+					}]
+				},
+				{
+					"name": "View Scores",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [{
+						"scores": {
+							"Player1": 15,
+							"Player2": 5,
+							"Player3": 10
+						}
+					}]
+				},
+				{
+					"name": "multiplayer",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": [{
+						"message": "NewPlayer has joined the game.",
+						"players": [
+							"Player1",
+							"Player2",
+							"Player3",
+							"NewPlayer"
+						]
+					}]
+				}
+			]
 		}
 	]
 }

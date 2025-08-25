@@ -17,3 +17,6 @@ export async function deleteCardById(id) {
     await cardModel.destroy({ where: { idCard: id } });
 }
 
+export async function getAllCardsDB(){
+    return await cardModel.findAll({ raw: true });
+}

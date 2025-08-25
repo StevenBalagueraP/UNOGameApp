@@ -7,7 +7,6 @@ import { authenticateToken } from "../middlewares/auth-middleware.js";
 import { getGameManagerByIdDB } from '../../infrastructure/services/game-manager-db-service.js';
 import { Router } from 'express';
 
-
 const playerGameManagerRoutes = Router();
 
 const joinPlayerToTheGameLogic = makeJoinPlayerToTheGameLogic(createPlayerGameManagerDB, getGameRuleByIdDB, getPlayerGameManagerByIdsDB);
