@@ -13,11 +13,16 @@ import { makeDrawACardFromDeckController } from "../controllers/user-card-contro
 import { makeSayUnoLogic, makeChallengeUnoLogic, makeEndTurnLogic, makeEndGameLogic, makeViewOwnCardsLogic, makeGetGameStatusLogic, makeViewGameHistoryLogic, makeViewScoresLogic, makeMultiplayerLogic } from "../../../src/domain/logic/user-card-logic.js";
 import { makeSayUnoController, makeChallengeUnoController, makeEndTurnController, makeEndGameController, makeGetGameStatusController, makeViewOwnCardsController, makeViewGameHistoryController, makeViewScoresController, makeMultiplayerController } from "../controllers/user-card-controller.js";
 import { Router } from 'express';
-
+import { getCardByIdUserPlayerGameManager } from "../../../src/infrastructure/services/player-game-manager-service-db.js";
+import { getUserCardByIdPlayerGameManagerDB } from "../../infrastructure/services/user-card-service.js";
+import { getCardsByIdDB } from "../../../src/infrastructure/services/card-service.js";
+import { addTurnHistoryDB } from "../../infrastructure/services/turn-history-db-service.js";
+import { deleteUserCardByIdDB } from "../../infrastructure/services/user-card-service.js";
 
 const userCardRoutes = Router();
 
 const createUserCardLogic = makeCreateUserCardLogic({ getUserByUserNameDB, getAllCardsDB, getPlayerGameManagerByIdsDB, createUserCardDB, createDiscardPileDB });
+const playACardLogic = makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUserByUserNameDB, getCardByIdUserPlayerGameManager, getUserCardByIdPlayerGameManagerDB, getCardsByIdDB, addTurnHistoryDB, deleteUserCardByIdDB, createDiscardPileDB });
 const drawACardFromDeckLogic = makeDrawACardFromDeckLogic();
 const sayUnoLogic = makeSayUnoLogic();
 const challengeUnoLogic = makeChallengeUnoLogic();
@@ -37,7 +42,6 @@ const getGameStatusController = makeGetGameStatusController({ getGameStatusLogic
 const viewGameHistoryController = makeViewGameHistoryController({ viewGameHistoryLogic });
 const viewScoresController = makeViewScoresController({ viewScoresLogic });
 const multiplayerController = makeMultiplayerController({ multiplayerLogic });
-const playACardLogic = makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUserByUserNameDB });
 const createUserCardController = makeCreateUserCardController({ createUserCardLogic });
 const playACardController = makePlayACardController({ playACardLogic });
 const drawACardFromDeckController = makeDrawACardFromDeckController({ drawACardFromDeckLogic });

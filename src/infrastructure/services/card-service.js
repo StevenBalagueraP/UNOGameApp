@@ -8,6 +8,13 @@ export async function getCardByIdDB(id) {
     return await cardModel.findByPk(id);
 }
 
+export async function getCardsByIdDB(ids) {
+    return await cardModel.findAll({
+        where: { idCard: ids },
+        raw: true
+    });
+}
+
 export async function updateCardById(id, data) {
     await cardModel.update(data, { where: { idCard: id } });
     return await getCardByIdDB(id);

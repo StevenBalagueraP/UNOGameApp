@@ -3,6 +3,8 @@ import { NotFoundError } from "../error/general-errors.js";
 import { ThereAreNotSuficientCards } from "../error/user-card-error.js";
 import { Either } from "../utils/monad-logic.js";
 import { validateData } from "../utils/validate-data.js";
+import { IsNotInUserHand } from "../error/user-card-errors.js";
+import { ServerError } from "../error/general-errors.js";
 import { USER_CARD_REQUIRED_FIELDS, USER_CARD_PLAYED_REQUIRED_FIELDS } from "../utils/constants/required-fields.js";
 
 export function makeCreateUserCardLogic({ getUserByUserNameDB, getAllCardsDB, getPlayerGameManagerByIdsDB, createUserCardDB, createDiscardPileDB }) {
@@ -116,7 +118,7 @@ export function makeCreateUserCardLogic({ getUserByUserNameDB, getAllCardsDB, ge
     };
 }
 
-export function makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUserByUserNameDB }) {
+export function makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUserByUserNameDB, getCardByIdUserPlayerGameManager, getUserCardByIdPlayerGameManagerDB, getCardsByIdDB, addTurnHistoryDB, deleteUserCardByIdDB, createDiscardPileDB }) {
     return async function playACardLogic(data) {
         if (!validateData(data, USER_CARD_PLAYED_REQUIRED_FIELDS)) {
             return Either.Left(CredentialError(data));
@@ -135,39 +137,62 @@ export function makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUs
             return Either.Left(NotFoundError("Card", getDiscardedCard.idCard));
         }
 
-        // 2. Buscar al jugador
-        const user = await getUserByUserNameDB(player);
-        if (!user) {
-            return Either.Left(NotFoundError("User", player));
-        }
-
         // 3. Parsear la carta jugada
         // cardPlayed viene como "Green 7" → [color, valor]
         const [playedColor, ...playedValueParts] = cardPlayed.split(" ");
         const playedValue = playedValueParts.join(" "); // por si es "Draw Two", "Wild Draw Four", etc.
 
-        // 4. Validar si la carta es válida
+
+        const user = await getUserByUserNameDB(player);
+        if (!user) {
+          return Either.Left(NotFoundError("User", player));
+        }
+        const userPlayerGame = await getCardByIdUserPlayerGameManager(user.idUser, idGameRule);
+        const cardsByUser = await getUserCardByIdPlayerGameManagerDB(userPlayerGame.idPlayerGameManager);
+        const idCards = cardsByUser.map(c => c.idCard);
+        const cards = await getCardsByIdDB(idCards);
+        const card = cards.find(c => c.color === playedColor && c.value === playedValue);
+        if (!card) {
+            return Either.Left(IsNotInUserHand(cardPlayed));
+        }
+
+        const idUser = user.idUser;
+        const idCard = card.idCard;
+        console.log(`idUser: ${idUser}, idCard: ${idCard}, idGameRule: ${idGameRule}`);
+        console.log(`userPlayerGame.idPlayerGameManager: ${userPlayerGame.idPlayerGameManager}`);
+
+        const addTurnInHistory = await addTurnHistoryDB({idCard, idUser, idGameRule, action: `Played ${cardPlayed}`});
+        if (!addTurnInHistory){
+          Either.Left(ServerError("Turn History", {idCard, idUser, idGameRule, action: `Played ${cardPlayed}`}));
+        }
+        const deleteUserCard =  await deleteUserCardByIdDB({ idPlayerGameManager: userPlayerGame.idPlayerGameManager, idCard });
+        if (!deleteUserCard) {
+          Either.Left(ServerError("User Card", { idPlayerGameManager: userPlayerGame.idPlayerGameManager, idCard }));
+        }
+        const addCardInDiscardPile = await createDiscardPileDB({ idGameRule, idUser, idCard });
+        if (!addCardInDiscardPile) {
+          Either.Left(ServerError("Discard Pile", { idGameRule, idUser, idCard }));
+        }
+
         const isWild = playedColor === "Wild";
         const matchesColor = playedColor === cardDiscarded.color;
         const matchesValue = playedValue === cardDiscarded.value;
-
+        
         if (!(isWild || matchesColor || matchesValue)) {
             return Either.Left({
                 message: "Invalid card. Please play a card that matches the top card on the discard pile."
             });
         }
 
-        // 5. Si es válido
         return Either.Right({
             message: "Card played successfully.",
             playedCard: cardPlayed,
             topCard: `${cardDiscarded.color} ${cardDiscarded.value}`,
-            nextPlayer: "TODO: calcular siguiente jugador"
         });
     };
 }
 
-export function makeDrawACardFromDeckLogic(){
+export function makeDrawACardFromDeckLogic(getUserByUserNameDB, getCardByIdDB, getUserCardByIdPlayerGameManagerDB, getAllCardsDB, getAllDiscardedCardsDB, ){
     return async function drawACardFromDeckLogic(data) {
         if (!validateData(data, ["player"])) {
             return Either.Left(CredentialError(data));

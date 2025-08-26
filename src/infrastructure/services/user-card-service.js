@@ -15,3 +15,16 @@ export async function getUserCardByIdPlayerGameManagerDB(idPlayerGameManager) {
         }
     });
 }
+
+export async function getUserCardsByidsDB(ids) {
+    return await userCardModel.findAll({
+        where: { idUserCard: ids },
+        raw: true
+    });
+}
+
+export async function deleteUserCardByIdDB(data){
+    return await userCardModel.destroy({
+        where: data
+    });
+}
