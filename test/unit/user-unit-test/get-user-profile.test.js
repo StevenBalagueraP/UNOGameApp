@@ -1,51 +1,48 @@
-import { makeGetUserByIdLogic } from '../../../src/domain/logic/user-logic.js';
-import { jest } from '@jest/globals';
+import { makeGetUserByIdLogic } from "../../../src/domain/logic/user-logic.js";
+import { UserNotFoundError } from "../../../src/domain/error/auth-users-errors";
+import { TokenMissingError } from "../../../src/domain/error/token-errors.js";
+import { jest } from "@jest/globals";
 
-describe('makeGetUserByIdLogic', () => {
-  let getUserByIdDB;
-  let getUserById;
+describe("getUserByIdLogic", () => {
+  const id = 1;
+  const mockUser = { id, name: "Steven" };
 
-  beforeEach(() => {
-    getUserByIdDB = jest.fn();
-    getUserById = makeGetUserByIdLogic({ getUserByIdDB });
+  it("should return Either.Right when user is found", async () => {
+    const getUserByIdDB = jest.fn().mockResolvedValue(mockUser);
+    const getUserByIdLogic = makeGetUserByIdLogic({ getUserByIdDB });
+
+    const result = await getUserByIdLogic(id);
+
+    expect(getUserByIdDB).toHaveBeenCalledWith(id);
+    expect(result.isRight).toBe(true);
+    expect(result.getOrElse(null)).toEqual(mockUser);
   });
 
-  test('Error si no se pasa id', async () => {
-    const result = await getUserById(null);
+  it("should return Either.Left with UserNotFoundError when user is not found", async () => {
+    const getUserByIdDB = jest.fn().mockResolvedValue(null);
+    const getUserByIdLogic = makeGetUserByIdLogic({ getUserByIdDB });
 
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: 'User ID is required'
-    });
+    const result = await getUserByIdLogic(id);
+
+    expect(getUserByIdDB).toHaveBeenCalledWith(id);
+    expect(result.isLeft).toBe(true);
+    expect(result.fold(
+      (err) => err,
+      () => null
+    )).toEqual(UserNotFoundError(id));
+  });
+
+  it("should return Either.Left with TokenMissingError when id is missing", async () => {
+    const getUserByIdDB = jest.fn();
+    const getUserByIdLogic = makeGetUserByIdLogic({ getUserByIdDB });
+
+    const result = await getUserByIdLogic(null);
+
     expect(getUserByIdDB).not.toHaveBeenCalled();
-  });
-
-  test('Error si usuario no encontrado', async () => {
-    getUserByIdDB.mockResolvedValue(null);
-
-    const id = 'nonexistent-id';
-    const result = await getUserById(id);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: `User with id ${id} not found`
-    });
-    expect(getUserByIdDB).toHaveBeenCalledWith(id);
-  });
-
-  test('Retorna usuario si existe', async () => {
-    const fakeUser = { id: '123', name: 'Jerson', email: 'jerson@example.com' };
-    getUserByIdDB.mockResolvedValue(fakeUser);
-
-    const id = '123';
-    const result = await getUserById(id);
-
-    expect(result).toEqual({
-      ok: true,
-      value: fakeUser
-    });
-    expect(getUserByIdDB).toHaveBeenCalledWith(id);
+    expect(result.isLeft).toBe(true);
+    expect(result.fold(
+      (err) => err,
+      () => null
+    )).toEqual(TokenMissingError());
   });
 });

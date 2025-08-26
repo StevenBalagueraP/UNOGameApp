@@ -1,94 +1,121 @@
-import { makeGetScoresByIdGameRuleLogic } from '../../../src/domain/logic/score-logic.js';
+// test/unit/score-logic.test.js
 import { jest } from '@jest/globals';
+import { CredentialError } from '../../../src/domain/error/credential-errors.js';
+import { NotFoundError } from '../../../src/domain/error/general-errors.js';
+import { makeGetScoresByIdGameRuleLogic } from '../../../src/domain/logic/score-logic.js';
 
-describe('makeGetScoresByIdGameRuleLogic', () => {
+describe('getScoresByIdGameRuleLogic', () => {
   let getScoresByIdGameRule;
   let getUsersByIdsDB;
-  let getScoresByIdGameRuleLogic;
+  let getScoresLogic;
 
   beforeEach(() => {
+    jest.clearAllMocks();
     getScoresByIdGameRule = jest.fn();
     getUsersByIdsDB = jest.fn();
-    getScoresByIdGameRuleLogic = makeGetScoresByIdGameRuleLogic({ getScoresByIdGameRule, getUsersByIdsDB });
-    jest.clearAllMocks();
+    getScoresLogic = makeGetScoresByIdGameRuleLogic({ getScoresByIdGameRule, getUsersByIdsDB });
   });
 
-  test('Error si falta idGameRule', async () => {
-    const result = await getScoresByIdGameRuleLogic(null);
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Game Rule ID is required"
-    });
-    expect(getScoresByIdGameRule).not.toHaveBeenCalled();
-    expect(getUsersByIdsDB).not.toHaveBeenCalled();
+  test('should return Left if idGameRule is missing', async () => {
+    const result = await getScoresLogic(null);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(CredentialError({ idGameRule: null }));
   });
 
-  test('Devuelve scores formateados correctamente con listas más grandes', async () => {
-    const fakeScores = [
-      { dataValues: { idUser: 1, score: 50 } },
-      { dataValues: { idUser: 2, score: 70 } },
-      { dataValues: { idUser: 3, score: 30 } },
-      { dataValues: { idUser: 4, score: 90 } },
+  test('should return Left if no scores found', async () => {
+    getScoresByIdGameRule.mockResolvedValue(null);
+    const result = await getScoresLogic(1);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Game Rule", 1));
+  });
+
+  test('should return Left if no users found', async () => {
+    const scores = [
+      { dataValues: { idUser: 1, score: 100 } },
+      { dataValues: { idUser: 2, score: 200 } }
     ];
-    const fakeUsers = [
+    getScoresByIdGameRule.mockResolvedValue(scores);
+    getUsersByIdsDB.mockResolvedValue(null);
+
+    const result = await getScoresLogic(1);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Users", [1, 2]));
+  });
+
+  test('should return Right with formatted scores', async () => {
+    const scores = [
+      { dataValues: { idUser: 1, score: 100 } },
+      { dataValues: { idUser: 2, score: 200 } }
+    ];
+    const users = [
       { idUser: 1, userName: 'Alice' },
-      { idUser: 2, userName: 'Bob' },
-      { idUser: 3, userName: 'Charlie' },
-      { idUser: 4, userName: 'Diana' },
-      { idUser: 5, userName: 'Eve' }
+      { idUser: 2, userName: 'Bob' }
     ];
-  
-    getScoresByIdGameRule.mockResolvedValue(fakeScores);
-    getUsersByIdsDB.mockResolvedValue(fakeUsers);
-  
-    const result = await getScoresByIdGameRuleLogic(100);
-  
-    expect(result).toEqual({
-      ok: true,
-      data: {
-        gameId: 100,
-        scores: {
-          Alice: 50,
-          Bob: 70,
-          Charlie: 30,
-          Diana: 90
-        }
-      }
-    });
-  
-    expect(getScoresByIdGameRule).toHaveBeenCalledWith(100);
-    expect(getUsersByIdsDB).toHaveBeenCalledWith([1, 2, 3, 4]);
-  });
-  
 
-  test('Omite scores si no encuentra username para idUser', async () => {
-    const fakeScores = [
-      { dataValues: { idUser: 1, score: 50 } },
-      { dataValues: { idUser: 99, score: 100 } }  // Usuario no encontrado
-    ];
-    const fakeUsers = [
-      { idUser: 1, userName: 'Alice' },
-      { idUser: 2, userName: 'Bob' },
-      { idUser: 3, userName: 'Charlie' },
-      { idUser: 4, userName: 'Diana' },
-      { idUser: 5, userName: 'Eve' }
-    ];
-  
-    getScoresByIdGameRule.mockResolvedValue(fakeScores);
-    getUsersByIdsDB.mockResolvedValue(fakeUsers);
-  
-    const result = await getScoresByIdGameRuleLogic(100);
-  
-    expect(result).toEqual({
-      ok: true,
-      data: {
-        gameId: 100,
-        scores: {
-          Alice: 50
-        }
+    getScoresByIdGameRule.mockResolvedValue(scores);
+    getUsersByIdsDB.mockResolvedValue(users);
+
+    const result = await getScoresLogic(1);
+    expect(result.isLeft).toBe(false);
+    expect(result.value).toEqual({
+      gameId: 1,
+      scores: {
+        Alice: 100,
+        Bob: 200
       }
     });
   });
-  
+
+  test('should skip scores for users not found in userMap', async () => {
+    const scores = [
+      { dataValues: { idUser: 1, score: 100 } },
+      { dataValues: { idUser: 2, score: 200 } }
+    ];
+    const users = [
+      { idUser: 1, userName: 'Alice' } // user 2 missing
+    ];
+
+    getScoresByIdGameRule.mockResolvedValue(scores);
+    getUsersByIdsDB.mockResolvedValue(users);
+
+    const result = await getScoresLogic(1);
+    expect(result.isLeft).toBe(false);
+    expect(result.value).toEqual({
+      gameId: 1,
+      scores: {
+        Alice: 100
+      }
+    });
+  });
+
+  test('should handle empty scores array gracefully', async () => {
+    getScoresByIdGameRule.mockResolvedValue([]);
+    getUsersByIdsDB.mockResolvedValue([]);
+
+    const result = await getScoresLogic(1);
+    expect(result.isLeft).toBe(false);
+    expect(result.value).toEqual({
+      gameId: 1,
+      scores: {}
+    });
+  });
+
+  test('should handle scores with extra fields', async () => {
+    const scores = [
+      { dataValues: { idUser: 1, score: 100, extra: 'ignored' } }
+    ];
+    const users = [
+      { idUser: 1, userName: 'Alice' }
+    ];
+
+    getScoresByIdGameRule.mockResolvedValue(scores);
+    getUsersByIdsDB.mockResolvedValue(users);
+
+    const result = await getScoresLogic(42);
+    expect(result.isLeft).toBe(false);
+    expect(result.value).toEqual({
+      gameId: 42,
+      scores: { Alice: 100 }
+    });
+  });
 });
