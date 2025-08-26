@@ -1,8 +1,5 @@
 import { makeGetTopDiscardedCardLogic } from '../../../src/domain/logic/discar-pile-logic.js';
 import { jest } from '@jest/globals';
-import { Either } from '../../../src/domain/logic/monad-logic.js';
-import { CredentialError } from '../../../src/domain/error/credential-errors.js';
-import { NotFoundError } from '../../../src/domain/error/general-errors.js';
 
 describe('makeGetTopDiscardedCardLogic', () => {
   const mockGetTopDiscardedCardDB = jest.fn();

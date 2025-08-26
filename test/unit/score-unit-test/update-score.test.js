@@ -1,35 +1,34 @@
-import { makeUpdateScoreByIdLogic } from '../../../src/domain/logic/score-logic.js';
-import { jest } from '@jest/globals';
+import { makeUpdateScoreByIdLogic } from "../../../src/domain/logic/score-logic.js";
+import { ServerError } from "../../../src/domain/error/general-errors.js";
+import { jest } from "@jest/globals";
 
-describe('makeUpdateScoreByIdLogic', () => {
-  let updateScoreById;
+describe("updateScoreByIdLogic", () => {
+  const id = 1;
+  const data = { points: 100 };
+  const mockValidateData = () => true; 
 
-  beforeEach(() => {
-    updateScoreById = jest.fn();
+  it("should return Either.Right when updateScoreById succeeds", async () => {
+    const updateScoreById = jest.fn().mockResolvedValue({ id, ...data });
+    const updateScoreByIdLogic = makeUpdateScoreByIdLogic({ updateScoreById, validateData: mockValidateData });
+
+    const result = await updateScoreByIdLogic(id, data);
+
+    expect(updateScoreById).toHaveBeenCalledWith(id, data);
+    expect(result.isRight).toBe(true);
+    expect(result.getOrElse(null)).toEqual({ id, ...data });
   });
 
-  test('debe retornar 400 si faltan datos requeridos', async () => {
-    const updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
-    const result = await updateLogic(null, { idUser: 1, idGameRule: 2 });
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Score ID and player/game manager IDs are required"
-    });
-  });
+  it("should return Either.Left with ServerError when updateScoreById returns falsy", async () => {
+    const updateScoreById = jest.fn().mockResolvedValue(null);
+    const updateScoreByIdLogic = makeUpdateScoreByIdLogic({ updateScoreById, validateData: mockValidateData });
 
-  test('debe retornar 404 si no encuentra el score', async () => {
-    updateScoreById.mockResolvedValue(null);
-    const updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
-    const result = await updateLogic(1, { idUser: 1, idGameRule: 2 });
-    expect(result).toEqual({ ok: false, status: 404, message: "Score with id 1 not found" });
-  });
+    const result = await updateScoreByIdLogic(id, data);
 
-  test('debe retornar el score actualizado si existe', async () => {
-    const updatedScore = { id: 1, value: 60 };
-    updateScoreById.mockResolvedValue(updatedScore);
-    const updateLogic = makeUpdateScoreByIdLogic({ updateScoreById });
-    const result = await updateLogic(1, { idUser: 1, idGameRule: 2 });
-    expect(result).toEqual({ ok: true, value: updatedScore });
+    expect(updateScoreById).toHaveBeenCalledWith(id, data);
+    expect(result.isLeft).toBe(true);
+    expect(result.fold(
+      (err) => err,
+      () => null
+    )).toEqual(ServerError("Score", { id, ...data }));
   });
 });

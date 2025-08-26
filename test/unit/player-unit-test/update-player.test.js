@@ -1,43 +1,43 @@
-import { makeUpdatePlayerLogic } from '../../../src/domain/logic/player-logic.js';
-import { jest } from '@jest/globals';
+import { makeUpdatePlayerLogic } from "../../../src/domain/logic/player-logic.js";
+import { jest } from "@jest/globals";
 
-describe('updatePlayerLogic', () => {
-  test('devuelve error si no se proporciona id ni campos a actualizar', async () => {
-    const updatePlayerById = jest.fn();
-    const updatePlayerLogic = makeUpdatePlayerLogic({ updatePlayerById });
+describe("updatePlayerLogic", () => {
+  let updatePlayerLogic;
+  let mockUpdatePlayerById;
 
-    const result = await updatePlayerLogic(null, {});
-    
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Player ID and at least one field to update are required"
-    });
+  beforeEach(() => {
+    mockUpdatePlayerById = jest.fn();
+    updatePlayerLogic = makeUpdatePlayerLogic({ updatePlayerById: mockUpdatePlayerById });
   });
 
-  test('devuelve error si el jugador no existe', async () => {
-    const updatePlayerById = jest.fn().mockResolvedValue(null);
-    const updatePlayerLogic = makeUpdatePlayerLogic({ updatePlayerById });
+  it("should return Left(CredentialError) if data is invalid", async () => {
+    const invalidData = { name: "John", age: 25 }; // email faltante
+    const result = await updatePlayerLogic("player1", invalidData);
 
-    const result = await updatePlayerLogic("123", { name: "Nuevo Nombre" });
-
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Player with id 123 not found"
-    });
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
   });
 
-  test('devuelve jugador actualizado si todo está bien', async () => {
-    const fakePlayer = { id: "123", name: "Nuevo Nombre" };
-    const updatePlayerById = jest.fn().mockResolvedValue(fakePlayer);
-    const updatePlayerLogic = makeUpdatePlayerLogic({ updatePlayerById });
+  it("should return Left(ServerError) if updatePlayerById returns null", async () => {
+    const validData = { name: "John", age: 25, email: "john@example.com" };
+    mockUpdatePlayerById.mockResolvedValue(null);
 
-    const result = await updatePlayerLogic("123", { name: "Nuevo Nombre" });
+    const result = await updatePlayerLogic("player1", validData);
 
-    expect(result).toEqual({
-      ok: true,
-      value: fakePlayer
-    });
+    expect(mockUpdatePlayerById).toHaveBeenCalledWith("player1", validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("ServerError");
+  });
+
+  it("should return Right if player is updated successfully", async () => {
+    const validData = { name: "John", age: 25, email: "john@example.com" };
+    const updatedPlayer = { id: "player1", ...validData };
+    mockUpdatePlayerById.mockResolvedValue(updatedPlayer);
+
+    const result = await updatePlayerLogic("player1", validData);
+
+    expect(mockUpdatePlayerById).toHaveBeenCalledWith("player1", validData);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(updatedPlayer);
   });
 });

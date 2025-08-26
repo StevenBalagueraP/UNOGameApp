@@ -1,114 +1,80 @@
 import { makeLeaveGameLogic } from '../../../src/domain/logic/player-game-manager-logic.js';
 import { jest } from '@jest/globals';
+import { NotFoundError } from "../../../src/domain/error/general-errors.js";
+import { PlayerCannotLeaveGameError } from "../../../src/domain/error/player-game-manager-error.js";
+const mockGetPlayerGameManagerByIdsDB = jest.fn();
+const mockGetGameRuleByIdDB = jest.fn();
+const mockDeletePlayerGameManagerByIdDB = jest.fn();
 
-describe('makeLeaveGameLogic', () => {
-  let getPlayerGameManagerByIdsDB;
-  let getGameRuleByIdDB;
-  let deletePlayerGameManagerByIdDB;
-  let leaveGameLogic;
+const leaveGameLogic = makeLeaveGameLogic(
+  mockGetPlayerGameManagerByIdsDB,
+  mockGetGameRuleByIdDB,
+  mockDeletePlayerGameManagerByIdDB
+);
 
+const validData = {
+  idGameRule: "game-1",
+  idUser: "user-1"
+};
+
+describe("leaveGameLogic", () => {
   beforeEach(() => {
-    getPlayerGameManagerByIdsDB = jest.fn();
-    getGameRuleByIdDB = jest.fn();
-    deletePlayerGameManagerByIdDB = jest.fn();
-    leaveGameLogic = makeLeaveGameLogic(getPlayerGameManagerByIdsDB, getGameRuleByIdDB, deletePlayerGameManagerByIdDB);
     jest.clearAllMocks();
   });
 
-  test('Error si faltan datos requeridos', async () => {
-    const result = await leaveGameLogic({ idUser: null, idGameRule: null });
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Invalid data provided"
-    });
-    expect(getPlayerGameManagerByIdsDB).not.toHaveBeenCalled();
-    expect(getGameRuleByIdDB).not.toHaveBeenCalled();
-    expect(deletePlayerGameManagerByIdDB).not.toHaveBeenCalled();
-  });
-
-  test('Error si jugador no está en el juego', async () => {
-    getPlayerGameManagerByIdsDB.mockResolvedValue(null);
-
-    const data = { idUser: 1, idGameRule: 10 };
+  test("debe devolver Left(CredentialError) si falta algún campo requerido", async () => {
+    const data = { idUser: "user-1" }; // Falta idGameRule
     const result = await leaveGameLogic(data);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Player not found in the game"
-    });
-    expect(getPlayerGameManagerByIdsDB).toHaveBeenCalledWith(data.idUser, data.idGameRule);
-    expect(getGameRuleByIdDB).not.toHaveBeenCalled();
-    expect(deletePlayerGameManagerByIdDB).not.toHaveBeenCalled();
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe('CredentialError');
+    expect(result.value.message).toBe('Missing required fields');
+    expect(result.value.value).toEqual(data);
   });
 
-  test('Error si regla de juego no encontrada', async () => {
-    const fakePlayer = { idUser: 1, idGameRule: 10 };
-    getPlayerGameManagerByIdsDB.mockResolvedValue(fakePlayer);
-    getGameRuleByIdDB.mockResolvedValue(null);
+  test("debe devolver Left(NotFoundError) si el jugador no existe", async () => {
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue(null);
 
-    const data = { idUser: 1, idGameRule: 10 };
-    const result = await leaveGameLogic(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: `Game Rule with id ${data.idGameRule} not found`
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(data.idGameRule);
-    expect(deletePlayerGameManagerByIdDB).not.toHaveBeenCalled();
+    const result = await leaveGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("player", validData.idUser));
   });
 
-  test('Error si usuario no está registrado o juego no está en progreso', async () => {
-    const fakePlayer = { idUser: 2, idGameRule: 10 };
-    const fakeGameRule = { idGameManager: 1, status: "WAITING" };
-    getPlayerGameManagerByIdsDB.mockResolvedValue(fakePlayer);
-    getGameRuleByIdDB.mockResolvedValue(fakeGameRule);
+  test("debe devolver Left(NotFoundError) si la regla de juego no existe", async () => {
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue({ idUser: validData.idUser, idGameRule: validData.idGameRule });
+    mockGetGameRuleByIdDB.mockResolvedValue(null);
 
-    const data = { idUser: 1, idGameRule: 10 }; 
-    const result = await leaveGameLogic(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 403,
-      message: "Player cannot leave the game"
-    });
-    expect(deletePlayerGameManagerByIdDB).not.toHaveBeenCalled();
+    const result = await leaveGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(NotFoundError("Game Rule", validData.idGameRule));
   });
 
-  test('Error si falla eliminar jugador del juego', async () => {
-    const fakePlayer = { idUser: 1, idGameRule: 10 };
-    const fakeGameRule = { idGameManager: 1, status: "IN PROGRESS" };
-    getPlayerGameManagerByIdsDB.mockResolvedValue(fakePlayer);
-    getGameRuleByIdDB.mockResolvedValue(fakeGameRule);
-    deletePlayerGameManagerByIdDB.mockResolvedValue(null);
+  test("debe devolver Left(PlayerCannotLeaveGameError) si el usuario no puede salir o juego no está en progreso", async () => {
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue({ idUser: validData.idUser, idGameRule: validData.idGameRule });
+    mockGetGameRuleByIdDB.mockResolvedValue({ status: "FINISHED" });
 
-    const data = { idUser: 1, idGameRule: 10 };
-    const result = await leaveGameLogic(data);
-
-    expect(result).toEqual({
-      ok: false,
-      status: 500,
-      message: "Failed to remove player from the game"
-    });
-    expect(deletePlayerGameManagerByIdDB).toHaveBeenCalledWith(data.idUser);
+    const result = await leaveGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(PlayerCannotLeaveGameError(validData.idUser));
   });
 
-  test('Éxito al eliminar jugador del juego', async () => {
-    const fakePlayer = { idUser: 1, idGameRule: 10 };
-    const fakeGameRule = { idGameManager: 1, status: "IN PROGRESS" };
-    getPlayerGameManagerByIdsDB.mockResolvedValue(fakePlayer);
-    getGameRuleByIdDB.mockResolvedValue(fakeGameRule);
-    deletePlayerGameManagerByIdDB.mockResolvedValue(true);
+  test("debe devolver Left(ServerError) si falla la eliminación del jugador", async () => {
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue({ idUser: validData.idUser, idGameRule: validData.idGameRule });
+    mockGetGameRuleByIdDB.mockResolvedValue({ status: "IN PROGRESS" });
+    mockDeletePlayerGameManagerByIdDB.mockResolvedValue(null);
 
-    const data = { idUser: 1, idGameRule: 10 };
-    const result = await leaveGameLogic(data);
+    const result = await leaveGameLogic(validData);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(expect.objectContaining({ message: expect.stringContaining("Player") }));
+  });
 
-    expect(result).toEqual({
-      ok: true,
-      message: "Player left the game successfully"
-    });
-    expect(deletePlayerGameManagerByIdDB).toHaveBeenCalledWith(data.idUser);
+  test("debe devolver Right si el jugador sale correctamente del juego", async () => {
+    mockGetPlayerGameManagerByIdsDB.mockResolvedValue({ idUser: validData.idUser, idGameRule: validData.idGameRule });
+    mockGetGameRuleByIdDB.mockResolvedValue({ status: "IN PROGRESS" });
+    mockDeletePlayerGameManagerByIdDB.mockResolvedValue(true);
+
+    const result = await leaveGameLogic(validData);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toBe("Player left the game successfully");
   });
 });

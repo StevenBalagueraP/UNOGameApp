@@ -1,31 +1,45 @@
-import { makeGetScoreByIdLogic } from '../../../src/domain/logic/score-logic.js';
-import { jest } from '@jest/globals';
+import { makeGetScoreByIdLogic } from "../../../src/domain/logic/score-logic.js";
+import { jest } from "@jest/globals";
 
-describe('makeGetScoreByIdLogic', () => {
+describe("getScoreByIdLogic", () => {
   let getScoreByIdDB;
+  let getScoreLogic;
 
   beforeEach(() => {
     getScoreByIdDB = jest.fn();
+    getScoreLogic = makeGetScoreByIdLogic({ getScoreByIdDB });
   });
 
-  test('debe retornar 400 si no se pasa ID', async () => {
-    const getScoreByIdLogic = makeGetScoreByIdLogic({ getScoreByIdDB });
-    const result = await getScoreByIdLogic(null);
-    expect(result).toEqual({ ok: false, status: 400, message: "Score ID is required" });
+  afterEach(() => {
+    jest.clearAllMocks();
   });
 
-  test('debe retornar 404 si no encuentra el score', async () => {
+  it("should return Left(CredentialError) if id is not provided", async () => {
+    const result = await getScoreLogic(null);
+
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("CredentialError");
+    expect(result.value.status).toBe(400);
+  });
+
+  it("should return Left(NotFoundError) if score does not exist", async () => {
     getScoreByIdDB.mockResolvedValue(null);
-    const getScoreByIdLogic = makeGetScoreByIdLogic({ getScoreByIdDB });
-    const result = await getScoreByIdLogic(1);
-    expect(result).toEqual({ ok: false, status: 404, message: "Score with id 1 not found" });
+
+    const result = await getScoreLogic("score1");
+
+    expect(getScoreByIdDB).toHaveBeenCalledWith("score1");
+    expect(result.isLeft).toBe(true);
+    expect(result.value.type).toBe("NotFoundError");
   });
 
-  test('debe retornar el score si existe', async () => {
-    const score = { id: 1, value: 50 };
+  it("should return Right with score if it exists", async () => {
+    const score = { id: "score1", points: 100, playerId: "player1" };
     getScoreByIdDB.mockResolvedValue(score);
-    const getScoreByIdLogic = makeGetScoreByIdLogic({ getScoreByIdDB });
-    const result = await getScoreByIdLogic(1);
-    expect(result).toEqual({ ok: true, value: score });
+
+    const result = await getScoreLogic("score1");
+
+    expect(getScoreByIdDB).toHaveBeenCalledWith("score1");
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(score);
   });
 });

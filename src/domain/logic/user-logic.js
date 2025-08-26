@@ -38,7 +38,7 @@ export function makeLoginUserLogic({ getUserByUserNameDB }) {
         if (!user) {
             return Either.Left(UserNotFoundError(data));
         }
-        const isValidPassword = comparePassword(data.password, user.password);
+        const isValidPassword = await comparePassword(data.password, user.password);
         if (!isValidPassword) {
             return Either.Left(InvalidPasswordError(data));  
         }
@@ -49,13 +49,14 @@ export function makeLoginUserLogic({ getUserByUserNameDB }) {
 
 export function makeLogOutUserLogic({ addTokenToBlacklist }) {
     return async function(token) {
-        if (!token) {
-            return Either.Left(TokenMissingError());
-        }
-        await addTokenToBlacklist(token);
-        return Either.Right("Logout successful");
+      if (token === null || token === undefined) {  // solo null o undefined son inválidos
+        return Either.Left(TokenMissingError());
+      }
+      await addTokenToBlacklist(token);
+      return Either.Right("Logout successful");
     }
-}
+  }
+  
 
 export function makeGetUserByIdLogic({ getUserByIdDB }) {
     return async function(id) {

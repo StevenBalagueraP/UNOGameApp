@@ -1,155 +1,130 @@
-import {
-    makeCreateCardController,
-    makeGetCardByIdController,
-    makeUpdateCardController,
-    makeDeleteCardController
-  } from "../../../src/presentation/controllers/card-controller.js";
+import { makeCreateCardController, makeGetCardByIdController, makeUpdateCardController, makeDeleteCardController } from '../../../src/presentation/controllers/card-controller.js';
+import { Either } from '../../../src/domain/utils/monad-logic.js'; 
+import { jest } from '@jest/globals';
 
-  import { jest } from "@jest/globals";
-  
-  describe("Card Controllers", () => {
-    let req, res, next;
-  
-    beforeEach(() => {
-      req = { body: {}, params: {} };
-      res = {
-        status: jest.fn().mockReturnThis(),
-        json: jest.fn(),
-        send: jest.fn()
-      };
-      next = jest.fn();
+describe('Card Controllers', () => {
+  let req, res, next;
+
+  beforeEach(() => {
+    req = { body: {}, params: {} };
+    res = {
+      status: jest.fn().mockReturnThis(),
+      json: jest.fn(),
+      send: jest.fn()
+    };
+    next = jest.fn();
+  });
+
+  describe('createCardController', () => {
+    it('should return 201 and card when createCardLogic succeeds', async () => {
+      const card = { id: 1, name: 'Test Card' };
+      const createCardLogic = jest.fn().mockResolvedValue(Either.Right(card));
+      const controller = makeCreateCardController({ createCardLogic });
+
+      await controller(req, res, next);
+
+      expect(createCardLogic).toHaveBeenCalledWith(req.body);
+      expect(res.status).toHaveBeenCalledWith(201);
+      expect(res.json).toHaveBeenCalledWith(card);
     });
-  
-    describe("createCardController", () => {
-      it("debe responder 201 y devolver el valor cuando ok = true", async () => {
-        const createCardLogic = jest.fn().mockResolvedValue({
-          ok: true,
-          value: { id: 1, name: "Card 1" }
-        });
-  
-        req.body = { name: "Card 1" };
-        const controller = makeCreateCardController({ createCardLogic });
-        await controller(req, res, next);
-  
-        expect(createCardLogic).toHaveBeenCalledWith({ name: "Card 1" });
-        expect(res.status).toHaveBeenCalledWith(201);
-        expect(res.json).toHaveBeenCalledWith({ id: 1, name: "Card 1" });
-      });
-  
-      it("debe llamar a next con error cuando ok = false", async () => {
-        const createCardLogic = jest.fn().mockResolvedValue({
-          ok: false,
-          status: 400,
-          message: "Invalid card"
-        });
-  
-        const controller = makeCreateCardController({ createCardLogic });
-        await controller(req, res, next);
-  
-        expect(next).toHaveBeenCalledWith({
-          status: 400,
-          message: "Invalid card"
-        });
-      });
-    });
-  
-    describe("getCardByIdController", () => {
-      it("debe responder 200 y devolver el valor cuando ok = true", async () => {
-        const getCardByIdLogic = jest.fn().mockResolvedValue({
-          ok: true,
-          value: { id: 1, name: "Card 1" }
-        });
-  
-        req.params.id = "1";
-        const controller = makeGetCardByIdController({ getCardByIdLogic });
-        await controller(req, res, next);
-  
-        expect(getCardByIdLogic).toHaveBeenCalledWith("1");
-        expect(res.status).toHaveBeenCalledWith(200);
-        expect(res.json).toHaveBeenCalledWith({ id: 1, name: "Card 1" });
-      });
-  
-      it("debe llamar a next con error cuando ok = false", async () => {
-        const getCardByIdLogic = jest.fn().mockResolvedValue({
-          ok: false,
-          status: 404,
-          message: "Not found"
-        });
-  
-        const controller = makeGetCardByIdController({ getCardByIdLogic });
-        await controller(req, res, next);
-  
-        expect(next).toHaveBeenCalledWith({
-          status: 404,
-          message: "Not found"
-        });
-      });
-    });
-  
-    describe("updateCardController", () => {
-      it("debe responder 200 y devolver el valor cuando ok = true", async () => {
-        const updateCardLogic = jest.fn().mockResolvedValue({
-          ok: true,
-          value: { id: 1, name: "Card Updated" }
-        });
-  
-        req.params.id = "1";
-        req.body = { name: "Card Updated" };
-        const controller = makeUpdateCardController({ updateCardLogic });
-        await controller(req, res, next);
-  
-        expect(updateCardLogic).toHaveBeenCalledWith("1", { name: "Card Updated" });
-        expect(res.status).toHaveBeenCalledWith(200);
-        expect(res.json).toHaveBeenCalledWith({ id: 1, name: "Card Updated" });
-      });
-  
-      it("debe llamar a next con error cuando ok = false", async () => {
-        const updateCardLogic = jest.fn().mockResolvedValue({
-          ok: false,
-          status: 400,
-          message: "Invalid update"
-        });
-  
-        const controller = makeUpdateCardController({ updateCardLogic });
-        await controller(req, res, next);
-  
-        expect(next).toHaveBeenCalledWith({
-          status: 400,
-          message: "Invalid update"
-        });
-      });
-    });
-  
-    describe("deleteCardController", () => {
-      it("debe responder 204 cuando ok = true", async () => {
-        const deleteCardLogic = jest.fn().mockResolvedValue({
-          ok: true
-        });
-  
-        req.params.id = "1";
-        const controller = makeDeleteCardController({ deleteCardLogic });
-        await controller(req, res, next);
-  
-        expect(deleteCardLogic).toHaveBeenCalledWith("1");
-        expect(res.status).toHaveBeenCalledWith(204);
-        expect(res.send).toHaveBeenCalled();
-      });
-  
-      it("debe llamar a next con error cuando ok = false", async () => {
-        const deleteCardLogic = jest.fn().mockResolvedValue({
-          ok: false,
-          status: 404,
-          message: "Card not found"
-        });
-  
-        const controller = makeDeleteCardController({ deleteCardLogic });
-        await controller(req, res, next);
-  
-        expect(next).toHaveBeenCalledWith({
-          status: 404,
-          message: "Card not found"
-        });
+
+    it('should call next with error when createCardLogic fails', async () => {
+      const error = { status: 400, message: 'Invalid data' };
+      const createCardLogic = jest.fn().mockResolvedValue(Either.Left(error));
+      const controller = makeCreateCardController({ createCardLogic });
+
+      await controller(req, res, next);
+
+      expect(next).toHaveBeenCalledWith({
+        status: 400,
+        message: 'Invalid data'
       });
     });
   });
-  
+
+  describe('getCardByIdController', () => {
+    it('should return 200 and card when getCardByIdLogic succeeds', async () => {
+      const card = { id: 1, name: 'Card 1' };
+      req.params.id = '1';
+      const getCardByIdLogic = jest.fn().mockResolvedValue(Either.Right(card));
+      const controller = makeGetCardByIdController({ getCardByIdLogic });
+
+      await controller(req, res, next);
+
+      expect(getCardByIdLogic).toHaveBeenCalledWith('1');
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(card);
+    });
+
+    it('should call next with error when getCardByIdLogic fails', async () => {
+      const error = { status: 404, message: 'Card not found' };
+      req.params.id = '1';
+      const getCardByIdLogic = jest.fn().mockResolvedValue(Either.Left(error));
+      const controller = makeGetCardByIdController({ getCardByIdLogic });
+
+      await controller(req, res, next);
+
+      expect(next).toHaveBeenCalledWith({
+        status: 404,
+        message: 'Card not found'
+      });
+    });
+  });
+
+  describe('updateCardController', () => {
+    it('should return 200 and updated card when updateCardLogic succeeds', async () => {
+      const updatedCard = { id: 1, name: 'Updated' };
+      req.params.id = '1';
+      const updateCardLogic = jest.fn().mockResolvedValue(Either.Right(updatedCard));
+      const controller = makeUpdateCardController({ updateCardLogic });
+
+      await controller(req, res, next);
+
+      expect(updateCardLogic).toHaveBeenCalledWith('1', req.body);
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(updatedCard);
+    });
+
+    it('should call next with error when updateCardLogic fails', async () => {
+      const error = { status: 400, message: 'Cannot update' };
+      req.params.id = '1';
+      const updateCardLogic = jest.fn().mockResolvedValue(Either.Left(error));
+      const controller = makeUpdateCardController({ updateCardLogic });
+
+      await controller(req, res, next);
+
+      expect(next).toHaveBeenCalledWith({
+        status: 400,
+        message: 'Cannot update'
+      });
+    });
+  });
+
+  describe('deleteCardController', () => {
+    it('should return 204 when deleteCardLogic succeeds', async () => {
+      req.params.id = '1';
+      const deleteCardLogic = jest.fn().mockResolvedValue(Either.Right(null));
+      const controller = makeDeleteCardController({ deleteCardLogic });
+
+      await controller(req, res, next);
+
+      expect(deleteCardLogic).toHaveBeenCalledWith('1');
+      expect(res.status).toHaveBeenCalledWith(204);
+      expect(res.send).toHaveBeenCalled();
+    });
+
+    it('should call next with error when deleteCardLogic fails', async () => {
+      const error = { status: 404, message: 'Card not found' };
+      req.params.id = '1';
+      const deleteCardLogic = jest.fn().mockResolvedValue(Either.Left(error));
+      const controller = makeDeleteCardController({ deleteCardLogic });
+
+      await controller(req, res, next);
+
+      expect(next).toHaveBeenCalledWith({
+        status: 404,
+        message: 'Card not found'
+      });
+    });
+  });
+});

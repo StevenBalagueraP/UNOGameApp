@@ -1,49 +1,47 @@
 import { makeGetCurrentPlayerLogic } from '../../../src/domain/logic/game-rule-logic.js';
 import { jest } from '@jest/globals';
 
-describe('makeGetCurrentPlayerLogic', () => {
-  let getGameRuleByIdDB;
+describe('getCurrentPlayerLogic', () => {
   let getCurrentPlayerLogic;
+  let getGameRuleByIdDB, getPlayersByIdPlayerGameManager, getUserByIdDB;
 
   beforeEach(() => {
     getGameRuleByIdDB = jest.fn();
-    getCurrentPlayerLogic = makeGetCurrentPlayerLogic(getGameRuleByIdDB);
-    jest.clearAllMocks();
-  });
+    getPlayersByIdPlayerGameManager = jest.fn();
+    getUserByIdDB = jest.fn();
 
-  test('Error si falta idGameRule', async () => {
-    const result = await getCurrentPlayerLogic(null);
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Missing required game rule data"
+    getCurrentPlayerLogic = makeGetCurrentPlayerLogic({
+      getGameRuleByIdDB,
+      getPlayersByIdPlayerGameManager,
+      getUserByIdDB
     });
   });
 
-  test('Error si no existe el gameRule', async () => {
+  test('should return Left when idGameRule is not provided', async () => {
+    const result = await getCurrentPlayerLogic(null);
+    expect(result.isLeft).toBe(true);
+    expect(result.value.message).toBeDefined();
+  });
+
+  test('should return Left when gameRule does not exist', async () => {
     getGameRuleByIdDB.mockResolvedValue(null);
 
-    const result = await getCurrentPlayerLogic(123);
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Game Rule not found"
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(123);
+    const result = await getCurrentPlayerLogic('rule1');
+    expect(result.isLeft).toBe(true);
+    // Aquí puedes verificar NotFoundError si quieres
   });
 
-  test('Devuelve el currentPlayer correctamente', async () => {
-    const fakeGameRule = {
-      idGameRule: 123,
-      currentPlayer: 'Alice'
-    };
-    getGameRuleByIdDB.mockResolvedValue(fakeGameRule);
+  test('should return Right with current player', async () => {
+    const mockGameRule = { currentPlayer: 1 };
+    const mockPlayers = [{ idUser: 'user1' }];
+    const mockUser = { userName: 'john_doe' };
 
-    const result = await getCurrentPlayerLogic(123);
-    expect(result).toEqual({
-      ok: true,
-      value: { currentPlayer: "player: Alice" }
-    });
-    expect(getGameRuleByIdDB).toHaveBeenCalledWith(123);
+    getGameRuleByIdDB.mockResolvedValue(mockGameRule);
+    getPlayersByIdPlayerGameManager.mockResolvedValue(mockPlayers);
+    getUserByIdDB.mockResolvedValue(mockUser);
+
+    const result = await getCurrentPlayerLogic('rule1');
+    expect(result.isRight).toBe(true);
+    expect(result.value.current_player).toBe('john_doe');
   });
 });

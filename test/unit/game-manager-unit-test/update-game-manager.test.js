@@ -1,41 +1,55 @@
 import { makeUpdateGameManagerByIdLogic } from '../../../src/domain/logic/game-manager-logic.js';
+import { CredentialError } from '../../../src/domain/error/credential-errors.js';
+import { ServerError } from '../../../src/domain/error/general-errors.js';
 import { jest } from '@jest/globals';
 
-describe('updateGameManagerByIdLogic', () => {
-  test('debe retornar 400 si faltan datos o ID', async () => {
-    const updateGameManagerById = jest.fn();
-    const updateLogic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+describe('makeUpdateGameManagerByIdLogic', () => {
+  let updateGameManagerById;
 
-    const result = await updateLogic(null, {});
-
-    expect(result).toEqual({
-      ok: false,
-      status: 400,
-      message: "Game Manager ID and data are required"
-    });
+  beforeEach(() => {
+    updateGameManagerById = jest.fn();
   });
 
-  test('debe retornar 404 si el game manager no existe', async () => {
-    const updateGameManagerById = jest.fn().mockResolvedValue(null);
-    const updateLogic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
-
+  test('should return CredentialError if id is missing', async () => {
+    const logic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
     const data = { title: 'UNO', status: 'active', maxPlayers: 4 };
-    const result = await updateLogic('123', data);
+    const result = await logic(null, data);
 
-    expect(result).toEqual({
-      ok: false,
-      status: 404,
-      message: "Game Manager with id 123 not found"
-    });
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(CredentialError({ id: null, ...data }));
   });
 
-  test('debe retornar el game manager actualizado', async () => {
-    const updated = { id: '123', title: 'UNO', status: 'active', maxPlayers: 4 };
-    const updateGameManagerById = jest.fn().mockResolvedValue(updated);
-    const updateLogic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+  test('should return CredentialError if data is invalid', async () => {
+    const logic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+    const invalidData = { title: 'UNO' }; // faltan campos obligatorios
+    const result = await logic('123', invalidData);
 
-    const result = await updateLogic('123', updated);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(CredentialError({ id: '123', ...invalidData }));
+  });
 
-    expect(result).toEqual({ ok: true, value: updated });
+  test('should return ServerError if update fails', async () => {
+    const logic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+    const data = { title: 'UNO', status: 'active', maxPlayers: 4 };
+    updateGameManagerById.mockResolvedValue(null); 
+
+    const result = await logic('123', data);
+
+    expect(updateGameManagerById).toHaveBeenCalledWith('123', data);
+    expect(result.isLeft).toBe(true);
+    expect(result.value).toEqual(ServerError("Game Manager", { id: '123', ...data }));
+  });
+
+  test('should return updated game manager if update succeeds', async () => {
+    const logic = makeUpdateGameManagerByIdLogic(updateGameManagerById);
+    const updatedGame = { id: '123', title: 'UNO', status: 'active', maxPlayers: 4 };
+    const data = { title: 'UNO', status: 'active', maxPlayers: 4 };
+    updateGameManagerById.mockResolvedValue(updatedGame);
+
+    const result = await logic('123', data);
+
+    expect(updateGameManagerById).toHaveBeenCalledWith('123', data);
+    expect(result.isRight).toBe(true);
+    expect(result.value).toEqual(updatedGame);
   });
 });

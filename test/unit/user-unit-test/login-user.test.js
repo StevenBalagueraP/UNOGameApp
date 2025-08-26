@@ -1,73 +1,90 @@
 import { jest } from '@jest/globals';
 
-jest.unstable_mockModule('bcrypt', () => ({
-  default: { compare: jest.fn() },
-  compare: jest.fn()
-}));
-
-jest.unstable_mockModule(
-  '../../../src/infrastructure/services/jwt-service.js',
+const passwordModule = await jest.unstable_mockModule(
+  '../../../src/domain/utils/hash-password.js',
   () => ({
-    generateToken: jest.fn(() => 'fake.jwt.token')
+    makeHashPasswordLogic: jest.fn(async (password) => 'hashed-' + password),
+    comparePassword: jest.fn(async (dataPassword, userPassword) =>
+      dataPassword === 'correctPassword' && userPassword === 'hashed-correctPassword'
+    ),
   })
 );
 
-const { default: bcrypt } = await import('bcrypt'); 
 const { makeLoginUserLogic } = await import('../../../src/domain/logic/user-logic.js');
 
-describe('makeLoginUserLogic', () => {
-  let getUserByUserNameDB;
-  let loginUserLogic;
-
-  beforeEach(() => {
-    getUserByUserNameDB = jest.fn();
-    loginUserLogic = makeLoginUserLogic({ getUserByUserNameDB });
-    jest.clearAllMocks();
+describe('Login User Logic', () => {
+  const loginUserLogic = makeLoginUserLogic({
+    getUserByUserNameDB: jest.fn(async (username) => {
+      if (username === 'existingUser') {
+        return {
+          username: 'existingUser',
+          password: 'hashed-correctPassword',
+        };
+      }
+      return null; 
+    }),
   });
 
-  test('Falla si faltan campos requeridos', async () => {
-    const res = await loginUserLogic({ userName: '', password: '' });
-    expect(res).toEqual({
-      ok: false,
-      status: 400,
-      message: "Missing required fields: username or password"
+  test('should return Right(user) if credentials are correct', async () => {
+    const result = await loginUserLogic({
+      userName: 'existingUser',
+      password: 'correctPassword',
     });
+
+    expect(result.isRight).toBe(true);
+    expect(result.isLeft).toBe(false);
+    expect(result.value.access_token).toBeDefined();
   });
 
-  test('Falla si el usuario no existe', async () => {
-    getUserByUserNameDB.mockResolvedValue(null);
-    const res = await loginUserLogic({ userName: 'john', password: '1234' });
-    expect(res).toEqual({
-      ok: false,
-      status: 404,
-      message: "User not found"
+  test('should return Left(UserNotFoundError) if user does not exist', async () => {
+    const result = await loginUserLogic({
+      userName: 'nonExistingUser',
+      password: 'anyPassword',
     });
+
+    expect(result.isLeft).toBe(true);
+    expect(result.isRight).toBe(false);
+    expect(result.value.type).toBe('UserNotFoundError');
+    expect(result.value.status).toBe(404);
+    expect(result.value.value.userName).toBe('nonExistingUser');
   });
 
-  test('Falla si la contraseña es inválida', async () => {
-    getUserByUserNameDB.mockResolvedValue({ userName: 'john', password: 'hashedpass' });
-    bcrypt.compare.mockResolvedValue(false);
-
-    const res = await loginUserLogic({ userName: 'john', password: 'wrongpass' });
-    expect(res).toEqual({
-      ok: false,
-      status: 401,
-      message: "Invalid password"
+  test('should return Left(InvalidPasswordError) if password is wrong', async () => {
+    const result = await loginUserLogic({
+      userName: 'existingUser',
+      password: 'wrongPassword',
     });
+
+    expect(result.isLeft).toBe(true);
+    expect(result.isRight).toBe(false);
+    expect(result.value.type).toBe('InvalidPasswordError');
+    expect(result.value.status).toBe(401);
+    expect(result.value.value.userName).toBe('existingUser');
   });
 
-  test('Login exitoso devuelve token', async () => {
-    getUserByUserNameDB.mockResolvedValue({
-      idUser: 1,
-      userName: 'john',
-      email: 'john@example.com',
-      password: 'hashedpass'
+  test('should return Left(CredentialError) if password is empty', async () => {
+    const result = await loginUserLogic({
+      userName: 'existingUser',
+      password: '',
     });
-    bcrypt.compare.mockResolvedValue(true);
 
-    const res = await loginUserLogic({ userName: 'john', password: '1234' });
+    expect(result.isLeft).toBe(true);
+    expect(result.isRight).toBe(false);
+    expect(result.value.type).toBe('CredentialError');
+    expect(result.value.status).toBe(400); 
+    expect(result.value.value.userName).toBe('existingUser');
+  });
 
-    expect(res.ok).toBe(true);
-    expect(res.access_token).toBe('fake.jwt.token');
+  test('should return Left(CredentialError) if password is null', async () => {
+    const result = await loginUserLogic({
+      userName: 'existingUser',
+      password: null,
+    });
+
+    expect(result.isLeft).toBe(true);
+    expect(result.isRight).toBe(false);
+    expect(result.value.type).toBe('CredentialError');
+    expect(result.value.status).toBe(400); 
+    expect(result.value.value.userName).toBe('existingUser');
   });
 });

@@ -3,13 +3,14 @@ import { makeCreateScoreLogic, makeGetScoreByIdLogic, makeUpdateScoreByIdLogic, 
 import { makeCreateScoreController, makeGetScoreByIdController, makeUpdateScoreByIdController, makeDeleteScoreByIdController, makeGetScoresByIdGameRuleController } from '../controllers/score-controller.js';
 import { getUsersByIdsDB } from '../../infrastructure/services/user-db-service.js';
 import { authenticateToken } from "../middlewares/auth-middleware.js";
+import { validateData } from "../../domain/utils/validate-data.js";
 import { Router } from 'express';
 
 const scoreRoutes = Router();
 
-const createScoreLogic = makeCreateScoreLogic({ createScoreDB });
+const createScoreLogic = makeCreateScoreLogic({ createScoreDB, validateData });
 const getScoreByIdLogic = makeGetScoreByIdLogic({ getScoreByIdDB });
-const updateScoreByIdLogic = makeUpdateScoreByIdLogic({ updateScoreById });
+const updateScoreByIdLogic = makeUpdateScoreByIdLogic({ updateScoreById, validateData });
 const deleteScoreByIdLogic = makeDeleteScoreByIdLogic({ deleteScoreById, getScoreByIdDB });
 const getScoresByIdGameRuleLogic = makeGetScoresByIdGameRuleLogic({ getScoresByIdGameRule, getUsersByIdsDB });
 

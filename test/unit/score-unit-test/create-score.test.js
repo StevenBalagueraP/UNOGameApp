@@ -1,40 +1,50 @@
-import { makeCreateScoreLogic } from '../../../src/domain/logic/score-logic.js';
-import { jest } from '@jest/globals';
+import { makeCreateScoreLogic } from "../../../src/domain/logic/score-logic.js";
+import { CredentialError } from "../../../src/domain/error/credential-errors.js";
+import { ServerError } from "../../../src/domain/error/general-errors.js";
+import { jest } from "@jest/globals";
 
-describe('Crear un score historico', () => {
-    test('debe retornar 400 si faltan datos requeridos', async () => {
-        const createScoreDB = jest.fn();
-        const createScoreLogic = makeCreateScoreLogic({ createScoreDB });
+describe("createScoreLogic", () => {
+  const data = { points: 100, playerId: 1 }; // ejemplo de score
+  const SCORE_REQUIRED_FIELDS = ["points", "playerId"]; // según tu lógica
+  const mockValidateData = jest.fn(() => true); // siempre pasa
 
-        const result = await createScoreLogic({ score: 100, idUser: 1 }); 
-        expect(result).toEqual({
-            ok: false,
-            status: 400,
-            message: "Missing required score data"
-        });
-    });
-});
+  it("should return Either.Right when createScoreDB succeeds", async () => {
+    const createScoreDB = jest.fn().mockResolvedValue({ id: 1, ...data });
+    const createScoreLogic = makeCreateScoreLogic({ createScoreDB, validateData: mockValidateData });
 
-describe('Crear un score historico', () => {
-    test('debe crear el score exitosamente', async () => {
-        const mockScore = { id: 1, score: 100, idUser: 1, idGameRule: 1 };
-        const createScoreDB = jest.fn().mockResolvedValue(mockScore);
-        const createScoreLogic = makeCreateScoreLogic({ createScoreDB });
+    const result = await createScoreLogic(data);
 
-        const result = await createScoreLogic(mockScore);
-        expect(result).toEqual({ ok: true, value: mockScore });
-        expect(createScoreDB).toHaveBeenCalledWith(mockScore);
-    });
-});
+    expect(createScoreDB).toHaveBeenCalledWith(data);
+    expect(result.isRight).toBe(true);
+    expect(result.getOrElse(null)).toEqual({ id: 1, ...data });
+  });
 
-describe('Crear un score historico', () => {
-    test('debe pasar datos correctos al servicio de DB', async () => {
-        const createScoreDB = jest.fn().mockResolvedValue({ success: true });
-        const createScoreLogic = makeCreateScoreLogic({ createScoreDB });
+  it("should return Either.Left with ServerError when createScoreDB returns falsy", async () => {
+    const createScoreDB = jest.fn().mockResolvedValue(null);
+    const createScoreLogic = makeCreateScoreLogic({ createScoreDB, validateData: mockValidateData });
 
-        const input = { score: 100, idUser: 1, idGameRule: 1 };
-        await createScoreLogic(input);
+    const result = await createScoreLogic(data);
 
-        expect(createScoreDB).toHaveBeenCalledWith(input);
-    });
+    expect(createScoreDB).toHaveBeenCalledWith(data);
+    expect(result.isLeft).toBe(true);
+    expect(result.fold(
+      (err) => err,
+      () => null
+    )).toEqual(ServerError("Score", data));
+  });
+
+  it("should return Either.Left with CredentialError when validation fails", async () => {
+    const createScoreDB = jest.fn(); // no se llama
+    const invalidValidateData = jest.fn(() => false);
+    const createScoreLogic = makeCreateScoreLogic({ createScoreDB, validateData: invalidValidateData });
+
+    const result = await createScoreLogic(data);
+
+    expect(createScoreDB).not.toHaveBeenCalled();
+    expect(result.isLeft).toBe(true);
+    expect(result.fold(
+      (err) => err,
+      () => null
+    )).toEqual(CredentialError(data));
+  });
 });

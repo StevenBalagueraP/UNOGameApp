@@ -1,4 +1,4 @@
-import { Either, Maybe } from '../../../src/domain/logic/monad-logic.js';
+import { Either, Maybe } from '../../../src/domain/utils/monad-logic.js';
 import { jest } from '@jest/globals';
 
 describe('Either', () => {

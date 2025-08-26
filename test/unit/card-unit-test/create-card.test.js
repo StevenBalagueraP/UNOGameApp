@@ -1,11 +1,10 @@
 import { jest } from '@jest/globals';
-import { CARD_REQUIRED_FIELDS } from "../../../src/domain/constants/required-fields.js";
+import { CARD_REQUIRED_FIELDS } from "../../../src/domain/utils/constants/required-fields.js";
 
 const mockValidateData = jest.fn();
 const mockCreateCardDB = jest.fn();
 
-// sobreescribimos validateData solo en este test
-jest.unstable_mockModule("../../../src/domain/logic/validateData.js", () => ({
+jest.unstable_mockModule("../../../src/domain/utils/validate-data.js", () => ({
   validateData: mockValidateData,
 }));
 
@@ -13,7 +12,7 @@ describe("makeCreateCardLogic", () => {
   let createCardLogic;
 
   beforeEach(async () => {
-    jest.resetModules(); // limpia los imports entre tests
+    jest.resetModules(); 
     const { makeCreateCardLogic } = await import("../../../src/domain/logic/card-logic.js");
     createCardLogic = makeCreateCardLogic({ createCardDB: mockCreateCardDB });
   });
