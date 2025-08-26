@@ -28,3 +28,12 @@ export async function deleteUserCardByIdDB(data){
         where: data
     });
 }
+
+export async function getUserCardsByUserAndRuleDB(idUser, idGameRule) {
+    return await userCardModel.findAll({
+        where: {
+            idUser: idUser,
+            idGameRule: idGameRule
+        }
+    });
+}

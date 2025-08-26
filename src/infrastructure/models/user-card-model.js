@@ -8,13 +8,24 @@ const userCardModel = sequelize.define("userCard", {
         autoIncrement: true,
         field: 'idUserCard',
     },
-    idPlayerGameManager: {
+    idUser: {
         type: DataTypes.INTEGER,
         allowNull: false,
-        field: 'idPlayerGameManager',
+        field: 'idUser',
         references: {
-            model: 'playerGameManager', 
-            key: 'idPlayerGameManager',
+            model: 'user', 
+            key: 'idUser',
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE',
+    },
+    idGameRule: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        field: 'idGameRule',
+        references: {
+            model: 'gameRule', 
+            key: 'idGameRule',
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
