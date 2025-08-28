@@ -37,3 +37,15 @@ export async function getUserCardsByUserAndRuleDB(idUser, idGameRule) {
         }
     });
 }
+
+export async function getUserCardsByIdGameRule(idGameRule) {
+    return await userCardModel.findAll({
+        where: {
+            idGameRule: idGameRule
+        }
+    });
+}
+
+export async function addCardToPlayerHand(data) {
+    return await userCardModel.create(data);
+}

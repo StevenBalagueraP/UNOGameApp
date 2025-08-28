@@ -10,7 +10,7 @@ const turnHistoryModel = sequelize.define("turnHistory", {
     },
     idCard: {
         type: DataTypes.INTEGER,
-        allowNull: false,
+        allowNull: true,
         field: 'idCard',
         references: {
             model: 'card', 
