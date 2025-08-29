@@ -1,10 +1,10 @@
-import { CredentialError } from "../error/credential-errors.js";
-import { NotFoundError, ServerError } from "../error/general-errors.js";
-import { Either } from "../utils/monad-logic.js";
-import { validateData } from "../utils/validate-data.js";
-import { SPECIAL_VALUE_CARDS_FIELDS } from "../utils/constants/required-fields.js";
-import { getCountCardOcurrences } from "../utils/count-card-ocurrences.js";
-import { drawAvailableCard } from "../utils/draw-available-card.js";
+import { CredentialError } from "../../error/credential-errors.js";
+import { NotFoundError, ServerError } from "../../error/general-errors.js";
+import { Either } from "../../utils/monad-logic.js";
+import { validateData } from "../../utils/validate-data.js";
+import { SPECIAL_VALUE_CARDS_FIELDS } from "../../utils/constants/required-fields.js";
+import { getCountCardOcurrences } from "../../utils/count-card-ocurrences.js";
+import { drawAvailableCard } from "../../utils/draw-available-card.js";
 
 export function makeDrawACardFromDeckLogic({ getUserByUserNameDB, getAllCardsDB, getAllDiscardedCardsDB, getUserCardsByIdGameRule, addTurnHistoryDB, addCardToPlayerHand, getUserCardsByUserAndRuleDB, getTopDiscardedCardDB, getCardByIdDB }) {
     return async function drawACardFromDeckLogic(data) {

@@ -13,3 +13,14 @@ export async function patchStatusGameRuleDB(id, status) {
     return await getGameRuleByIdDB(id);
 }
 
+export async function patchCurrentPlayerGameRule(idGameRule){
+    return await gameRuleModel.update({ currentPlayer: 1 }, { where: { idGameRule: idGameRule } });
+}
+
+export async function incrementCurrentPlayerIndex(idGameRule){
+    await gameRuleModel.increment('currentPlayer', {
+        by: 1, 
+        where: { idGameRule: idGameRule } 
+      });
+}
+

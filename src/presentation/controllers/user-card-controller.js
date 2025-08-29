@@ -72,11 +72,11 @@ export function makeSayUNOController({ sayUNOLogic }){
   }
 }
 
-export function makeChallengeUnoController({ challengeUnoLogic }) {
-    return async function challengeUnoController(req, res, next) {
+export function makeChallengeAnotherPlayerController({ challengeAnotherPlayerLogic }) {
+    return async function challengeAnotherPlayerController(req, res, next) {
       const data = req.body;
   
-      const result = await challengeUnoLogic(data);
+      const result = await challengeAnotherPlayerLogic(data);
   
       if (result.isLeft) {
         const error = result.value;
