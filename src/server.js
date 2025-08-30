@@ -10,7 +10,9 @@ import gameRuleRoutes from './presentation/routes/game-rule-route.js';
 import playerGameManagerRoutes from './presentation/routes/player-game-manager-route.js';
 import discardPileRoutes from './presentation/routes/discard-pile-route.js'
 import userCardRoutes from './presentation/routes/user-card-route.js';
+import trackingRoute from './presentation/routes/tracking-route.js'; 
 import errorHandler from './presentation/middlewares/error-handler.js';
+import { trackingMiddleware } from './presentation/middlewares/trackingMiddleware.js';
 // import { cacheLRUMiddleware } from './presentation/middlewares/cacheLRUMiddleware.js';
 dotenv.config();
 
@@ -20,6 +22,7 @@ const PORT = process.env.PORT || 3000;
 
 const app = express();
 app.use(express.json());
+app.use(trackingMiddleware);
 //app.use(cacheLRUMiddleware)
 app.get('/', (req, res) => {
   res.send('Hello World!');
@@ -35,6 +38,7 @@ app.use('/api', gameRuleRoutes);
 app.use('/api', playerGameManagerRoutes);
 app.use('/api', discardPileRoutes);
 app.use('/api', userCardRoutes);
+app.use('/api', trackingRoute);
 app.use(errorHandler);
 
 
