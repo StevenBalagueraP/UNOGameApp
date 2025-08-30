@@ -10,9 +10,9 @@ import gameRuleRoutes from './presentation/routes/game-rule-route.js';
 import playerGameManagerRoutes from './presentation/routes/player-game-manager-route.js';
 import discardPileRoutes from './presentation/routes/discard-pile-route.js'
 import userCardRoutes from './presentation/routes/user-card-route.js';
-import trackingRoute from './presentation/routes/tracking-route.js'; 
+import trackingRoute from './presentation/routes/request-tracking-route.js'; 
 import errorHandler from './presentation/middlewares/error-handler.js';
-import { trackingMiddleware } from './presentation/middlewares/trackingMiddleware.js';
+import { trackingMiddleware } from './presentation/middlewares/request-tracking-middleware.js';
 // import { cacheLRUMiddleware } from './presentation/middlewares/cacheLRUMiddleware.js';
 dotenv.config();
 

@@ -1,4 +1,4 @@
-import requestTrackingModel from "../../infrastructure/models/tracking-log-model.js";
+import requestTrackingModel from "../../infrastructure/models/request-tracking-model.js";
 
 export function trackingMiddleware(req, res, next) {
     const start = Date.now();

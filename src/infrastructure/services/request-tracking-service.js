@@ -1,4 +1,4 @@
-import requestTrackingModel from "../../infrastructure/models/tracking-log-model.js";
+import requestTrackingModel from "../models/request-tracking-model.js";
 
 export async function getAllRequestLogsDB() {
     return await requestTrackingModel.findAll({ raw: true });

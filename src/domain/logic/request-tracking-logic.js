@@ -1,7 +1,6 @@
-import { Either } from "../../domain/utils/monad-logic.js";
+import { Either } from "../utils/monad-logic.js";
 import { ServerError, NotFoundError } from "../error/general-errors.js";
 
-// 1. Total requests con breakdown
 export function makeGetRequestsStatsLogic({ getAllRequestLogsDB }) {
   return async function getRequestsStatsLogic() {
     try {
@@ -29,7 +28,6 @@ export function makeGetRequestsStatsLogic({ getAllRequestLogsDB }) {
   };
 }
 
-// 2. Response times avg, min, max
 export function makeGetResponseTimesLogic({ getAllRequestLogsDB }) {
   return async function getResponseTimesLogic() {
     try {
@@ -64,7 +62,6 @@ export function makeGetResponseTimesLogic({ getAllRequestLogsDB }) {
   };
 }
 
-// 3. Status codes count
 export function makeGetStatusCodesStatsLogic({ getAllRequestLogsDB }) {
   return async function getStatusCodesStatsLogic() {
     try {
@@ -87,7 +84,6 @@ export function makeGetStatusCodesStatsLogic({ getAllRequestLogsDB }) {
   };
 }
 
-// 4. Most popular endpoints
 export function makeGetPopularEndpointsLogic({ getAllRequestLogsDB }) {
   return async function getPopularEndpointsLogic() {
     try {
