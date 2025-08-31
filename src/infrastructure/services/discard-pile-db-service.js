@@ -11,3 +11,10 @@ export async function getTopDiscardedCardDB(idGameRule) {
         order: [['createdAt', 'DESC']],
     });
 }
+
+export async function getAllDiscardedCardsDB(idGameRule) {
+    return await discardPileModel.findAll({
+        where: { idGameRule },
+        order: [['createdAt', 'DESC']],
+    });
+}

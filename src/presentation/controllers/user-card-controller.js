@@ -56,11 +56,27 @@ export function makeDrawACardFromDeckController({ drawACardFromDeckLogic }){
     }
 }
 
-export function makeSayUnoController({ sayUnoLogic }) {
-    return async function sayUnoController(req, res, next) {
+export function makeSayUNOController({ sayUNOLogic }){
+  return async function sayUNOController(req, res, next) {
+      const data = req.body;
+      const result = await sayUNOLogic(data);
+      if ( result.isLeft){
+        const error = result.value;
+        return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+        });
+      }
+      return res.status(200).json(result.value);
+  }
+}
+
+export function makeChallengeAnotherPlayerController({ challengeAnotherPlayerLogic }) {
+    return async function challengeAnotherPlayerController(req, res, next) {
       const data = req.body;
   
-      const result = await sayUnoLogic(data);
+      const result = await challengeAnotherPlayerLogic(data);
   
       if (result.isLeft) {
         const error = result.value;
@@ -76,51 +92,29 @@ export function makeSayUnoController({ sayUnoLogic }) {
     };
   }
 
-export function makeChallengeUnoController({ challengeUnoLogic }) {
-    return async function challengeUnoController(req, res, next) {
+export function makePlayOrDrawACardController({ playOrDrawACardLogic }){
+  return async function playOrDrawACardController(req, res, next) {
       const data = req.body;
-  
-      const result = await challengeUnoLogic(data);
-  
-      if (result.isLeft) {
-        const error = result.value;
-        return next({
-          status: error.status,
-          message: error.message,
-          value: error.value
-        });
-      }
-  
-      const response = result.value;
-      return res.status(200).json(response);
-    };
-  }
 
-export function makeEndTurnController({ endTurnLogic }) {
-    return async function endTurnController(req, res, next) {
-      const data = req.body;
-  
-      const result = await endTurnLogic(data);
-  
-      if (result.isLeft) {
-        const error = result.value;
-        return next({
-          status: error.status,
-          message: error.message,
-          value: error.value
-        });
-      }
-  
-      const response = result.value;
-      return res.status(200).json(response);
-    };
-  }
+      const result = await playOrDrawACardLogic(data);
 
-export function makeEndGameController({ endGameLogic }) {
-    return async function endGameController(req, res, next) {
-      const data = req.body;
+      if (result.isLeft){
+        const error = result.value;
+        return next({
+          status: error.status,
+          message: error.message,
+          value: error.value
+        });
+      }
+      return res.status(200).json(result.value);
+  }
+}
+
+export function makeVerifyGameOverController({ verifyGameOverLogic }){
+    return async function verifyGameOverController(req, res, next) {
+      const data = req.body; 
   
-      const result = await endGameLogic(data);
+      const result = await verifyGameOverLogic(data);
   
       if (result.isLeft) {
         const error = result.value;
@@ -131,10 +125,9 @@ export function makeEndGameController({ endGameLogic }) {
         });
       }
   
-      const response = result.value;
-      return res.status(200).json(response);
-    };
-  }
+      return res.status(200).json(result.value);
+    }
+}
   
   export function makeGetGameStatusController({ getGameStatusLogic }) {
     return async function getGameStatusController(req, res, next) {

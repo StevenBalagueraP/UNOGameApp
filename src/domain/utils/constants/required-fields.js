@@ -9,3 +9,7 @@ export const REGISTER_USER_REQUIRED_FIELDS = ["userName", "password", "email"];
 export const LOGIN_USER_REQUIRED_FIELDS = ["userName", "password"];
 export const USER_CARD_REQUIRED_FIELDS = ["players", "cardsPerPlayer"];
 export const USER_CARD_PLAYED_REQUIRED_FIELDS = ["player", "cardPlayed", "idGameRule"];
+export const SPECIAL_VALUE_CARDS_FIELDS = ["Wild Draw Four", "Wild"];
+export const CHALLENGE_ANOTHER_PLAYER = ["challenger", "challengedPlayer", "idGameRule"];
+export const PLAY_DRAW_CARD_REQUIRED_FIELDS =  ["player", "action", "idGameRule"];
+export const VERIFY_GAME_OVER_REQUIRED_FIELDS = ["player", "idGameRule"];

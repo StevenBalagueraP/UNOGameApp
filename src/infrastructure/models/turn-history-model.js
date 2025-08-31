@@ -2,11 +2,22 @@ import { DataTypes } from "sequelize";
 import { sequelize } from "../database/sequelize.js";
 
 const turnHistoryModel = sequelize.define("turnHistory", {
-    idTurnHistory: {
+    idTurnHistoryModel: {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-        field: 'idTurnHistory',
+        field: 'idTurnHistoryModel',
+    },
+    idCard: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+        field: 'idCard',
+        references: {
+            model: 'card', 
+            key: 'idCard',
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE',
     },
     idUser: {
         type: DataTypes.INTEGER,
@@ -17,15 +28,24 @@ const turnHistoryModel = sequelize.define("turnHistory", {
             key: 'idUser',
         },
     },
+    idGameRule: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        field: 'idGameRule',
+        references: {
+            model: 'gameRule', 
+            key: 'idGameRule',
+        },
+    },
     action: {
         type: DataTypes.STRING,
         allowNull: false,
         field: 'action',
-    },
+    }
 },
 {
     tableName: 'turnHistory',
-    timestamps: true,
+    timestamps: false,
 });
 
 export default turnHistoryModel;

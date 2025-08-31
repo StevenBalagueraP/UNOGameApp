@@ -15,3 +15,37 @@ export async function getUserCardByIdPlayerGameManagerDB(idPlayerGameManager) {
         }
     });
 }
+
+export async function getUserCardsByidsDB(ids) {
+    return await userCardModel.findAll({
+        where: { idUserCard: ids },
+        raw: true
+    });
+}
+
+export async function deleteUserCardByIdDB(data){
+    return await userCardModel.destroy({
+        where: data
+    });
+}
+
+export async function getUserCardsByUserAndRuleDB(idUser, idGameRule) {
+    return await userCardModel.findAll({
+        where: {
+            idUser: idUser,
+            idGameRule: idGameRule
+        }
+    });
+}
+
+export async function getUserCardsByIdGameRule(idGameRule) {
+    return await userCardModel.findAll({
+        where: {
+            idGameRule: idGameRule
+        }
+    });
+}
+
+export async function addCardToPlayerHand(data) {
+    return await userCardModel.create(data);
+}

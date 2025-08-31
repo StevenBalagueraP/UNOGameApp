@@ -36,3 +36,12 @@ export async function getCardsByIdUserPlayerGameManager(idUser, idGameRule) {
         }
     });
 }
+
+export async function getCardByIdUserPlayerGameManager(idUser, idGameRule) {
+    return await playerGameManagerModel.findOne({
+        where: {
+            idUser: idUser,
+            idGameRule: idGameRule
+        }
+    });
+}

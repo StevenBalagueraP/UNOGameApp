@@ -5,7 +5,6 @@ import { getPlayersByIdPlayerGameManager } from '../../infrastructure/services/p
 import { getUserByIdDB } from '../../infrastructure/services/user-db-service.js';
 import { authenticateToken } from "../middlewares/auth-middleware.js";
 import { Router } from 'express';
-
 const gameRuleRoutes = Router();
 
 const createGameRuleLogic = makeCreateGameRuleLogic(createGameRuleDB);
@@ -14,6 +13,7 @@ const getCurrentPlayerLogic = makeGetCurrentPlayerLogic({ getGameRuleByIdDB, get
 const createGameRuleController = makeCreateGameRuleController({ createGameRuleLogic });
 const getGameStatusController = makeGetGameStatusController({ getGameStatusLogic });
 const getCurrentPlayerController = makeGetCurrentPlayerController({ getCurrentPlayerLogic });
+
 
 gameRuleRoutes.post('/game-rule', authenticateToken, createGameRuleController);
 gameRuleRoutes.get('/game-rule/status/:id', authenticateToken, getGameStatusController);
