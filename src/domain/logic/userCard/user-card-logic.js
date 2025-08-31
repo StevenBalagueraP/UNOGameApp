@@ -53,27 +53,6 @@ export function makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUs
     const idUser = user.idUser;
     const idCard = card.idCard;
 
-    // 6. Registrar turno en el historial
-    const addTurnInHistory = await addTurnHistoryDB({
-      idCard, idUser, idGameRule, action: `Played ${cardPlayed}`
-    });
-    if (!addTurnInHistory){
-      return Either.Left(ServerError("Turn History", {idCard, idUser, idGameRule, action: `Played ${cardPlayed}`}));
-    }
-
-    // 7. Eliminar carta de la mano (ahora con idUser + idGameRule)
-    const deleteUserCard = await deleteUserCardByIdDB({ idUser, idGameRule, idCard });
-    if (!deleteUserCard) {
-      return Either.Left(ServerError("User Card", { idUser, idGameRule, idCard }));
-    }
-
-    // 8. Agregar carta a la pila de descartes
-    const addCardInDiscardPile = await createDiscardPileDB({ idGameRule, idUser, idCard });
-    if (!addCardInDiscardPile) {
-      return Either.Left(ServerError("Discard Pile", { idGameRule, idUser, idCard }));
-    }
-
-    // 9. Validar jugada:
     const isWild = playedColor === "Wild";
     const matchesColor = playedColor === cardDiscarded.color;
     const matchesValue = playedValue === cardDiscarded.value;
@@ -82,6 +61,25 @@ export function makePlayACardLogic({ getCardByIdDB, getTopDiscardedCardDB, getUs
       return Either.Left({
         message: "Invalid card. Please play a card that matches the top card on the discard pile."
       });
+    }
+    // 6. Registrar turno en el historial
+    const addTurnInHistory = await addTurnHistoryDB({
+      idCard, idUser, idGameRule, action: `Played ${cardPlayed}`
+    });
+    if (!addTurnInHistory){
+      return Either.Left(ServerError("Turn History", {idCard, idUser, idGameRule, action: `Played ${cardPlayed}`}));
+    }
+
+    // 8. Agregar carta a la pila de descartes
+    const addCardInDiscardPile = await createDiscardPileDB({ idGameRule, idUser, idCard });
+    if (!addCardInDiscardPile) {
+      return Either.Left(ServerError("Discard Pile", { idGameRule, idUser, idCard }));
+    }
+
+    // 7. Eliminar carta de la mano (ahora con idUser + idGameRule)
+    const deleteUserCard = await deleteUserCardByIdDB({ idUser, idGameRule, idCard });
+    if (!deleteUserCard) {
+      return Either.Left(ServerError("User Card", { idUser, idGameRule, idCard }));
     }
 
     return Either.Right({

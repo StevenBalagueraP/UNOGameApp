@@ -53,10 +53,8 @@ export function makeDrawACardFromDeckLogic({ getUserByUserNameDB, getAllCardsDB,
         if (!addToHistory){
             Either.Left(ServerError("User Card", cardDrawed.idCard));
         }
-        userMessage = `${user.userName} Maria drew a card from the deck.`
-
+        userMessage = `${user.userName} Maria drew a card from the deck.`;
       }
-  
       return Either.Right({
         userMessage: userMessage,
         cardDrawn: cardNameDrawed,

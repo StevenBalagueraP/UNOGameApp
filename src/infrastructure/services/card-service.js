@@ -27,3 +27,10 @@ export async function deleteCardById(id) {
 export async function getAllCardsDB(){
     return await cardModel.findAll({ raw: true });
 }
+
+export async function getCardByColorAndValueDB(color, value){
+    return await cardModel.findOne({
+        where: { color: color, value: value },
+        raw: true
+    });
+}
