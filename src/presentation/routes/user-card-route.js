@@ -13,10 +13,15 @@ import { makeDrawACardFromDeckLogic } from "../../../src/domain/logic/userCard/d
 import { makePlayOrDrawACardLogic } from '../../domain/logic/userCard/play-draw-card.js';
 import { makeChallengeAnotherPlayerLogic } from '../../domain/logic/userCard/chagenge-another-player.js';
 import { makeVerifyGameOverLogic } from '../../domain/logic/userCard/verify-game-over-logic.js';
+import { makeNextTurnLogic } from '../../domain/logic/userCard/next-turn-logic.js';
 import { makeSayUNOLogic } from "../../domain/logic/userCard/say-uno-logic.js";
+import { makePlaySkipCardLogic } from '../../domain/logic/userCard/skip-card-logic.js';
+import { makePlayReverseCardLogic } from '../../domain/logic/userCard/reverse-card-logic.js';
+import { makeDrawCardLogic } from '../../domain/logic/userCard/draw-card-deck-logic.js';
 
 // Controladores
-import { makePlayOrDrawACardController, makeCreateUserCardController, makePlayACardController, makeDrawACardFromDeckController, makeChallengeAnotherPlayerController, makeGetGameStatusController, makeViewOwnCardsController, makeViewGameHistoryController, makeViewScoresController, makeMultiplayerController, makeSayUNOController, makeVerifyGameOverController } from "../controllers/user-card-controller.js";
+import { makePlayOrDrawACardController, makeCreateUserCardController, makePlayACardController, makeDrawACardFromDeckController, makeChallengeAnotherPlayerController, makeGetGameStatusController, makeViewOwnCardsController, makeViewGameHistoryController, makeViewScoresController, makeMultiplayerController, makeSayUNOController, makeVerifyGameOverController, makeNextTurnController } from "../controllers/user-card-controller.js";
+import { makePlaySkipCardController, makePlayReverseCardController, makeDrawCardController } from '../controllers/user-card-controller.js';
 import { incrementCurrentPlayerIndex } from '../../infrastructure/services/game-rule-db-service.js';
 import { getPlayersByIdPlayerGameManager } from '../../infrastructure/services/player-game-manager-service-db.js';
 import { getGameRuleByIdDB, patchCurrentPlayerGameRule } from '../../infrastructure/services/game-rule-db-service.js';
@@ -29,6 +34,10 @@ const sayUNOLogic = makeSayUNOLogic({ getUserCardsByIdGameRule, getUserByUserNam
 const challengeAnotherPlayerLogic = makeChallengeAnotherPlayerLogic({ getUserByUserNameDB, getUserCardsByUserAndRuleDB, getTurnHistoryByActionDB, getAllCardsDB, getAllDiscardedCardsDB, getUserCardsByIdGameRule, addCardToPlayerHand, incrementCurrentPlayerIndex, getPlayersByIdPlayerGameManager, getGameRuleByIdDB, patchCurrentPlayerGameRule });
 const playOrDrawACardLogic = makePlayOrDrawACardLogic({ getUserByUserNameDB, getCardByIdDB, getCardsByIdDB,  getUserCardsByUserAndRuleDB, getTopDiscardedCardDB, deleteUserCardByIdDB, addTurnHistoryDB, createDiscardPileDB, getAllCardsDB, getAllCardsDB, getUserCardsByIdGameRule, getAllDiscardedCardsDB, addCardToPlayerHand });
 const verifyGameOverLogic = makeVerifyGameOverLogic({ getUserByUserNameDB, getUserCardsByUserAndRuleDB, getUserCardsByIdGameRule });
+const nextTurnLogic = makeNextTurnLogic();
+const playSkipCardLogic = makePlaySkipCardLogic();
+const playReverseCardLogic = makePlayReverseCardLogic();
+const drawCardLogic = makeDrawCardLogic();
 
 const playACardController = makePlayACardController({ playACardLogic });
 const drawACardFromDeckController = makeDrawACardFromDeckController({ drawACardFromDeckLogic });
@@ -37,6 +46,10 @@ const sayUnoController = makeSayUNOController({ sayUNOLogic });
 const challengeAnotherPlayerController = makeChallengeAnotherPlayerController({ challengeAnotherPlayerLogic });
 const playOrDrawACardController = makePlayOrDrawACardController({ playOrDrawACardLogic });
 const verifyGameOverController = makeVerifyGameOverController({ verifyGameOverLogic });
+const nextTurnController = makeNextTurnController({ nextTurnLogic });
+const playSkipCardController = makePlaySkipCardController({ playSkipCardLogic });
+const playReverseCardController = makePlayReverseCardController({ playReverseCardLogic });
+const drawCardController = makeDrawCardController({ drawCardLogic });
 
 const viewOwnCardsLogic = makeViewOwnCardsLogic();
 const getGameStatusLogic = makeGetGameStatusLogic();
@@ -62,5 +75,9 @@ userCardRoutes.get('/game-status', getGameStatusController);
 userCardRoutes.get('/game-history', viewGameHistoryController);
 userCardRoutes.get('/view-scores', viewScoresController);
 userCardRoutes.get('/multiplayer', multiplayerController);
+userCardRoutes.post('/play-card/next-turn', nextTurnController)
+userCardRoutes.post('/play-card/skip-card', playSkipCardController);
+userCardRoutes.post('/play-card/reverse-card', playReverseCardController);
+userCardRoutes.post('/play-card/draw-card', drawCardController)
 
 export default userCardRoutes;

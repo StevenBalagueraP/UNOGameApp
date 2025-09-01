@@ -226,3 +226,77 @@ export function makeMultiplayerController({ multiplayerLogic }) {
         return res.status(200).json(result.value);
     };
 }
+
+export function makeNextTurnController({ nextTurnLogic }) {
+  return async function nextTurnController(req, res, next) {
+    const { players, currentPlayerIndex } = req.body;
+    const result = await nextTurnLogic({ players, currentPlayerIndex });
+
+    if (result.isLeft) {
+      const error = result.value;
+      return next({
+        status: error.status,
+        message: error.message,
+        value: error.value
+      });
+    }
+
+    return res.status(200).json(result.value);
+  };
+}
+
+export function makePlaySkipCardController({ playSkipCardLogic }) {
+  return async function playSkipCardController(req, res, next) {
+    const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
+    const result = await playSkipCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
+
+    if (result.isLeft) {
+      const error = result.value;
+      return next({
+        status: error.status,
+        message: error.message,
+        value: error.value
+      });
+    }
+
+    return res.status(200).json(result.value);
+  };
+}
+
+export function makePlayReverseCardController({ playReverseCardLogic }) {
+  return async function playReverseCardController(req, res, next) {
+    const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
+    const result = await playReverseCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
+
+    if (result.isLeft) {
+      const error = result.value;
+      return next({
+        status: error.status,
+        message: error.message,
+        value: error.value
+      });
+    }
+
+    return res.status(200).json(result.value);
+  };
+}
+
+export function makeDrawCardController({ drawCardLogic }) {
+  return async function drawCardController(req, res, next) {
+    const { playerHand, deck, currentCard } = req.body;
+    const result = await drawCardLogic({ playerHand, deck, currentCard });
+
+    if (result.isLeft) {
+      const error = result.value;
+      return next({
+        status: error.status,
+        message: error.message,
+        value: error.value
+      });
+    }
+
+    return res.status(200).json(result.value);
+  };
+}
+
+
