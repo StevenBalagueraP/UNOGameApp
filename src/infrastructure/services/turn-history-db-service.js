@@ -8,4 +8,9 @@ export async function getTurnHistoryByActionDB(idUser, idGameRule, action) {
       where: { idUser, idGameRule, action }
     });
   }
+export async function getTurnHistoryByIdGameRule(idGameRule){
+  return await turnHistoryModel.findAll({
+    where: { idGameRule: idGameRule }
+  })
+}
   

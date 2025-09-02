@@ -299,4 +299,19 @@ export function makeDrawCardController({ drawCardLogic }) {
   };
 }
 
+export function makeCurrentStatusGameController({ currentStatusGameLogic }){
+  return async function currentStatusGameController(req, res, next){
+      const data = req.body;
+      const result = await currentStatusGameLogic(data);
+      if(result.isLeft){
+        const error = result.value;
+        return next({
+          status: error.status,
+          message: error.message,
+          value: error.value
+        });
+      }
+      res.status(200).json(result.value);
+  }
+}
 
