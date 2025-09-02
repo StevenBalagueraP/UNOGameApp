@@ -7,7 +7,7 @@ import { createDiscardPileDB, getTopDiscardedCardDB, getAllDiscardedCardsDB } fr
 import { addTurnHistoryDB, getTurnHistoryByActionDB, getTurnHistoryByIdGameRule } from "../../infrastructure/services/turn-history-db-service.js";
 
 // Lógica de negocio
-import { makePlayACardLogic, makeViewOwnCardsLogic, makeGetGameStatusLogic, makeViewGameHistoryLogic, makeViewScoresLogic, makeMultiplayerLogic } from "../../domain/logic/userCard/user-card-logic.js";
+import { makePlayACardLogic} from "../../domain/logic/userCard/user-card-logic.js";
 import { makeCreateUserCardLogic } from "../../../src/domain/logic/userCard/create-user-card-logic.js";
 import { makeDrawACardFromDeckLogic } from "../../../src/domain/logic/userCard/draw-a-card-from-deck-logic.js";
 import { makePlayOrDrawACardLogic } from '../../domain/logic/userCard/play-draw-card.js';
@@ -19,10 +19,13 @@ import { makePlaySkipCardLogic } from '../../domain/logic/userCard/skip-card-log
 import { makePlayReverseCardLogic } from '../../domain/logic/userCard/reverse-card-logic.js';
 import { makeDrawCardLogic } from '../../domain/logic/userCard/draw-card-deck-logic.js';
 import { makeCurrentStatusGameLogic } from '../../domain/logic/userCard/current-status-game-logic.js';
+import { makeGetOwnUserCardsLogic } from '../../domain/logic/userCard/get-own-user-cards-logic.js';
+import { makeGameHistoryLogic } from '../../domain/logic/userCard/game-history-logic.js';
+import { makeJoinPlayerToTheGameLogic } from '../../domain/logic/userCard/join-player-to-the-game-logic.js';
 
 // Controladores
-import { makePlayOrDrawACardController, makeCreateUserCardController, makePlayACardController, makeDrawACardFromDeckController, makeChallengeAnotherPlayerController, makeGetGameStatusController, makeViewOwnCardsController, makeViewGameHistoryController, makeViewScoresController, makeMultiplayerController, makeSayUNOController, makeVerifyGameOverController, makeNextTurnController } from "../controllers/user-card-controller.js";
-import { makePlaySkipCardController, makePlayReverseCardController, makeDrawCardController, makeCurrentStatusGameController } from '../controllers/user-card-controller.js';
+import { makePlayOrDrawACardController, makeCreateUserCardController, makePlayACardController, makeDrawACardFromDeckController, makeChallengeAnotherPlayerController, makeSayUNOController, makeVerifyGameOverController, makeNextTurnController } from "../controllers/user-card-controller.js";
+import { makePlaySkipCardController, makePlayReverseCardController, makeDrawCardController, makeCurrentStatusGameController, makeGetOwnUserCardsController, makeGameHistoryController, makeJoinPlayerToTheGameController } from '../controllers/user-card-controller.js';
 import { incrementCurrentPlayerIndex } from '../../infrastructure/services/game-rule-db-service.js';
 import { getPlayersByIdPlayerGameManager } from '../../infrastructure/services/player-game-manager-service-db.js';
 import { getGameRuleByIdDB, patchCurrentPlayerGameRule } from '../../infrastructure/services/game-rule-db-service.js';
@@ -40,6 +43,9 @@ const playSkipCardLogic = makePlaySkipCardLogic();
 const playReverseCardLogic = makePlayReverseCardLogic();
 const drawCardLogic = makeDrawCardLogic();
 const currentStatusGameLogic = makeCurrentStatusGameLogic({ getTopDiscardedCardDB, getGameRuleByIdDB, getUserCardsByIdGameRule, getUserByIdDB, getCardByIdDB, getTurnHistoryByIdGameRule  });
+const getOwnUserCardsLogic = makeGetOwnUserCardsLogic({ getUserByUserNameDB, getUserCardsByUserAndRuleDB, getCardByIdDB, getUserByIdDB });
+const gameHistoryLogic = makeGameHistoryLogic({ getTurnHistoryByIdGameRule, getUserByIdDB });
+const joinPlayerToTheGameLogic = makeJoinPlayerToTheGameLogic({});
 
 const playACardController = makePlayACardController({ playACardLogic });
 const drawACardFromDeckController = makeDrawACardFromDeckController({ drawACardFromDeckLogic });
@@ -53,18 +59,9 @@ const playSkipCardController = makePlaySkipCardController({ playSkipCardLogic })
 const playReverseCardController = makePlayReverseCardController({ playReverseCardLogic });
 const drawCardController = makeDrawCardController({ drawCardLogic });
 const currentStatusGameController = makeCurrentStatusGameController({ currentStatusGameLogic });
-
-const viewOwnCardsLogic = makeViewOwnCardsLogic();
-const getGameStatusLogic = makeGetGameStatusLogic();
-const viewGameHistoryLogic = makeViewGameHistoryLogic();
-const viewScoresLogic = makeViewScoresLogic();
-const multiplayerLogic = makeMultiplayerLogic();
-const viewOwnCardsController = makeViewOwnCardsController({ viewOwnCardsLogic });
-const getGameStatusController = makeGetGameStatusController({ getGameStatusLogic });
-const viewGameHistoryController = makeViewGameHistoryController({ viewGameHistoryLogic });
-const viewScoresController = makeViewScoresController({ viewScoresLogic });
-const multiplayerController = makeMultiplayerController({ multiplayerLogic });
-
+const getOwnUserCardsController = makeGetOwnUserCardsController({ getOwnUserCardsLogic });
+const gameHistoryController = makeGameHistoryController({ gameHistoryLogic });
+const joinPlayerToTheGameController = makeJoinPlayerToTheGameController({ joinPlayerToTheGameLogic });
 
 userCardRoutes.post('/user-card' ,createUserCardController);
 userCardRoutes.post('/play-card', playACardController);
@@ -73,15 +70,13 @@ userCardRoutes.post('/say-uno', sayUnoController);
 userCardRoutes.post('/challenge-uno', challengeAnotherPlayerController);
 userCardRoutes.post('/end-turn', playOrDrawACardController);
 userCardRoutes.post('/end-game', verifyGameOverController);
-userCardRoutes.get('/view-own-cards', viewOwnCardsController);
-userCardRoutes.get('/game-status', getGameStatusController);
-userCardRoutes.get('/game-history', viewGameHistoryController);
-userCardRoutes.get('/view-scores', viewScoresController);
-userCardRoutes.get('/multiplayer', multiplayerController);
 userCardRoutes.post('/play-card/next-turn', nextTurnController)
 userCardRoutes.post('/play-card/skip-card', playSkipCardController);
 userCardRoutes.post('/play-card/reverse-card', playReverseCardController);
 userCardRoutes.post('/play-card/draw-card', drawCardController)
 userCardRoutes.post('/current-status', currentStatusGameController);
+userCardRoutes.post('/own-cards', getOwnUserCardsController);
+userCardRoutes.post('/game-history', gameHistoryController);
+userCardRoutes.post('/join-user', joinPlayerToTheGameController);
 
 export default userCardRoutes;
