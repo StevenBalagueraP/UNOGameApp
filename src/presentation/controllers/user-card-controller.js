@@ -228,75 +228,137 @@ export function makeMultiplayerController({ multiplayerLogic }) {
 }
 
 export function makeNextTurnController({ nextTurnLogic }) {
-  return async function nextTurnController(req, res, next) {
-    const { players, currentPlayerIndex } = req.body;
-    const result = await nextTurnLogic({ players, currentPlayerIndex });
+    return async function nextTurnController(req, res, next) {
+        const { players, currentPlayerIndex } = req.body;
+        const result = await nextTurnLogic({ players, currentPlayerIndex });
 
-    if (result.isLeft) {
-      const error = result.value;
-      return next({
-        status: error.status,
-        message: error.message,
-        value: error.value
-      });
-    }
+        if (result.isLeft) {
+          const error = result.value;
+          return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+          });
+        }
 
-    return res.status(200).json(result.value);
-  };
+        return res.status(200).json(result.value);
+    };
 }
 
 export function makePlaySkipCardController({ playSkipCardLogic }) {
-  return async function playSkipCardController(req, res, next) {
-    const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
-    const result = await playSkipCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
+    return async function playSkipCardController(req, res, next) {
+        const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
+        const result = await playSkipCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
 
-    if (result.isLeft) {
-      const error = result.value;
-      return next({
-        status: error.status,
-        message: error.message,
-        value: error.value
-      });
-    }
+        if (result.isLeft) {
+          const error = result.value;
+          return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+          });
+        }
 
-    return res.status(200).json(result.value);
-  };
+        return res.status(200).json(result.value);
+    };
 }
 
 export function makePlayReverseCardController({ playReverseCardLogic }) {
-  return async function playReverseCardController(req, res, next) {
-    const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
-    const result = await playReverseCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
+    return async function playReverseCardController(req, res, next) {
+        const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
+        const result = await playReverseCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
 
-    if (result.isLeft) {
-      const error = result.value;
-      return next({
-        status: error.status,
-        message: error.message,
-        value: error.value
-      });
-    }
+        if (result.isLeft) {
+          const error = result.value;
+          return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+          });
+        }
 
-    return res.status(200).json(result.value);
-  };
+        return res.status(200).json(result.value);
+    };
 }
 
 export function makeDrawCardController({ drawCardLogic }) {
-  return async function drawCardController(req, res, next) {
-    const { playerHand, deck, currentCard } = req.body;
-    const result = await drawCardLogic({ playerHand, deck, currentCard });
+    return async function drawCardController(req, res, next) {
+        const { playerHand, deck, currentCard } = req.body;
+        const result = await drawCardLogic({ playerHand, deck, currentCard });
 
-    if (result.isLeft) {
-      const error = result.value;
-      return next({
-        status: error.status,
-        message: error.message,
-        value: error.value
-      });
-    }
+        if (result.isLeft) {
+          const error = result.value;
+          return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+          });
+        }
 
-    return res.status(200).json(result.value);
-  };
+        return res.status(200).json(result.value);
+      };
 }
 
+export function makeCurrentStatusGameController({ currentStatusGameLogic }){
+    return async function currentStatusGameController(req, res, next){
+        const data = req.body;
+        const result = await currentStatusGameLogic(data);
+        if(result.isLeft){
+          const error = result.value;
+          return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+          });
+        }
+        res.status(200).json(result.value);
+    }
+}
 
+export function makeGetOwnUserCardsController({ getOwnUserCardsLogic }){
+    return async function getOwnUserCardsController(req, res, next) {
+        const data = req.body;
+        const result = await getOwnUserCardsLogic(data);
+        if(result.isLeft){
+          const error = result.value;
+          return next({
+            status: error.status,
+            message: error.message,
+            value: error.value
+          });
+        }
+        res.status(200).json(result.value);
+    }
+}
+
+export function makeGameHistoryController({ gameHistoryLogic }){
+    return async function gameHistoryController(req, res, next) {
+        const data = req.body;
+        const result = await gameHistoryLogic(data);
+        if (result.isLeft){
+          const error = result.value;
+            return next({
+              status: error.status,
+              message: error.message,
+              value: error.value
+            });
+        }
+        res.status(200).json(result.value);
+    }
+}
+
+export function makeJoinPlayerToTheGameController({ joinPlayerToTheGameLogic }){
+  return async function joinPlayerToTheGameController(req, res, next) {
+    const data = req.body;
+    const result = await joinPlayerToTheGameLogic(data);
+    if (result.isLeft){
+      const error = result.value;
+        return next({
+          status: error.status,
+          message: error.message,
+          value: error.value
+        });
+    }
+    res.status(200).json(result.value);
+  }
+}
