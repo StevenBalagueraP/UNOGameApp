@@ -1,0 +1,7 @@
+getGamesById,GET,/api/games/15,OK,,
+getCardById,GET,/api/card/28,OK,,
+GetTopDiscardedCard,GET,/api/discard-pile/163,OK,,
+logs,GET,/api/requests,OK,,
+responseTime,GET,/api/response-times,OK,,
+statusCodes,GET,/api/status-codes,OK,,
+popular-endpoints,GET,/api/popular-endpoints,OK,,

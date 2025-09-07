@@ -11,73 +11,153 @@
 			"item": [
 				{
 					"name": "getGamesById",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game/18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game",
+								"18"
+							]
+						}
 					},
-					"response": [{
-						"idGame": 1,
-						"name": "The Legend of Code",
-						"description": "An epic adventure through legacy systems.",
-						"gender": "Adventure",
-						"platform": "PC",
-						"createdAt": "2025-07-27T20:01:27.000Z",
-						"updatedAt": "2025-07-27T20:01:27.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "postGame",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Juego de thanos\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game"
+							]
+						}
 					},
-					"response": [{
-						"idGame": 5,
-						"name": "Juego de Tronos",
-						"description": "An epic adventure through legacy systems.",
-						"gender": "Adventure",
-						"platform": "PC",
-						"updatedAt": "2025-07-28T02:34:40.559Z",
-						"createdAt": "2025-07-28T02:34:40.559Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "updateGameById",
 					"request": {
 						"method": "PUT",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Juego de thanos\",\n    \"description\": \" systems.\",\n    \"gender\": \"Adventure\",\n    \"platform\": \"PC\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game/18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game",
+								"18"
+							]
+						}
 					},
-					"response": [{
-						"idGame": 5,
-						"name": "Juego de thanos",
-						"description": "legacy systems.",
-						"gender": "Adventure",
-						"platform": "PC",
-						"createdAt": "2025-07-28T02:34:40.000Z",
-						"updatedAt": "2025-07-28T02:36:20.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "patchGameById",
 					"request": {
 						"method": "PATCH",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"updated :3\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game/16",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game",
+								"16"
+							]
+						}
 					},
-					"response": [{
-						"idGame": 5,
-						"name": "Juego de thanos",
-						"description": "updated :3",
-						"gender": "Adventure",
-						"platform": "PC",
-						"createdAt": "2025-07-28T02:34:40.000Z",
-						"updatedAt": "2025-07-28T02:36:48.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "deleteGameById",
 					"request": {
 						"method": "DELETE",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game/166",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game",
+								"166"
+							]
+						}
 					},
 					"response": []
 				}
@@ -90,49 +170,101 @@
 					"name": "postGames",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Uno\",\n    \"status\": \"Active\",\n    \"maxPlayers\": 25\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/games/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"games",
+								""
+							]
+						}
 					},
-					"response": [{
-						"idGameManager": 5,
-						"title": "Path Finder",
-						"status": "Inactive",
-						"maxPlayers": 25,
-						"createdAt": "2025-07-28T02:39:03.724Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "getGamesById",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/games/15",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"games",
+								"15"
+							]
+						}
 					},
-					"response": [{
-						"idGameManager": 5,
-						"title": "Path Finder",
-						"status": "Inactive",
-						"maxPlayers": 25,
-						"createdAt": "2025-07-28T02:39:03.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "putGamesById",
 					"request": {
 						"method": "PUT",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Uno\",\n    \"status\": \"Active\",\n    \"maxPlayers\": 30\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/games/13",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"games",
+								"13"
+							]
+						}
 					},
-					"response": [{
-						"idGameManager": 5,
-						"title": "Path Finder",
-						"status": "Active",
-						"maxPlayers": 25,
-						"createdAt": "2025-07-28T02:39:03.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "deleteGamesById",
 					"request": {
 						"method": "DELETE",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/games/13",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"games",
+								"13"
+							]
+						}
 					},
 					"response": []
 				}
@@ -145,49 +277,101 @@
 					"name": "postPlayer",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Patricia\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/player/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"player",
+								""
+							]
+						}
 					},
-					"response": [{
-						"idPlayer": 5,
-						"name": "Patricia",
-						"age": 25,
-						"email": "patricia@gmail.com",
-						"createdAt": "2025-07-28T02:40:47.456Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "getPlayerById",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/player/18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"player",
+								"18"
+							]
+						}
 					},
-					"response": [{
-						"idPlayer": 5,
-						"name": "Patricia",
-						"age": 25,
-						"email": "patricia@gmail.com",
-						"createdAt": "2025-07-28T02:40:47.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "putPlayerById",
 					"request": {
 						"method": "PUT",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Patricia\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/player/15",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"player",
+								"15"
+							]
+						}
 					},
-					"response": [{
-						"idPlayer": 5,
-						"name": "Patricia",
-						"age": 34,
-						"email": "pati@h.com",
-						"createdAt": "2025-07-28T02:40:47.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "deletePlayerById",
 					"request": {
 						"method": "DELETE",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/player/15",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"player",
+								"15"
+							]
+						}
 					},
 					"response": []
 				}
@@ -200,49 +384,113 @@
 					"name": "postCard",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"color\": \"Blue\", \n    \"value\": \"2\",\n    \"idGameManager\": \"15\",\n    \"amount\": \"18\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/card/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"card",
+								""
+							]
+						}
 					},
-					"response": [{
-						"idCard": 6,
-						"color": "red",
-						"value": "4",
-						"idGameManager": 1,
-						"createdAt": "2025-07-28T02:54:12.189Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "getCardById",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/card/28",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"card",
+								"28"
+							]
+						}
 					},
-					"response": [{
-						"idCard": 6,
-						"color": "red",
-						"value": "4",
-						"idGameManager": 1,
-						"createdAt": "2025-07-28T02:54:12.189Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "putCardById",
 					"request": {
 						"method": "PUT",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"color\": \"Blue\",\n    \"value\": \"8\",\n    \"idGameManager\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/card/24",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"card",
+								"24"
+							]
+						}
 					},
-					"response": [{
-						"idCard": 6,
-						"color": "red",
-						"value": "45",
-						"idGameManager": 1,
-						"createdAt": "2025-07-28T02:54:12.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "deleteCardById",
 					"request": {
 						"method": "DELETE",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/card/24",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"card",
+								"24"
+							]
+						}
 					},
 					"response": []
 				}
@@ -255,52 +503,110 @@
 					"name": "postScore",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"score\": 500,\n    \"idUser\": 2,\n    \"idGameRule\": 161\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/score/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"score",
+								""
+							]
+						}
 					},
-					"response": [{
-						"idScore": 5,
-						"score": 400,
-						"idPlayer": 2,
-						"idGameManager": 1,
-						"updatedAt": "2025-07-28T02:56:34.410Z",
-						"createdAt": "2025-07-28T02:56:34.410Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "getScoreById",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/score/58",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"score",
+								"58"
+							]
+						}
 					},
-					"response": [{
-						"idScore": 5,
-						"score": 400,
-						"idPlayer": 2,
-						"idGameManager": 1,
-						"updatedAt": "2025-07-28T02:56:34.410Z",
-						"createdAt": "2025-07-28T02:56:34.410Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "putScoreById",
 					"request": {
 						"method": "PUT",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"score\": 400,\n    \"idUser\": 2,\n    \"idGameRule\": 161\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/score/11",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"score",
+								"11"
+							]
+						}
 					},
-					"response": [{
-						"idScore": 5,
-						"score": 500,
-						"idPlayer": 2,
-						"idGameManager": 1,
-						"createdAt": "2025-07-28T02:56:34.000Z",
-						"updatedAt": "2025-07-28T02:57:01.000Z"
-					}]
+					"response": []
 				},
 				{
 					"name": "deleteScoreById",
 					"request": {
 						"method": "DELETE",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/score/8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"score",
+								"8"
+							]
+						}
 					},
 					"response": []
 				},
@@ -308,14 +614,28 @@
 					"name": "getScoresByGameRule",
 					"request": {
 						"method": "GET",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
-					},
-					"response": [{
-						"gameId": "150",
-						"scores": {
-							"Steven": 400
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjE4LCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiIxNjY1NmUzMC1kM2JiLTQxODItOThlNi00YjQwNGZiZjRmMTUiLCJpYXQiOjE3NTUwNDc3NjcsImV4cCI6MTc1NTA1MTM2N30.auO5g5V3q3XvjPPmDhL5UajR4v9jk8HLgrorzP-EZ10",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/scores-by-game-rule/153",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"scores-by-game-rule",
+								"153"
+							]
 						}
-					}]
+					},
+					"response": []
 				}
 			]
 		},
@@ -326,39 +646,131 @@
 					"name": "createUser",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userName\": \"Stefania\",\n    \"email\": \"Stefania@gmail.com\",\n    \"password\": \"11062005\"\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								""
+							]
+						}
 					},
-					"response": ["User Registered Successfully"]
+					"response": []
 				},
 				{
 					"name": "loginUser",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userName\": \"Steven\",\n    \"password\": \"11062005\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"login"
+							]
+						}
 					},
-					"response": ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+					"response": []
 				},
 				{
 					"name": "logout",
 					"request": {
 						"method": "POST",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjE4LCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiJmZThhZDUwNC05ZGY4LTQ0YTAtYWU5MC0wNzM3YjI2ZjM2MmIiLCJpYXQiOjE3NTQ5NTk1OTAsImV4cCI6MTc1NDk2MzE5MH0.XLoBPELXKw0RUiuy0sK2_IszOcfHEyOG-0RCtAWa-kc",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"logout"
+							]
+						}
 					},
-					"response": [{
-						"message": "Logout successful"
-					}]
+					"response": []
 				},
 				{
 					"name": "getUserProfile",
 					"request": {
 						"method": "GET",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiJjYjQ3OTRjNi0yYzkzLTRlMWItYjgwMS04NTk3ZTQxZWU2ZjgiLCJpYXQiOjE3NTY1MjI0NjksImV4cCI6MTc1NjUyNjA2OX0.rx3OEX4nO2xE5YbEuSOr2ajaz68CI80l2Xq2FG33JPU",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/user/profile/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"profile",
+								""
+							]
+						}
 					},
-					"response": [{
-						"idUser": 5,
-						"userName": "Antonio",
-						"email": "antonio@gmail.com"
-					}]
+					"response": []
 				}
 			]
 		},
@@ -369,86 +781,276 @@
 					"name": "createGameRule",
 					"request": {
 						"method": "POST",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiI0ZWMzOGNhNi0yZThhLTQ3ZDItOThlNy1lZDkyOWI3OGVhOGYiLCJpYXQiOjE3NTY4Njk5MjYsImV4cCI6MTc1Njg3MzUyNn0.cxEgWt8NXBxXdkdXZKFTfSkYVMzXn-l6eIxpd3m-ODA",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idGameManager\": 15,\n    \"rules\": \"The game begins when the players be ready\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game-rule/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game-rule",
+								""
+							]
+						}
 					},
-					"response": [{
-						"message": "Game Created Succesfully",
-						"game_id": 152
-					}]
+					"response": []
 				},
 				{
 					"name": "JoinPlayerToTheGame",
 					"request": {
 						"method": "POST",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjcsInVzZXJOYW1lIjoiU29maWEiLCJlbWFpbCI6InNvZmlhQG1haWwuY29tIiwidG9rZW5JZCI6ImI5NzM3MzYxLTFlMDctNGM5Ny04MmExLWIzZTg1ZTk5MjE3NCIsImlhdCI6MTc1Njg3MDE1NSwiZXhwIjoxNzU2ODczNzU1fQ.OWSud8OEgxJnZW8w8riVfr90Vs2TLxSSgtsByKbD0-I",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idGameRule\": \"163\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/player-manager/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"player-manager",
+								""
+							]
+						}
 					},
-					"response": [{
-						"message": "user join to the game succesfully"
-					}]
+					"response": []
 				},
 				{
 					"name": "StartGame",
 					"request": {
 						"method": "POST",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiMTQ5NWU3ZTEtMTM5Ni00MjdhLWJmM2QtNDQwZmU5MjkwZWUzIiwiaWF0IjoxNzU0Mjc0ODMxLCJleHAiOjE3NTQyNzg0MzF9.cKY0-fJD2O1B8P1Nocn1MqoB-TBRdLmhfi88aVOBMbg"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiI5MDMzOTAxMy0xYmVlLTQ4YjQtYTNkNS1kYmQ0NzkzNjY5OWYiLCJpYXQiOjE3NTY4NzA2ODUsImV4cCI6MTc1Njg3NDI4NX0.Q_VWg45rFBwnvwGOrbIg2SiiFTZCLtFNs3hiEk2z7MA",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/start-game/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"start-game",
+								""
+							]
+						}
 					},
-					"response": [{
-						"message": "Game started successfully"
-					}]
+					"response": []
 				},
 				{
 					"name": "LeaveGame",
 					"request": {
 						"method": "POST",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjksInVzZXJOYW1lIjoiTWFyaWEiLCJlbWFpbCI6Im1hcmlhQGdtYWlsLmNvbSIsInRva2VuSWQiOiIzYTljNDI1OC0wNjY2LTQ2MzQtYjBiYS02NDM5YTczZDIzMjkiLCJpYXQiOjE3NTU0MDEzMTIsImV4cCI6MTc1NTQwNDkxMn0.gpVJ8ahZ5u3MfqnwTPleTlJ9j9NDYaHVYUfFGKpmITQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idGameRule\": 155\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/leave-game/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"leave-game",
+								""
+							]
+						}
 					},
-					"response": [{
-						"message": "Player left the game successfully"
-					}]
+					"response": []
 				},
 				{
 					"name": "FinishGame",
 					"request": {
 						"method": "POST",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjE4LCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiJlNDRkODA2My04NThhLTQyZTgtODhiNy1iNDBjM2MyYTQwMWUiLCJpYXQiOjE3NTU0MDEzNDMsImV4cCI6MTc1NTQwNDk0M30.wXtvMYN1UVnbzj91yWyMjSFNGvhyCPzBoZhEJ83VXrg",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idGameRule\": 155\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/finish-game/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"finish-game",
+								""
+							]
+						}
 					},
-					"response": [{
-						"message": "Game finished successfully"
-					}]
+					"response": []
 				},
 				{
 					"name": "GetStatusGame",
 					"request": {
 						"method": "GET",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiI2N2VmOWI4OC0xNGM2LTQ0MmMtOGU5MC1kOWQ1MTUwNTg3ZGUiLCJpYXQiOjE3NTU5ODc4MTYsImV4cCI6MTc1NTk5MTQxNn0.ymojwPx8nLjkyhUjpssD9T4pSA_CW4VSoIqrIss1U4o",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/game-rule/status/161",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game-rule",
+								"status",
+								"161"
+							]
+						}
 					},
-					"response": [{
-						"idGame": 152,
-						"status": "FINISHED"
-					}]
+					"response": []
 				},
 				{
 					"name": "GetPlayers",
 					"request": {
 						"method": "GET",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiIzOTYzZTg0NS1iNDU3LTRhNWYtYTBjZC1jMDU3ZTVlZDA2ZWEiLCJpYXQiOjE3NTY4NzAxODksImV4cCI6MTc1Njg3Mzc4OX0.xJebCZ7dV8yxM3tQleATZpeem1V157EPb5fksxWG5GU",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/players-game/163",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"players-game",
+								"163"
+							]
+						}
 					},
-					"response": [{
-						"gameId": "152",
-						"players": [
-							"Steven"
-						]
-					}]
+					"response": []
 				},
 				{
 					"name": "GetCurrentPlayer",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
 						"method": "GET",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiIzOTYzZTg0NS1iNDU3LTRhNWYtYTBjZC1jMDU3ZTVlZDA2ZWEiLCJpYXQiOjE3NTY4NzAxODksImV4cCI6MTc1Njg3Mzc4OX0.xJebCZ7dV8yxM3tQleATZpeem1V157EPb5fksxWG5GU",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game-rule/current-player/161",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game-rule",
+								"current-player",
+								"161"
+							]
+						}
 					},
-					"response": [{
-						"currentPlayer": "player: 1"
-					}]
+					"response": []
 				}
 			]
 		},
@@ -459,15 +1061,22 @@
 					"name": "GetTopDiscardedCard",
 					"request": {
 						"method": "GET",
-						"header": ["Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjUsInVzZXJOYW1lIjoiQW50b25pbyIsImVtYWlsIjoiYW50b25pb0BnbWFpbC5jb20iLCJ0b2tlbklkIjoiYTFmMDVjZDQtMDkyYy00M2Y5LTkxNWEtYTEwN2Y4M2ZmMzAwIiwiaWF0IjoxNzU0Mjc1MzgyLCJleHAiOjE3NTQyNzg5ODJ9.ZO2Qher69UUXKp9LOjo0se3ovVlaHd47yfGQcmzGT8E"]
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/discard-pile/163",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"discard-pile",
+								"163"
+							]
+						}
 					},
-					"response": [{
-						"idDiscardPile": 1,
-						"idGameRule": 150,
-						"idUser": 4,
-						"idCard": 3,
-						"createdAt": "2025-08-03T21:26:32.000Z"
-					}]
+					"response": []
 				}
 			]
 		},
@@ -478,7 +1087,35 @@
 					"name": "CreateUserCard",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiI4YTQ0N2VlZC1hOWE5LTQwNWUtYWQxZC00MjM5ZGZjOTNiMDgiLCJpYXQiOjE3NTYwODkwODEsImV4cCI6MTc1NjA5MjY4MX0.X0OMzAd_brUWlMjjFU89Ft60hVVqmJytU1NvvinbNXg",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"players\": [ \"Maria\", \"Juan\", \"Carlos\", \"Laura\", \"Andres\", \"Camila\", \"Sofia\" ],\n    \"cardsPerPlayer\": 3,\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user-card",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user-card"
+							]
+						}
 					},
 					"response": []
 				},
@@ -486,174 +1123,479 @@
 					"name": "PlayACard",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiJhZjFiNzBiNi01NDM1LTQzMzctOGJkYS1jNmNhY2M4Y2NkNjAiLCJpYXQiOjE3NTYwNzMxMzMsImV4cCI6MTc1NjA3NjczM30.8-tA7SOc2VgTK-wcRjlRY6GobE30axZxzyk2nSwmZ1U",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"player\": \"Maria\", \n    \"cardPlayed\": \"Yellow 6\", \n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/play-card",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"play-card"
+							]
+						}
 					},
 					"response": []
 				},
 				{
 					"name": "DrawCard",
 					"request": {
-						"method": "GET",
-						"header": []
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzZXIiOjExLCJ1c2VyTmFtZSI6InN0ZXZlbiIsImVtYWlsIjoic3RldmVuQGdtYWlsLmNvbSIsInRva2VuSWQiOiI1YjIzMGJmMC1hZTdlLTQwMTMtOGE3OC1jZmFlZDMxNDIzYzEiLCJpYXQiOjE3NTYwODQ1NTgsImV4cCI6MTc1NjA4ODE1OH0.o0zkKEotIDHK7gu2mUnnnzHAveiEboQQIAciJ5nrz2w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"player\": \"Maria\",\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/draw-card",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"draw-card"
+							]
+						}
 					},
-					"response": [{
-						"message": "Player1 drew a card from the deck.",
-						"cardDrawn": "Green Reverse"
-					}]
+					"response": []
 				},
 				{
 					"name": "sayUno",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"player\": \"Maria\",\n    \"action\": \"Say UNO\",\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/say-uno",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"say-uno"
+							]
+						}
 					},
-					"response": [{
-						"message": "Maria said UNO! 🎉",
-						"status": "UNO acknowledged"
-					}]
+					"response": []
 				},
 				{
-					"name": "chagengePerson",
+					"name": "challengePerson",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"challenger\": \"Sofia\",\n    \"challengedPlayer\": \"Maria\",\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/challenge-uno",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"challenge-uno"
+							]
+						}
 					},
-					"response": [{
-						"message": "Maria challenged Steven for not saying UNO! 🚨",
-						"penalty": "Steven must draw 2 cards."
-					}]
+					"response": []
 				},
 				{
 					"name": "EndTurn",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"player\": \"Maria\",\n    \"action\": \"play-card\",\n    \"card\": \"Blue 5\",\n    \"idGameRule\": 161\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/end-turn",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"end-turn"
+							]
+						}
 					},
-					"response": [{
-						"message": "Maria played Blue 5.",
-						"turnStatus": "Turn ended"
-					}]
+					"response": []
 				},
 				{
 					"name": "End Game",
 					"request": {
 						"method": "POST",
-						"header": []
-					},
-					"response": [{
-						"message": "Juana has won the game!",
-						"scores": {
-							"Maria": 5,
-							"Juana": 0,
-							"Pablo": 10
-						}
-					}]
-				},
-				{
-					"name": "CurrentGameStatus",
-					"request": {
-						"method": "GET",
-						"header": []
-					},
-					"response": [{
-						"currentPlayer": "Player1",
-						"topCard": "Green 7",
-						"hands": {
-							"Player1": [
-								"Red 3",
-								"Blue Skip",
-								"Green 7"
-							],
-							"Player2": [
-								"Yellow Reverse",
-								"Red 5",
-								"Blue Draw Two"
-							],
-							"Player3": [
-								"Green Skip",
-								"Wild Draw Four",
-								"Red 1"
-							]
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "  {\n    \"player\": \"Sofia\",\n    \"idGameRule\": 161\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						},
-						"turnHistory": [
-							{
-								"player": "Player1",
-								"action": "Played Green 7"
-							},
-							{
-								"player": "Player2",
-								"action": "Drew a card"
-							}
-						]
-					}]
-				},
-				{
-					"name": "View Own Cards",
-					"request": {
-						"method": "GET",
-						"header": []
-					},
-					"response": [{
-						"player": "Player1",
-						"hand": [
-							"Red 3",
-							"Blue Skip",
-							"Green 7"
-						]
-					}]
-				},
-				{
-					"name": "Game History",
-					"request": {
-						"method": "GET",
-						"header": []
-					},
-					"response": [{
-						"history": [
-							{
-								"player": "Player1",
-								"action": "Played Red 3"
-							},
-							{
-								"player": "Player2",
-								"action": "Drew a card"
-							},
-							{
-								"player": "Player3",
-								"action": "Skipped turn"
-							}
-						]
-					}]
-				},
-				{
-					"name": "View Scores",
-					"request": {
-						"method": "GET",
-						"header": []
-					},
-					"response": [{
-						"scores": {
-							"Player1": 15,
-							"Player2": 5,
-							"Player3": 10
+						"url": {
+							"raw": "http://localhost:3000/api/end-game",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"end-game"
+							]
 						}
-					}]
+					},
+					"response": []
 				},
 				{
-					"name": "multiplayer",
+					"name": "nextTurn",
 					"request": {
 						"method": "POST",
-						"header": []
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"players\": [\"Maria\", \"Juan\", \"Carlos\", \"Laura\", \"ANdres\", \"Camila\", \"Sofia\"],\n    \"currentPlayerIndex\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/play-card/next-turn",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"play-card",
+								"next-turn"
+							]
+						}
 					},
-					"response": [{
-						"message": "NewPlayer has joined the game.",
-						"players": [
-							"Player1",
-							"Player2",
-							"Player3",
-							"NewPlayer"
-						]
-					}]
+					"response": []
+				},
+				{
+					"name": "skipCard",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cardPlayed\": \"skip\",\n  \"currentPlayerIndex\": 2,\n  \"players\": [\"Maria\", \"Juan\", \"Carlos\", \"Laura\", \"ANdres\", \"Camila\", \"Sofia\"],\n  \"direction\": \"clockwise\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/play-card/skip-card",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"play-card",
+								"skip-card"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reverseCard",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cardPlayed\": \"reverse\",\n  \"currentPlayerIndex\": 2,\n  \"players\": [\"Maria\", \"Juan\", \"Carlos\", \"Laura\", \"ANdres\", \"Camila\", \"Sofia\"],\n  \"direction\": \"clockwise\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/play-card/reverse-card",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"play-card",
+								"reverse-card"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "drawCard",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"playerHand\": [\"red_2\", \"blue_5\"],\n    \"deck\": [\"green_4\", \"yellow_skip\", \"red_9\"],\n    \"currentCard\": \"blue_7\"\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/play-card/draw-card",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"play-card",
+								"draw-card"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "currentStatus",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/current-status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"current-status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ownCards",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"player\": \"Maria\",\n    \"idGameRule\": 163\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/own-cards",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"own-cards"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "gameHIstory",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"idGameRule\": 161\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/game-history",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"game-history"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "logs",
+			"item": [
+				{
+					"name": "logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/requests",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"requests"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "responseTime",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/response-times",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"response-times"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "statusCodes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/status-codes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"status-codes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "popular-endpoints",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/popular-endpoints",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"popular-endpoints"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		}
