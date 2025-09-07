@@ -44,15 +44,20 @@
 - Then sequelize will generate a file like "20250727194952-create-nameTable-table.js"
 - you must modify that file with all the fields that you puted in the model
 - when you finish that run the following command: 
-    - `npx sequelize-cli db:migrate`
+    - `npx sequelize-cli db:migrate`    
 
 ## How to make and run a seed?
 - create seed: `npx sequelize-cli seed:generate --name seed-cards`
 - run seed: `npx sequelize-cli db:seed:all`
 
-
-## How to run the test?
+## How to run unit test?
 - `npm test`
+
+## How to run E2E test?
+1. firstly you need to migrate all the tables to the `test` database using the following command.
+    - `npm run migrate:test`
+2. then if you want to run the integration test run the following command
+    - `npm run test:integration`
 
 ## Project Structure (Layerd Architecture)
 
