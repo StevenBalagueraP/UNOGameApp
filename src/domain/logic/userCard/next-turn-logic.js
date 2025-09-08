@@ -10,8 +10,8 @@ export function makeNextTurnLogic() {
       return Either.Left({ status: 400, message: "Invalid currentPlayerIndex" });
     }
 
-    const nextPlayerIndex = 2;
-    const nextPlayer = "Juan";
+    const nextPlayerIndex = (currentPlayerIndex + 1) % players.length;
+    const nextPlayer = players[nextPlayerIndex];
 
     return Either.Right({
       nextPlayerIndex,
