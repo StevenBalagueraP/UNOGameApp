@@ -247,8 +247,8 @@ export function makeNextTurnController({ nextTurnLogic }) {
 
 export function makePlaySkipCardController({ playSkipCardLogic }) {
     return async function playSkipCardController(req, res, next) {
-        const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
-        const result = await playSkipCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
+        const { cardPlayed, currentPlayerIndex, players, direction, idGameRule } = req.body;
+        const result = await playSkipCardLogic({ cardPlayed, currentPlayerIndex, players, direction, idGameRule });
 
         if (result.isLeft) {
           const error = result.value;
@@ -265,8 +265,8 @@ export function makePlaySkipCardController({ playSkipCardLogic }) {
 
 export function makePlayReverseCardController({ playReverseCardLogic }) {
     return async function playReverseCardController(req, res, next) {
-        const { cardPlayed, currentPlayerIndex, players, direction } = req.body;
-        const result = await playReverseCardLogic({ cardPlayed, currentPlayerIndex, players, direction });
+        const { cardPlayed, currentPlayerIndex, players, direction, idGameRule } = req.body;
+        const result = await playReverseCardLogic({ cardPlayed, currentPlayerIndex, players, direction, idGameRule });
 
         if (result.isLeft) {
           const error = result.value;

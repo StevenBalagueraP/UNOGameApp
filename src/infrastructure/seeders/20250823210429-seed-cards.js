@@ -1,5 +1,5 @@
 export async function up(queryInterface, Sequelize) {
-  const idGameManager = 15;
+  const idGameManager = 2;
   const cards = [];
   const now = new Date();
 
@@ -13,7 +13,6 @@ export async function up(queryInterface, Sequelize) {
         idGameManager,
         amount: 2,
         createdAt: now,
-        updatedAt: now,
       });
     }
   }
@@ -27,7 +26,6 @@ export async function up(queryInterface, Sequelize) {
         idGameManager,
         amount: 2,
         createdAt: now,
-        updatedAt: now,
       });
     }
   }
@@ -38,7 +36,6 @@ export async function up(queryInterface, Sequelize) {
     idGameManager,
     amount: 4,
     createdAt: now,
-    updatedAt: now,
   });
 
   cards.push({
@@ -47,7 +44,6 @@ export async function up(queryInterface, Sequelize) {
     idGameManager,
     amount: 4,
     createdAt: now,
-    updatedAt: now,
   });
 
   await queryInterface.bulkInsert("card", cards, {});
