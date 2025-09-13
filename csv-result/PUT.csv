@@ -1,6 +1,0 @@
-name,method,url,status,response,body
-updateGameById,PUT,/api/game/18,Internal Server Error,,"{    'name': 'Juego de thanos',    'description': ' systems.',    'gender': 'Adventure',    'platform': 'PC'}"
-putGamesById,PUT,/api/games/13,Internal Server Error,,"{    'title': 'Uno',    'status': 'Active',    'maxPlayers': 30}"
-putPlayerById,PUT,/api/player/15,Bad Request,,{    'name': 'Patricia'}
-putCardById,PUT,/api/card/24,Bad Request,,"{    'color': 'Blue',    'value': '8',    'idGameManager': 10}"
-putScoreById,PUT,/api/score/11,OK,,"{    'score': 400,    'idUser': 2,    'idGameRule': 161}"
