@@ -41,7 +41,7 @@ app.use('/api', userCardRoutes);
 app.use('/api', trackingRoute);
 app.use(errorHandler);
 
-//export default app;
+export default app;
 
 try {
   await connectToDatabase();

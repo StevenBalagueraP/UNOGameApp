@@ -1,2 +1,0 @@
-name,method,url,status,response,body
-patchGameById,PATCH,/api/game/16,Not Found,,{    'description': 'updated :3'}

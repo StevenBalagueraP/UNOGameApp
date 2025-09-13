@@ -1,6 +1,0 @@
-name,method,url,status,response,body
-deleteGameById,DELETE,/api/game/166,Not Found,,
-deleteGamesById,DELETE,/api/games/13,Not Found,,
-deletePlayerById,DELETE,/api/player/15,Not Found,,
-deleteCardById,DELETE,/api/card/24,Not Found,,
-deleteScoreById,DELETE,/api/score/8,Not Found,,
